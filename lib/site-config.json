@@ -979,6 +979,7 @@
     }
   ],
   "footerNote": "AI PDF to Flashcards is an independent site run by its owner and is not affiliated with Anki, Quizlet or Knowt. Cards are machine-written — check them against your source before an exam.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -986,7 +987,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ML7G2VK6YE"
   },

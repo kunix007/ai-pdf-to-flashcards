@@ -139,6 +139,15 @@ export type ToolSpec = {
 
 export type SiteConfig = {
   title: string;
+  /** The owner's analytics tags (GA4, GTM, Clarity, Cloudflare beacon token,
+   * Plausible); loaded client-side on a production build only. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   description: string;
   brandName: string;
   domain: string;
