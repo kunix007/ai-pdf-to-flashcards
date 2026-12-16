@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "$5.00 a month, billed $60 yearly (save 17%). The same entitlements as Pro monthly: 30 cloud generations a month, PDFs up to 200 pages."
+          "body": "$5.00 a month, billed $60 yearly (save 17%). The same entitlements as Pro monthly, nothing changes."
         },
         {
           "title": "Studio",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Studio yearly",
-          "body": "$10.00 a month, billed $120 yearly (save 17%). The same entitlements as Studio monthly: 100 cloud generations a month, PDFs up to 300 pages."
+          "body": "$10.00 a month, billed $120 yearly (save 17%). The same entitlements as Studio monthly, nothing changes."
         }
       ]
     },
@@ -54,34 +54,39 @@
             "cells": [
               "Monthly price",
               "Free",
-              "$6"
+              "$6",
+              "$12"
             ]
           },
           {
             "cells": [
               "Annual billing",
               "Not offered",
-              "$60 a year"
+              "$60 a year",
+              "$120 a year"
             ]
           },
           {
             "cells": [
               "Cloud generations a month",
               "0",
-              "30"
+              "30",
+              "100"
             ]
           },
           {
             "cells": [
               "Pages per PDF",
               "50",
-              "200"
+              "200",
+              "300"
             ]
           },
           {
             "cells": [
               "Generation method",
               "In your browser",
+              "On a server, in seconds",
               "On a server, in seconds"
             ]
           },
@@ -89,6 +94,7 @@
             "cells": [
               "Model",
               "Small on-device model",
+              "Stronger cloud model",
               "Stronger cloud model"
             ]
           },
@@ -96,11 +102,11 @@
             "cells": [
               "Cloud jobs in exam weeks",
               "Standard order",
-              "Standard order"
+              "Standard order",
+              "Handled first"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-16"
+        ]
       }
     },
     {

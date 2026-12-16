@@ -81,12 +81,21 @@ async function handleContact(request, env) {
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   const ipHash = await sha256Hex((request.headers.get("CF-Connecting-IP") ?? "unknown") + (env.SHSITE_PROJECT_ID ?? ""));
   const recent = await env.DB.prepare(
-    "SELECT COUNT(*) AS n FROM contact_messages WHERE ip_hash = ? AND created_at > ?"
+    "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at > ?"
   ).bind(ipHash, new Date(Date.now() - 3600_000).toISOString()).first();
   if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited" }, 429);
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare(
-    "INSERT INTO contact_messages (id, name, email, message, ip_hash, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
-  ).bind(crypto.randomUUID(), name, email, message, ipHash, (request.headers.get("User-Agent") ?? "").slice(0, 300), now()).run();
+    "INSERT INTO shipsite_contact_messages (id, path, payload, ip_hash, created_at) VALUES (?, ?, ?, ?, ?)"
+  ).bind(
+    id,
+    new URL(request.url).pathname,
+    JSON.stringify({ name, email, message }),
+    ipHash,
+    now()
+  ).run();
   return json({ received: true });
 }
 

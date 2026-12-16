@@ -437,10 +437,10 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const shown = grouped ? chapters.filter((c) => c.cards!.length) : [{ title: "Document text", lines: [], cards: chapters.flatMap((c) => c.cards!) }];
 
   return (
-    <section className="aipdf" data-capability="pdf-to-flashcards" data-operation="pdf-to-flashcards" data-state={state} aria-label={s.chooseTitle}>
-      <div className="aipdf-body">
+    <section className="aipdf aipdf-band" data-capability="pdf-to-flashcards" data-operation="pdf-to-flashcards" data-state={state} aria-label={s.chooseTitle}>
+      <div className="aipdf-layout">
         {/* input side */}
-        <div className="aipdf-input">
+        <div className="aipdf-toolcol">
           <label
             className={`aipdf-drop${over ? " aipdf-drop-over" : ""}`}
             onDragOver={(e) => { e.preventDefault(); setOver(true); }}
@@ -517,6 +517,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
           ) : null}
 
           {state === "success" ? (
+            <>
             <div className="aipdf-success-actions">
               <p className="aipdf-hint">
                 <strong>{total}</strong> {s.cardsFrom} {chapters.filter((c) => c.cards!.length).length} chapters — pick your export.
@@ -539,6 +540,14 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                 </label>
               </details>
             </div>
+            <OfferCard
+              moment="result"
+              offer={offer}
+              title={s.offerTitle}
+              bullets={[s.offerB1, s.offerB2, s.offerB3]}
+              workaround={s.offerWorkaround}
+            />
+            </>
           ) : null}
         </div>
 
@@ -563,13 +572,6 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                 <button type="button" className="ss-secondary aipdf-export" onClick={exportCsv}>{s.exportCsv}</button>
               </div>
               {downloadNote ? <p className="aipdf-hint" role="status">{downloadNote}</p> : null}
-              <OfferCard
-                moment="result"
-                offer={offer}
-                title={s.offerTitle}
-                bullets={[s.offerB1, s.offerB2, s.offerB3]}
-                workaround={s.offerWorkaround}
-              />
             </>
           ) : (
             <p className="aipdf-deck-empty">{noFileHint ? s.choosePdfFirst : state === "working" ? s.writing : s.deckEmpty}</p>

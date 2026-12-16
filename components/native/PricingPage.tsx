@@ -11,7 +11,7 @@ export default function PricingPage({ content }: { content: PageContent; route?:
   const [period, setPeriod] = useState<Period>("monthly");
   const plans = content.sections.find((s) => s.id === "plans");
   const table = content.sections.find((s) => s.id === "comparison")?.table as
-    | { columns?: string[]; rows?: string[][]; lastCheckedAt?: string }
+    | { columns?: string[]; rows?: string[][] }
     | undefined;
   const trust = content.sections.find((s) => s.id === "trust-line");
   const rest = content.sections.filter((s) => !["plans", "comparison", "trust-line"].includes(s.id ?? ""));
@@ -79,22 +79,17 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                       </p>
                       {/* Both billing periods' copy is in the page's HTML;
                           the toggle only switches which set is shown. */}
-                      <span className="aipdf-plan-soon" role="note">Coming soon — checkout opens with the paid launch</span>
                     </article>
                   );
                 })}
               </div>
+              <p className="aipdf-plan-soon" role="note">Pro and Studio — coming soon: checkout opens with the paid launch</p>
             </section>
           ) : null}
 
           {table ? (
             <section className="aipdf-section" id="comparison">
               <h2>What each tier includes</h2>
-              {table.lastCheckedAt ? (
-                <p className="aipdf-small">
-                  Checked <time dateTime={String(table.lastCheckedAt).slice(0, 10)}>{String(table.lastCheckedAt).slice(0, 10)}</time>
-                </p>
-              ) : null}
               <div className="ss-scroll">
                 <table className="aipdf-table">
                   <thead>

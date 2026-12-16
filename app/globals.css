@@ -96,6 +96,11 @@ body {
     padding: 1rem;
   }
 }
+.aipdf-toolcol {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+}
 .aipdf-hint {
   color: var(--text-muted);
   font-size: 0.875rem;
@@ -169,8 +174,8 @@ body {
 .aipdf-deck {
   background: var(--background);
   border-radius: var(--radius);
-  padding: 1.25rem;
-  min-height: 240px;
+  padding: 1rem;
+  min-height: 0;
 }
 .aipdf-deck-label {
   font-weight: 700;
@@ -183,7 +188,7 @@ body {
 .aipdf-cards {
   display: grid;
   gap: 0.75rem;
-  max-height: 340px;
+  max-height: 150px;
   overflow: auto;
   animation: aipdf-in 300ms ease-out;
 }
@@ -210,7 +215,7 @@ body {
   color: var(--text-muted);
 }
 .aipdf-exports {
-  margin-top: 1rem;
+  margin-top: 0.625rem;
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
@@ -253,6 +258,10 @@ body {
 
 /* ===== Page shell, controls and content blocks (one system, one scale) ===== */
 .aipdf-wrap {
+  /* width:100% keeps the auto margins from turning this grid item into a
+     fit-content box: a wide table inside (min-content 442px at 390px) then
+     inflated the wrap past its grid track and pushed 20+ elements off-screen. */
+  width: 100%;
   max-width: 64rem;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
@@ -337,6 +346,11 @@ body {
   text-align: left;
   padding: 0.625rem 0.875rem;
   vertical-align: top;
+}
+.aipdf-table tbody th {
+  /* Row labels one measure: "Monthly price" must not wrap at 390px. */
+  min-width: 10.5rem;
+  text-align: left;
 }
 .aipdf-table thead th {
   background: var(--secondary-soft);
@@ -500,7 +514,7 @@ body {
 /* Pricing: plan cards */
 .aipdf-plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: 1.25rem;
   align-items: stretch;
 }
@@ -554,7 +568,7 @@ body {
   background: var(--background);
   border: 2px dashed var(--line);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 0.875rem;
   cursor: pointer;
   transition: border-color 120ms ease, background-color 120ms ease;
 }

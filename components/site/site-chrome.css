@@ -1,14 +1,16 @@
 .ss-skip {
   position: absolute;
-  left: -9999px;
-  top: 0;
+  left: 12px;
+  top: 12px;
+  transform: translateY(calc(-100% - 24px));
   z-index: 50;
   background: var(--surface, #fff);
   color: var(--text, #17222e);
   padding: 12px 18px;
   border-radius: 0 0 8px 0;
+  transition: transform 120ms ease;
 }
-.ss-skip:focus { left: 0; }
+.ss-skip:focus { transform: none; }
 
 .ss-header {
   background: var(--background, #edf1f5);

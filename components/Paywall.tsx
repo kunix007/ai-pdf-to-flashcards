@@ -182,8 +182,8 @@ function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Rec
 // ---- Look: the site's tokens, a fallback where the site defines none ----
 
 const look = {
-  card: { boxSizing: "border-box", width: "100%", display: "grid", gap: "12px", padding: "clamp(16px, 4vw, 24px)", border: "2px solid var(--accent, currentColor)", borderRadius: "var(--radius, 12px)", background: "var(--surface, transparent)", color: "var(--text, inherit)", textAlign: "start" },
-  title: { margin: 0, fontSize: "var(--type-heading, 1.25rem)", lineHeight: 1.25, fontWeight: 700 },
+  card: { boxSizing: "border-box", width: "100%", display: "grid", gap: "8px", padding: "12px 16px", border: "2px solid var(--accent, currentColor)", borderRadius: "var(--radius, 12px)", background: "var(--surface, transparent)", color: "var(--text, inherit)", textAlign: "start" },
+  title: { margin: 0, fontSize: "var(--type-heading, 1.125rem)", lineHeight: 1.25, fontWeight: 700 },
   list: { margin: 0, paddingInlineStart: "1.25em", listStylePosition: "outside", textAlign: "start", display: "grid", gap: "4px" },
   button: { boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "52px", padding: "14px 20px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none", whiteSpace: "normal", overflowWrap: "anywhere", cursor: "pointer" },
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
