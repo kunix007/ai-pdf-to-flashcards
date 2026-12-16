@@ -1,4 +1,5 @@
 import { InlineMd } from "../site/Prose";
+import ExampleCta from "./ExampleCta";
 import { exampleCards, exampleExcerpt, exportPreview } from "../../lib/home-example";
 
 /** The homepage's worked example: a verbatim lecture excerpt and the deck the
@@ -35,6 +36,14 @@ export default function HomeExample() {
           writes — five cards, each one question and one short answer. This deck is what the
           same <strong>ai pdf to flashcards</strong> tool produces from your own file.
         </p>
+        <img
+          src="/images/deck-illustration.png"
+          alt="Illustration of the deck: question cards fanned out beside the lecture PDF they came from"
+          width={1200}
+          height={630}
+          loading="lazy"
+          className="aipdf-illu"
+        />
         <div className="aipdf-example-cards">
           {exampleCards.map((card, i) => (
             <article className="aipdf-card" key={i}>
@@ -54,6 +63,11 @@ export default function HomeExample() {
           memory. And it never copies a sentence of the source, because a question you wrote
           yourself is what exam papers ask; the wording of the card is yours, only the facts are
           the lecture's. That is why the deck is short: five cards, not five paragraphs reprinted.
+        </p>
+        <p className="aipdf-small">
+          Learning researchers call this the{" "}
+          <a href="https://en.wikipedia.org/wiki/Testing_effect" target="_blank" rel="noopener noreferrer">
+            testing effect</a>: practising recall beats rereading for long-term memory.
         </p>
       </section>
 
@@ -82,11 +96,13 @@ export default function HomeExample() {
       <section className="aipdf-section" id="example-cta">
         <h2>Convert your PDF with the tool above</h2>
         <p>
-          Scroll back to the tool, choose your lecture PDF, and your deck arrives in the same
-          form as the example here — question-answer cards, grouped by chapter, exportable to
-          Anki or CSV. Free, in your browser, without an account.
+          Choose your lecture PDF right here and the tool above turns it into the same form as
+          the example — question-answer cards, grouped by chapter, exportable to Anki or CSV.
+          Free, in your browser, without an account.
         </p>
-        <p><a className="aipdf-textlink" href="#tool">Turn a PDF into flashcards</a></p>
+        <p>
+          <ExampleCta chooseLabel="Choose your PDF" />
+        </p>
         <p className="aipdf-small">Last updated: 16 December 2026.</p>
       </section>
     </>

@@ -68,10 +68,29 @@ body {
   font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Reading rhythm: headings break between phrases, body text avoids a short
+   last line (advisory fix, one shared rule for every page). */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
 /* Red band signature: 4px solid band on top of painted panels. Never a 1px rule. */
 .aipdf-tool,
 .aipdf-band {
   position: relative;
+}
+/* One card for the whole tool: a filled panel, not bare controls on the page. */
+.aipdf-tool {
+  background: var(--surface);
+  border-radius: var(--radius);
 }
 .aipdf-tool::before,
 .aipdf-band::before {
@@ -199,7 +218,7 @@ body {
 }
 .aipdf-chap {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--secondary);
   margin-bottom: 0.25rem;
@@ -317,8 +336,7 @@ body {
   margin-top: 2.5rem;
 }
 .aipdf-head h1 {
-  /* text-display: an 18px .aipdf-head is a flat title on the home h1. */
-  font-size: 2.25rem;
+  font-size: var(--text-display);
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -372,6 +390,13 @@ body {
 .aipdf-table tbody tr:nth-child(even) {
   background: var(--background);
 }
+/* At 390px the row labels wrap into two cramped lines; keep each on one line
+   and let the table scroll in its own .ss-scroll wrapper instead. */
+@media (max-width: 640px) {
+  .aipdf-table tbody th {
+    white-space: nowrap;
+  }
+}
 .aipdf-faq {
   display: grid;
   gap: 1rem;
@@ -381,6 +406,7 @@ body {
 }
 .aipdf-faq dd {
   margin: 0.25rem 0 0;
+  max-width: 62ch;
 }
 .aipdf-hidden {
   display: none;
@@ -398,7 +424,7 @@ body {
   }
 }
 .aipdf-a {
-  margin: 0.375rem 0 0;
+  margin: 0.5rem 0 0;
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -407,6 +433,14 @@ body {
   border-radius: var(--radius);
   padding: 1.25rem;
   margin: 1rem 0 0;
+}
+.aipdf-illu {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 1rem 0 0;
+  border-radius: var(--radius);
 }
 .aipdf-excerpt figcaption {
   font-weight: 700;
@@ -581,9 +615,10 @@ body {
   align-items: stretch;
 }
 .aipdf-tool {
+  /* Separated from the page by a tone step (white on #edf1f5), no shadow at
+     rest: shadows are for things that really float. */
   background: var(--surface);
   border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgba(23, 34, 46, 0.06), 0 10px 24px rgba(23, 34, 46, 0.07);
 }
 
 .aipdf-plan {

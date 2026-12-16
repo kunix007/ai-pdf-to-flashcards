@@ -207,7 +207,7 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
 // A change on the file input must not be lost when it fires before React has
 // hydrated (a visitor who drops a file the moment the page appears). The
 // capture listener records the file; the component loads it once mounted.
-type BootWindow = Window & { __aipdfPdfFile?: File; __aipdfPdfHook?: boolean };
+type BootWindow = Window & { __aipdfPdfFile?: File; __aipdfPdfHook?: boolean; __aipdfLoadPdf?: (f: File) => void };
 if (typeof window !== "undefined" && !(window as BootWindow).__aipdfPdfHook) {
   (window as BootWindow).__aipdfPdfHook = true;
   document.addEventListener(
@@ -387,6 +387,16 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   // A file chosen before React hydrated: the capture listener above kept it,
   // and the file input itself still holds its FileList either way, so read it
   // on mount too.
+  // A file chosen anywhere else on the page (the worked example's "convert
+  // your PDF" control) is handed to this one tool, so the page has one tool
+  // and one deck, never a second copy of the controls.
+  useEffect(() => {
+    (window as BootWindow).__aipdfLoadPdf = (f: File) => {
+      void load(f);
+      document.getElementById("tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  }, [load]);
+
   const [booted, setBooted] = useState(false);
   const pendingLoaded = useRef(false);
   useEffect(() => {

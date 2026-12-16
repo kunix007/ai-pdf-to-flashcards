@@ -57,6 +57,16 @@ export default function ContactPage({ content }: { content: PageContent; route?:
           <section className="aipdf-section" id={rest[0]?.id ?? "what-to-write"}>
             <h2>{rest[0]?.title ?? "Write to us"}</h2>
             <p><InlineMd text={rest[0]?.body ?? ""} /></p>
+            {rest[0]?.items?.length ? (
+              <ul className="aipdf-items">
+                {rest[0].items.map((it) => (
+                  <li key={it.title}>
+                    <strong>{it.title}</strong>
+                    <span><InlineMd text={it.body} /></span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <form className="aipdf-form" data-shipsite-contact onSubmit={send}>
               <label className="aipdf-label" htmlFor="cf-email">Your email</label>
               <input
