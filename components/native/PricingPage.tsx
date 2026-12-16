@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { ProseSection, InlineMd } from "../site/Prose";
+import { siteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 type Period = "monthly" | "yearly";
@@ -29,7 +30,7 @@ export default function PricingPage({ content }: { content: PageContent; route?:
 
   return (
     <>
-      <SiteHeader path="/pricing/" />
+      <SiteHeader config={siteConfig} currentPath="/pricing/" />
       <main id="main">
         <div className="aipdf-wrap">
           <header className="aipdf-pagehead">
@@ -85,17 +86,7 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                       </p>
                       {/* Both billing periods are real links in the page's HTML;
                           the toggle only switches which set is shown. */}
-                      <a
-                        className="aipdf-btn aipdf-btn-primary"
-                        href={CHECKOUT[key]}
-                        data-shipsite-checkout
-                        data-product={tier}
-                        data-shipsite-cta
-                        data-shipsite-moment="page"
-                        data-shipsite-offer={key}
-                      >
-                        Get {name}
-                      </a>
+                      <span className="aipdf-plan-soon" role="note">Coming soon — checkout opens with the paid launch</span>
                       <p className="aipdf-plan-alt">
                         <a
                           className={"aipdf-textlink" + (period === "yearly" ? " aipdf-hidden" : "")}
@@ -180,7 +171,7 @@ export default function PricingPage({ content }: { content: PageContent; route?:
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

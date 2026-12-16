@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { ProseSection, InlineMd } from "../site/Prose";
+import { siteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 export default function ContactPage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
@@ -45,7 +46,7 @@ export default function ContactPage({ content }: { content: PageContent; route?:
 
   return (
     <>
-      <SiteHeader path="/contact/" />
+      <SiteHeader config={siteConfig} currentPath="/contact/" />
       <main id="main">
         <div className="aipdf-wrap aipdf-narrow">
           <header className="aipdf-pagehead">
@@ -90,7 +91,7 @@ export default function ContactPage({ content }: { content: PageContent; route?:
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

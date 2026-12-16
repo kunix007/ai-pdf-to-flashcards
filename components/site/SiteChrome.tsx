@@ -1,97 +1,66 @@
-// The site's shared chrome: the skip link, the header and the footer.
-// Look from the design direction: quiet chrome, one 4px red band as the
-// signature, spaced links, a details-based phone menu (no client script).
 import Link from "next/link";
-import { siteConfig } from "../../lib/site-config";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
+import "./site-chrome.css";
 
-const t = uiStringsFor(siteConfig.language ?? "en");
-const footerGroups = siteConfig.footerGroups ?? [];
-
-const navLinks = siteConfig.routes
-  .filter((route) => route.navLabel && route.routeArchetype !== "legal" && route.path !== "/")
-  .map((route) => ({ label: route.navLabel as string, href: route.path }));
-
-export function SkipLink() {
-  return (
-    <a className="ss-skip" href="#main">
-      {t.skipToContent}
-    </a>
-  );
-}
-
-export function SiteHeader({ path }: { path?: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const u = uiStringsFor("en");
+  const current = currentPath ?? pathname;
   return (
     <header className="ss-header">
-      <div className="ss-header-inner">
-        <Link href="/" className="ss-brand" aria-label={siteConfig.brandName}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={siteConfig.brandLogo ?? undefined} alt="" width={28} height={28} />
-          <span>{siteConfig.brandName}</span>
+      <a className="ss-skip" href="#main">{u.skipToContent}</a>
+      <div className="ss-inner ss-header-inner">
+        <Link href="/" className="ss-brand" aria-label={config.brandName}>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+          ) : (
+            <span className="brand-logo brand-logo-fallback" aria-hidden="true">Aa</span>
+          )}
+          <span className="ss-brand-name">{config.brandName}</span>
         </Link>
         <nav className="ss-nav" aria-label="Main">
-          {navLinks.map((link) => (
+          {config.nav.map((item) => (
             <Link
-              key={link.href}
-              href={link.href}
-              aria-current={path === link.href ? "page" : undefined}
+              key={item.href}
+              href={item.href}
+              className="ss-nav-link"
+              aria-current={current === item.href ? "page" : undefined}
             >
-              {link.label}
+              {item.label}
             </Link>
           ))}
         </nav>
-        <details className="ss-menu">
-          <summary aria-label={t.menuLabel}>{t.menuLabel}</summary>
-          <div className="ss-menu-panel">
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined}>
-                {link.label}
-              </Link>
-            ))}
-            {footerGroups.flatMap((group) =>
-              group.links
-                .filter((link) => !navLinks.some((nav) => nav.href === link.href))
-                .map((link) => (
-                  <Link key={link.href} href={link.href}>
-                    {link.label}
-                  </Link>
-                )),
-            )}
-          </div>
-        </details>
       </div>
     </header>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="ss-footer">
-      <div className="ss-footer-inner">
+      <div className="ss-inner ss-footer-inner">
         <div className="ss-footer-brand">
-          <Link href="/" className="ss-brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={siteConfig.brandLogo ?? undefined} alt="" width={24} height={24} />
-            <span>{siteConfig.brandName}</span>
-          </Link>
-          <p className="ss-footer-note">{siteConfig.footerNote}</p>
+          <span className="ss-brand-name">{config.brandName}</span>
+          <p className="ss-footer-note">{config.footerNote}</p>
         </div>
-        {footerGroups.map((group) => (
-          <div className="ss-footer-group" key={group.title}>
-            <h2>{group.title}</h2>
-            <ul>
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div className="ss-footer-groups">
+          {(config.footerGroups ?? []).map((group) => (
+            <div className="ss-footer-group" key={group.title}>
+              <h3 className="ss-footer-title">{group.title}</h3>
+              <ul className="ss-footer-list">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link className="ss-footer-link" href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="ss-footer-inner ss-footer-small">
-        <p>© {new Date().getFullYear()} {siteConfig.brandName}</p>
-      </div>
+      <div className="ss-inner ss-footer-small">© {new Date().getFullYear()} {config.brandName}</div>
     </footer>
   );
 }

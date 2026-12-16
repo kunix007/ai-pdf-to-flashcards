@@ -2,6 +2,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { ProseSection, InlineMd } from "../site/Prose";
 import type { PageContent } from "../../lib/content";
+import { siteConfig } from "../../lib/site-config";
 
 /** The legal pages' shared prose layout: h1, lede, sections, FAQ. */
 export default function LegalPage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
@@ -9,7 +10,7 @@ export default function LegalPage({ content }: { content: PageContent; route?: u
   const lastUpdated = typeof dm === "string" ? dm : (content as unknown as { dateModified?: string }).dateModified;
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="aipdf-wrap aipdf-narrow">
           <article className="aipdf-article">
@@ -41,7 +42,7 @@ export default function LegalPage({ content }: { content: PageContent; route?: u
           </article>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

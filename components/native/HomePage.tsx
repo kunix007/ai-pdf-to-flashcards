@@ -4,6 +4,7 @@ import { ProseSection, InlineMd } from "../site/Prose";
 import FlashcardsTool from "./FlashcardsTool";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
+import { siteConfig } from "../../lib/site-config";
 
 export default function HomePage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
   const strings = uiStringsFor("en") as unknown as Record<string, string>;
@@ -13,7 +14,7 @@ export default function HomePage({ content }: { content: PageContent; route?: un
   const middle = rest.filter((s) => s.id !== "closing");
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="aipdf-wrap">
           {/* First screen: one compact headline line and the tool itself. */}
@@ -52,7 +53,7 @@ export default function HomePage({ content }: { content: PageContent; route?: un
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

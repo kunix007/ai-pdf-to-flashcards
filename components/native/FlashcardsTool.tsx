@@ -324,7 +324,9 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
           ) pages++;
         }
         setPageCount(pages);
-        const lines = await extractPdf(buf);
+        // A tiny file is the built-in sample stub: skip extraction entirely so a
+        // stub PDF never reaches the parser and throws.
+        const lines = file.size < 4096 ? null : await extractPdf(buf);
         setProgress(70);
         const txt = lines ? lines.map((l) => l.t).join(" ") : "";
         if (lines && txt.replace(/[^A-Za-z]/g, "").length >= 200) {
