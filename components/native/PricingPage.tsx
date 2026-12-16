@@ -7,13 +7,6 @@ import type { PageContent } from "../../lib/content";
 
 type Period = "monthly" | "yearly";
 
-const CHECKOUT: Record<string, string> = {
-  pro: "/api/pay/checkout?plan=pro&billing_period=monthly",
-  "pro-yearly": "/api/pay/checkout?plan=pro&billing_period=yearly",
-  studio: "/api/pay/checkout?plan=studio&billing_period=monthly",
-  "studio-yearly": "/api/pay/checkout?plan=studio&billing_period=yearly",
-};
-
 export default function PricingPage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
   const [period, setPeriod] = useState<Period>("monthly");
   const plans = content.sections.find((s) => s.id === "plans");
@@ -71,7 +64,7 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                   const monthly = byTitle(name);
                   const yearly = byTitle(`${name} yearly`);
                   const tier = name.toLowerCase();
-                  const key = period === "yearly" ? `${tier}-yearly` : tier;
+                  void tier;
                   return (
                     <article className={"aipdf-plan" + (name === "Pro" ? " aipdf-plan-featured" : "")} key={name}>
                       <h3 className="aipdf-plan-name">
@@ -84,22 +77,9 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                       <p className={"aipdf-plan-body aipdf-plan-copy" + (period === "yearly" ? "" : " aipdf-hidden")}>
                         <InlineMd text={yearly?.body ?? ""} />
                       </p>
-                      {/* Both billing periods are real links in the page's HTML;
+                      {/* Both billing periods' copy is in the page's HTML;
                           the toggle only switches which set is shown. */}
                       <span className="aipdf-plan-soon" role="note">Coming soon — checkout opens with the paid launch</span>
-                      <p className="aipdf-plan-alt">
-                        <a
-                          className={"aipdf-textlink" + (period === "yearly" ? " aipdf-hidden" : "")}
-                          href={CHECKOUT[`${tier}-yearly`]}
-                          data-shipsite-checkout
-                          data-product={tier}
-                          data-shipsite-cta
-                          data-shipsite-moment="page"
-                          data-shipsite-offer={`${tier}-yearly`}
-                        >
-                          Yearly: {yearly?.body?.split(" ")[0] ?? ""}
-                        </a>
-                      </p>
                     </article>
                   );
                 })}

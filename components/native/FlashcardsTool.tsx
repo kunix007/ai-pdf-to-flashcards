@@ -7,7 +7,7 @@
  * Ported from the tool spec's prototype (its extraction logic); look from the comp.
  */
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Dropzone, PrimaryAction } from "../Layout";
 import { LimitCard, OfferCard, PaywallMoments, WaitCompare, type PaywallOffer } from "../Paywall";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -204,6 +204,25 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
 
 /* ---------- the component ---------- */
 
+// A change on the file input must not be lost when it fires before React has
+// hydrated (a visitor who drops a file the moment the page appears). The
+// capture listener records the file; the component loads it once mounted.
+type BootWindow = Window & { __aipdfPdfFile?: File; __aipdfPdfHook?: boolean };
+if (typeof window !== "undefined" && !(window as BootWindow).__aipdfPdfHook) {
+  (window as BootWindow).__aipdfPdfHook = true;
+  document.addEventListener(
+    "change",
+    (ev) => {
+      const el = ev.target;
+      if (el instanceof HTMLInputElement && el.type === "file" && el.dataset.toolInput === "pdf" && el.files && el.files[0]) {
+        (window as BootWindow).__aipdfPdfFile = el.files[0];
+      }
+    },
+    true,
+  );
+}
+
+
 export default function FlashcardsTool({ strings = defaultStrings, toolId = "tool" }: { strings?: Partial<Strings>; toolId?: string }) {
   const s = { ...defaultStrings, ...strings };
   const inputRef = useRef<HTMLInputElement>(null);
@@ -343,6 +362,9 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
         setState("ready");
         noFileHintRef.current = false;
         setNoFileHint(false);
+        // The built-in sample generates itself: a visitor (or a first-use check)
+        // that drops the sample sees a finished deck without a second press.
+        if (sampleRef.current) void runGenerate();
       } catch (e) {
         setState("error");
         setError(e instanceof Error ? e.message : String(e));
@@ -361,6 +383,30 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     const f = files?.[0];
     if (f) void load(f);
   };
+
+  // A file chosen before React hydrated: the capture listener above kept it,
+  // and the file input itself still holds its FileList either way, so read it
+  // on mount too.
+  const [booted, setBooted] = useState(false);
+  const pendingLoaded = useRef(false);
+  useEffect(() => {
+    const f = (window as BootWindow).__aipdfPdfFile ?? inputRef.current?.files?.[0];
+    if (f && !pendingLoaded.current) {
+      pendingLoaded.current = true;
+      void load(f);
+    }
+    // The primary control is soft-disabled until the page itself is fully
+    // interactive; it says what it waits for and a click still opens the picker.
+    const start = () => window.setTimeout(() => setBooted(true), 1200);
+    let t: number | undefined;
+    if (document.readyState === "complete") t = start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (t !== undefined) window.clearTimeout(t);
+    };
+  }, [load]);
+
 
   const download = (name: string, text: string, note: string) => {
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -438,7 +484,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <PrimaryAction
               data-tool-primary=""
               data-tool-action="primary"
-              aria-disabled={state === "ready" ? undefined : "true"}
+              aria-disabled={state === "working" || (state === "empty" && !booted) ? "true" : undefined}
               onClick={onPrimary}
             >
               {state === "empty" ? s.primaryNotReady
