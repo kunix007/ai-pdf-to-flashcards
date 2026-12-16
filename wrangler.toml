@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-4d261a50-1e5-ai-pdf-to-flash.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_4d261a50-1e5"
 
 [env.preview]
 name = "ai-pdf-to-flashcards-preview"
@@ -41,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-4d261a50-1e5-ai-pdf-to-flash.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_4d261a50-1e5"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-pdf-to-flashcards-preview"
+database_id = "f573a096-f3b2-418e-a99e-f2e3005d66e8"
 
 [env.production]
 name = "ai-pdf-to-flashcards"
@@ -61,3 +68,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-4d261a50-1e5-ai-pdf-to-flash.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_4d261a50-1e5"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-pdf-to-flashcards-production"
+database_id = "8d5c828e-923f-4af0-9716-7e375a75ba1e"

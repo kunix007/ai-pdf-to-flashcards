@@ -6,6 +6,7 @@
 //   "enforce"             -> script-src joins the enforced header, by an
 //                            explicit per-site decision.
 // The default used to be Content-Security-Policy-Report-Only with no report
+import { handleApi } from "./backend/api.mjs";
 // endpoint: it enforced nothing, reported nowhere, and every browser logged a
 // console error about it on every page, which the QA tester reported as the
 // site's defect (Mashup Creator run_0a7bd2d5-2e9-infra-qa, 2026-11-14).
@@ -197,11 +198,17 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 export default {
-  async fetch(request, env, ctx) {
-    const secureUrl = httpsRedirectFor(request.url);
+  async fetch(request, env, ctx) {    const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (/^\/api\//i.test(new URL(request.url).pathname)) {
+      const api = await handleApi(request, env, ctx);
+      const headers = new Headers(api.headers);
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Cache-Control", "no-store");
+      return new Response(api.body, { status: api.status, headers });
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

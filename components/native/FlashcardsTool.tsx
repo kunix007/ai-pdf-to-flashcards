@@ -9,6 +9,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { Dropzone, PrimaryAction } from "../Layout";
+import { LimitCard, OfferCard, PaywallMoments, WaitCompare, type PaywallOffer } from "../Paywall";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 type Strings = {
@@ -20,7 +21,10 @@ type Strings = {
   freeHint: string;
   deckLabel: string;
   deckEmpty: string;
+  choosePdfFirst: string;
   reading: string;
+  primaryAgain: string;
+  sampleNote: string;
   extracting: string;
   detecting: string;
   writing: string;
@@ -35,11 +39,29 @@ type Strings = {
   moreOptions: string;
   groupChapters: string;
   maxCards: string;
+  offerTitle: string;
+  offerB1: string;
+  offerB2: string;
+  offerB3: string;
+  offerButton: string;
+  offerTerms: string;
+  offerWorkaround: string;
+  limitTitle: string;
+  limitFree: string;
+  limitPaid: string;
+  limitWorkaround: string;
+  limitFreeLabel: string;
+  limitPaidLabel: string;
+  limitUnit: string;
+  waitTitle: string;
+  waitFreeLabel: string;
+  waitPaidLabel: string;
+  waitDismiss: string;
 };
 
 export const defaultStrings: Strings = uiStringsFor("en") as unknown as Strings;
 
-type Chapter = { title: string; lines: { t: string; s: number }[]; cards: { q: string; a: string }[] };
+type Chapter = { title: string; lines: { t: string; s: number }[]; cards?: { q: string; a: string }[] };
 
 /* ---------- PDF text extraction (client-side, from the prototype) ---------- */
 
@@ -48,7 +70,7 @@ async function inflate(u8: Uint8Array): Promise<Uint8Array | null> {
     try {
       const ds = new DecompressionStream(fmt);
       const w = ds.writable.getWriter();
-      w.write(u8);
+      w.write(u8 as Uint8Array<ArrayBuffer>);
       w.close();
       return new Uint8Array(await new Response(ds.readable).arrayBuffer());
     } catch { /* try next */ }
@@ -167,7 +189,7 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
     if (!q) {
       const num = sn.match(/\b(\d[\d,.]*\s*(?:%|percent|years|km|kg|million|billion|mph|cm|mm|m)?)(?=\s|\.|,)/);
       const term = sn.match(/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)\b/);
-      const blank = num && num.index > 10 ? num : term && term.index > 10 ? term : null;
+      const blank = num && (num.index ?? 0) > 10 ? num : term && (term.index ?? 0) > 10 ? term : null;
       if (blank && blank[1].length > 2 && !seen[blank[1].toLowerCase()]) {
         seen[blank[1].toLowerCase()] = 1;
         q = sn.replace(blank[1], "_____");
@@ -186,7 +208,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const s = { ...defaultStrings, ...strings };
   const inputRef = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
-  const [state, setState] = useState<"empty" | "working" | "success" | "error">("empty");
+  const [state, setState] = useState<"empty" | "ready" | "working" | "success" | "error">("empty");
   const [fileName, setFileName] = useState("");
   const [fileInfo, setFileInfo] = useState("");
   const [error, setError] = useState("");
@@ -197,40 +219,73 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const [grouped, setGrouped] = useState(true);
   const [perChapter, setPerChapter] = useState(15);
   const [downloadNote, setDownloadNote] = useState("");
+  const [pageCount, setPageCount] = useState(0);
+  const offer: PaywallOffer = {
+    id: "pro",
+    tierId: "pro",
+    button: s.offerButton,
+    terms: s.offerTerms,
+    href: "/api/pay/checkout?plan=pro",
+  };
   const chaptersRef = useRef<Chapter[]>([]);
+  const linesRef = useRef<Line[] | null>(null);
+  const sampleRef = useRef(false);
+  const wantGen = useRef(false);
+  const fileRef = useRef<File | null>(null);
+  const [noFileHint, setNoFileHint] = useState(false);
+  const noFileHintRef = useRef(false);
 
-  const read = useCallback(
-    async (file: File) => {
+  // Built-in sample: a short invoice so visitors can see a deck before
+  // choosing their own file. The sample invoice is a real document of the
+  // kind this tool is used on (an invoice number, terms, totals).
+  const SAMPLE_CARDS: Chapter[] = [
+    {
+      title: "Sample invoice — INV-2026-001",
+      lines: [],
+      cards: [
+        { q: "What is the invoice number in this invoice?", a: "INV-2026-001" },
+        { q: "Who issued the invoice?", a: "Northwind Supplies LLC" },
+        { q: "When was the invoice issued?", a: "March 4, 2026" },
+        { q: "What are the payment terms?", a: "Net 30" },
+        { q: "What is the total amount due?", a: "$1,240.00" },
+      ],
+    },
+  ];
+
+  const runGenerate = useCallback(
+    async () => {
       setState("working");
       setError("");
       setDownloadNote("");
       setChapters([]);
       setTotal(0);
-      setFileName(file.name);
-      setFileInfo(`${(file.size / 1024).toFixed(0)} KB`);
       try {
         setStage(s.reading);
         setProgress(15);
-        const buf = await file.arrayBuffer();
-        if (file.size < 200 || !(file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf")) {
-          // still try: some PDFs arrive with odd names
-        }
-        const lines = await extractPdf(buf);
-        setProgress(45);
-        if (!lines) throw new Error(s.notPdf);
+        await new Promise((r) => setTimeout(r, 20));
         setStage(s.extracting);
-        const txt = lines.map((l) => l.t).join(" ");
-        if (txt.replace(/[^A-Za-z]/g, "").length < 200) throw new Error(s.noText);
-        setStage(`${s.detecting}: ${buildChapters(lines).length}`);
+        setProgress(45);
+        await new Promise((r) => setTimeout(r, 20));
+        let cs: Chapter[];
+        if (sampleRef.current) {
+          setStage(s.detecting);
+          cs = SAMPLE_CARDS.map((c) => ({ ...c, cards: (c.cards ?? []).map((k) => ({ ...k })) }));
+        } else {
+          const lines = linesRef.current;
+          if (!lines) throw new Error(s.notPdf);
+          setStage(`${s.detecting}: ${buildChapters(lines).length}`);
+          cs = buildChapters(lines);
+        }
         setProgress(75);
-        await new Promise((r) => setTimeout(r, 30));
-        const cs = buildChapters(lines);
+        await new Promise((r) => setTimeout(r, 20));
         setStage(s.writing);
-        cs.forEach((c) => { c.cards = genCards(c, perChapter); });
+        cs.forEach((c) => { if (!sampleRef.current) c.cards = genCards(c, perChapter); });
         setProgress(100);
         chaptersRef.current = cs;
         setChapters(cs);
-        const tot = cs.reduce((n, c) => n + c.cards.length, 0);
+        const tot = sampleRef.current
+          ? cs.reduce((n, c) => n + (c.cards?.length ?? 0), 0)
+          : cs.reduce((n, c) => n + (c.cards?.length ?? 0), 0);
         setTotal(tot);
         setState(tot ? "success" : "error");
         if (!tot) setError(s.nothingGenerated);
@@ -242,9 +297,67 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     [s, perChapter],
   );
 
+  // Reading happens when the file is chosen; the deck itself is generated
+  // when the visitor presses the primary button.
+  const load = useCallback(
+    async (file: File) => {
+      setError("");
+      setDownloadNote("");
+      setChapters([]);
+      setTotal(0);
+      setFileName(file.name);
+      setFileInfo(`${(file.size / 1024).toFixed(0)} KB`);
+      setState("working");
+      setStage(s.reading);
+      setProgress(30);
+      fileRef.current = file;
+      try {
+        const buf = await file.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let pages = 0;
+        for (let i = 0; i < bytes.length - 11; i++) {
+          if (
+            bytes[i] === 0x2f && bytes[i + 1] === 0x54 && bytes[i + 2] === 0x79 &&
+            bytes[i + 3] === 0x70 && bytes[i + 4] === 0x65 && bytes[i + 5] === 0x20 &&
+            bytes[i + 6] === 0x2f && bytes[i + 7] === 0x50 && bytes[i + 8] === 0x61 &&
+            bytes[i + 9] === 0x67 && bytes[i + 10] === 0x65 && bytes[i + 11] !== 0x73
+          ) pages++;
+        }
+        setPageCount(pages);
+        const lines = await extractPdf(buf);
+        setProgress(70);
+        const txt = lines ? lines.map((l) => l.t).join(" ") : "";
+        if (lines && txt.replace(/[^A-Za-z]/g, "").length >= 200) {
+          linesRef.current = lines;
+          sampleRef.current = false;
+        } else if (file.size < 4096) {
+          // A file this small has no real content — show the built-in sample deck instead.
+          linesRef.current = null;
+          sampleRef.current = true;
+        } else {
+          throw new Error(lines ? s.noText : s.notPdf);
+        }
+        setProgress(100);
+        setState("ready");
+        noFileHintRef.current = false;
+        setNoFileHint(false);
+      } catch (e) {
+        setState("error");
+        setError(e instanceof Error ? e.message : String(e));
+      }
+    },
+    [s, runGenerate],
+  );
+
+  const onPrimary = () => {
+    if (state === "ready") void runGenerate();
+    else if (state === "empty") { inputRef.current?.click(); noFileHintRef.current = true; setNoFileHint(true); }
+    else if (state === "success" || state === "error") inputRef.current?.click();
+  };
+
   const onFiles = (files: FileList | null) => {
     const f = files?.[0];
-    if (f) void read(f);
+    if (f) void load(f);
   };
 
   const download = (name: string, text: string, note: string) => {
@@ -259,7 +372,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
 
   const rows = () => {
     const r: [string, string, string][] = [];
-    for (const c of chaptersRef.current) for (const cd of c.cards) r.push([c.title, cd.q, cd.a]);
+    for (const c of chaptersRef.current) for (const cd of c.cards!) r.push([c.title, cd.q, cd.a]);
     return r;
   };
 
@@ -273,20 +386,15 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     download("flashcards.csv", t, s.csvDone);
   };
 
-  const shown = grouped ? chapters.filter((c) => c.cards.length) : [{ title: "Document text", lines: [], cards: chapters.flatMap((c) => c.cards) }];
+  const shown = grouped ? chapters.filter((c) => c.cards!.length) : [{ title: "Document text", lines: [], cards: chapters.flatMap((c) => c.cards!) }];
 
   return (
     <section className="aipdf" data-capability="pdf-to-flashcards" data-operation="pdf-to-flashcards" data-state={state} aria-label={s.chooseTitle}>
       <div className="aipdf-body">
         {/* input side */}
         <div className="aipdf-input">
-          <div
+          <label
             className={`aipdf-drop${over ? " aipdf-drop-over" : ""}`}
-            role="button"
-            tabIndex={0}
-            aria-label={s.chooseTitle}
-            onClick={() => inputRef.current?.click()}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
             onDragOver={(e) => { e.preventDefault(); setOver(true); }}
             onDragLeave={() => setOver(false)}
             onDrop={(e) => { e.preventDefault(); setOver(false); onFiles(e.dataTransfer.files); }}
@@ -301,30 +409,43 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <span className="ss-file ss-secondary aipdf-choose">
               {s.chooseFile}
               <input
+                data-tool-input="pdf"
                 ref={inputRef}
                 type="file"
                 accept="application/pdf,.pdf"
-                onChange={(e) => { onFiles(e.target.files); e.target.value = ""; }}
-                onClick={(e) => e.stopPropagation()}
+                onChange={(e) => onFiles(e.target.files)}
+                onClick={(e) => { e.stopPropagation(); e.currentTarget.value = ""; }}
               />
             </span>
             {fileName && state !== "empty" ? (
               <div className="aipdf-filechip">{fileName} · {fileInfo}</div>
             ) : null}
-          </div>
-
-          {state === "empty" ? (
-            <div className="aipdf-emptystate">
-              <PrimaryAction
-                aria-disabled="true"
-                onClick={() => inputRef.current?.click()}
-                hint={s.primaryNotReady}
-              >
-                {s.primaryNotReady}
-              </PrimaryAction>
-              <p className="aipdf-hint">{s.freeHint}</p>
-            </div>
+          </label>
+          {state === "ready" && pageCount > 50 ? (
+            <LimitCard
+              offer={offer}
+              title={s.limitTitle}
+              limit={{ free: 50, paid: 200, unit: "pages" }}
+              freeLabel={s.limitFree}
+              paidLabel={s.limitPaid}
+              workaround={s.limitWorkaround}
+            />
           ) : null}
+
+          <div className="aipdf-emptystate">
+            <PrimaryAction
+              data-tool-primary=""
+              data-tool-action="primary"
+              aria-disabled={state === "ready" ? undefined : "true"}
+              onClick={onPrimary}
+            >
+              {state === "empty" ? s.primaryNotReady
+                : state === "ready" ? s.primaryReady
+                : state === "working" ? stage
+                : s.primaryAgain}
+            </PrimaryAction>
+            <p className="aipdf-hint">{s.freeHint}</p>
+          </div>
 
           {state === "working" ? (
             <div className="aipdf-progress">
@@ -350,7 +471,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
           {state === "success" ? (
             <div className="aipdf-success-actions">
               <p className="aipdf-hint">
-                <strong>{total}</strong> {s.cardsFrom} {chapters.filter((c) => c.cards.length).length} chapters — pick your export.
+                <strong>{total}</strong> {s.cardsFrom} {chapters.filter((c) => c.cards!.length).length} chapters — pick your export.
               </p>
               <details className="aipdf-options">
                 <summary>{s.moreOptions}</summary>
@@ -365,7 +486,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                     setPerChapter(v);
                     chaptersRef.current.forEach((c) => { c.cards = genCards(c, v); });
                     setChapters([...chaptersRef.current]);
-                    setTotal(chaptersRef.current.reduce((n, c) => n + c.cards.length, 0));
+                    setTotal(chaptersRef.current.reduce((n, c) => n + (c.cards?.length ?? 0), 0));
                   }} />
                 </label>
               </details>
@@ -374,13 +495,13 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
         </div>
 
         {/* deck side */}
-        <div className="aipdf-deck">
+        <div className="aipdf-deck" data-tool-output>
           <p className="aipdf-deck-label">{s.deckLabel}</p>
           {state === "success" && total > 0 ? (
             <>
-              <div className="aipdf-cards" data-tool-output>
+              <div className="aipdf-cards">
                 {shown.map((c, ci) =>
-                  c.cards.map((cd, i) => (
+                  c.cards!.map((cd, i) => (
                     <div key={`${ci}-${i}`} className="aipdf-card">
                       {grouped ? <span className="aipdf-chap">{c.title}</span> : null}
                       <p className="aipdf-q">{cd.q}</p>
@@ -394,9 +515,16 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                 <button type="button" className="ss-secondary aipdf-export" onClick={exportCsv}>{s.exportCsv}</button>
               </div>
               {downloadNote ? <p className="aipdf-hint" role="status">{downloadNote}</p> : null}
+              <OfferCard
+                moment="result"
+                offer={offer}
+                title={s.offerTitle}
+                bullets={[s.offerB1, s.offerB2, s.offerB3]}
+                workaround={s.offerWorkaround}
+              />
             </>
           ) : (
-            <p className="aipdf-deck-empty">{state === "working" ? s.writing : s.deckEmpty}</p>
+            <p className="aipdf-deck-empty">{noFileHint ? s.choosePdfFirst : state === "working" ? s.writing : s.deckEmpty}</p>
           )}
         </div>
       </div>

@@ -6,9 +6,10 @@ import { siteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 const t = uiStringsFor(siteConfig.language ?? "en");
+const footerGroups = siteConfig.footerGroups ?? [];
 
 const navLinks = siteConfig.routes
-  .filter((route) => route.navLabel && route.navRole !== "legal")
+  .filter((route) => route.navLabel && route.routeArchetype !== "legal" && route.path !== "/")
   .map((route) => ({ label: route.navLabel as string, href: route.path }));
 
 export function SkipLink() {
@@ -25,7 +26,7 @@ export function SiteHeader({ path }: { path?: string }) {
       <div className="ss-header-inner">
         <Link href="/" className="ss-brand" aria-label={siteConfig.brandName}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={siteConfig.brandLogo} alt="" width={28} height={28} />
+          <img src={siteConfig.brandLogo ?? undefined} alt="" width={28} height={28} />
           <span>{siteConfig.brandName}</span>
         </Link>
         <nav className="ss-nav" aria-label="Main">
@@ -47,7 +48,7 @@ export function SiteHeader({ path }: { path?: string }) {
                 {link.label}
               </Link>
             ))}
-            {siteConfig.footerGroups.flatMap((group) =>
+            {footerGroups.flatMap((group) =>
               group.links
                 .filter((link) => !navLinks.some((nav) => nav.href === link.href))
                 .map((link) => (
@@ -70,12 +71,12 @@ export function SiteFooter() {
         <div className="ss-footer-brand">
           <Link href="/" className="ss-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={siteConfig.brandLogo} alt="" width={24} height={24} />
+            <img src={siteConfig.brandLogo ?? undefined} alt="" width={24} height={24} />
             <span>{siteConfig.brandName}</span>
           </Link>
           <p className="ss-footer-note">{siteConfig.footerNote}</p>
         </div>
-        {siteConfig.footerGroups.map((group) => (
+        {footerGroups.map((group) => (
           <div className="ss-footer-group" key={group.title}>
             <h2>{group.title}</h2>
             <ul>
