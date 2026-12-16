@@ -272,8 +272,9 @@ body {
 .aipdf-pagehead {
   margin-bottom: 2rem;
 }
-.aipdf-pagehead h1 {
-  font-size: 2.25rem;
+.aipdf-pagehead h1,
+.aipdf-pagehead-title {
+  font-size: var(--text-display);
   line-height: 1.15;
   margin: 0 0 0.75rem;
   text-wrap: balance;

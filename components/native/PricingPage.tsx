@@ -27,7 +27,7 @@ export default function PricingPage({ content }: { content: PageContent; route?:
       <main id="main">
         <div className="aipdf-wrap">
           <header className="aipdf-pagehead">
-            <h1>{content.h1}</h1>
+            <h1 className="aipdf-pagehead-title">{content.h1}</h1>
             <p className="aipdf-lede"><InlineMd text={content.heroText} /></p>
           </header>
 
