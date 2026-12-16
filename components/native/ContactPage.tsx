@@ -99,6 +99,11 @@ export default function ContactPage({ content }: { content: PageContent; route?:
           <div className="aipdf-prose">
             {rest.slice(1).map((s) => <ProseSection key={s.id ?? s.title} section={s} />)}
           </div>
+
+          <section className="aipdf-section aipdf-closing" id="next">
+            <h2>Start a deck</h2>
+            <p>If a deck is what you came for, the free tool on the home page is where to begin: <a className="aipdf-textlink" href="/">Turn a PDF into flashcards</a>.</p>
+          </section>
         </div>
       </main>
       <SiteFooter config={siteConfig} />

@@ -42,16 +42,11 @@ export const exampleCards: ExampleCard[] = [
     question: "Who assassinated Archduke Franz Ferdinand, and when?",
     answer: "Gavrilo Princip, a Bosnian Serb student, on 28 June 1914 in Sarajevo.",
   },
-  {
-    chapter: "The origins of the First World War",
-    question: "Why did a regional quarrel in 1914 become a general European war?",
-    answer: "The alliance system pulled all six great powers in within weeks of Austria-Hungary declaring war on Serbia.",
-  },
 ];
 
 export const exportPreview = {
   intro:
-    "Here is the deck the tool wrote from the excerpt above, in both download formats — the first card shows how a line is laid out in each file.",
+    "Here is the deck the tool wrote from the excerpt above, as an Anki import block — the first card shows how a line is laid out.",
   ankiHeading: "Anki import (tab-separated, deck name as a header line)",
   anki:
     "#separator:tab\n#html:false\n#deck:HIST 204 — Week 9\nRoughly how much did Germany's army grow between 1900 and 1913?\tFrom about 545,000 to 760,000 men.\nWhich two alliance blocs faced each other in Europe before 1914?\tThe Triple Alliance (Germany, Austria-Hungary, Italy) and the Triple Entente (France, Russia, Britain).",
