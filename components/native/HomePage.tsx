@@ -2,6 +2,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { ProseSection, InlineMd } from "../site/Prose";
 import FlashcardsTool from "./FlashcardsTool";
+import HomeExample from "./HomeExample";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import { siteConfig } from "../../lib/site-config";
@@ -43,6 +44,7 @@ export default function HomePage({ content }: { content: PageContent; route?: un
                 </dl>
               </section>
             ) : null}
+            <HomeExample />
             {closing.map((s) => (
               <section className="aipdf-section aipdf-closing" key={s.id ?? s.title} id={s.id}>
                 <h2>{s.title}</h2>

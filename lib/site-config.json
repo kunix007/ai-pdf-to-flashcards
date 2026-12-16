@@ -985,5 +985,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-ML7G2VK6YE"
   }
 }
