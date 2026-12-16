@@ -1,0 +1,203 @@
+{
+  "title": "Pricing – AI PDF to Flashcards",
+  "description": "Free on-device flashcard generation, or a paid plan that handles longer PDFs with a stronger cloud model. Plans from $6 a month. Cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "Plans are for students who turn course PDFs into decks week after week. The free tool runs on your own device and needs no plan; a plan generates the deck on a server in seconds and takes longer files.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Every tier can be bought monthly or yearly; the yearly billing costs less per month for the same entitlements.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. On-device generation in your browser, no account. PDFs up to 50 pages. Anki-importable file and CSV export. Use it on the home page."
+        },
+        {
+          "title": "Pro",
+          "body": "$6 a month. Cloud generation in seconds with a stronger cloud model, PDFs up to 200 pages, 30 cloud generations a month. Cancels anytime."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$5.00 a month, billed $60 yearly (save 17%). The same entitlements as Pro monthly: 30 cloud generations a month, PDFs up to 200 pages."
+        },
+        {
+          "title": "Studio",
+          "body": "$12 a month. PDFs up to 300 pages, 100 cloud generations a month, and your cloud jobs are handled first in exam weeks. Cancels anytime."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$10.00 a month, billed $120 yearly (save 17%). The same entitlements as Studio monthly: 100 cloud generations a month, PDFs up to 300 pages."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The table lists every limit that differs between the tiers.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly price",
+              "Free",
+              "$6"
+            ]
+          },
+          {
+            "cells": [
+              "Annual billing",
+              "Not offered",
+              "$60 a year"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud generations a month",
+              "0",
+              "30"
+            ]
+          },
+          {
+            "cells": [
+              "Pages per PDF",
+              "50",
+              "200"
+            ]
+          },
+          {
+            "cells": [
+              "Generation method",
+              "In your browser",
+              "On a server, in seconds"
+            ]
+          },
+          {
+            "cells": [
+              "Model",
+              "Small on-device model",
+              "Stronger cloud model"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud jobs in exam weeks",
+              "Standard order",
+              "Standard order"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "trust-line",
+      "title": "Buy with confidence",
+      "body": "Secure checkout. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "The first payment is taken at checkout through the hosted payment page, then the plan renews automatically each month or year until you cancel. The checkout states any tax due on top of the plan price."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel anytime from your account. The plan stays active until the end of the period you paid for, and the tool keeps working free without a plan."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "If a charge went wrong, write to us through the [contact form](/contact/) with the receipt, and we will look at it under the [refund policy](/refund/)."
+    },
+    {
+      "question": "What happens when my cloud generations run out?",
+      "answer": "The tool keeps working free as always, and the allowance resets at the start of the next billing cycle."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "AI PDF to Flashcards Pro and Studio plans",
+        "description": "Paid plans for AI PDF to Flashcards: faster generation, longer PDFs and a monthly cloud allowance.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "6.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "12.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "120.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When am I charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The first payment is taken at checkout, then the plan renews automatically each month or year until you cancel. The checkout states any tax due."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime from your account. The plan stays active until the end of the period you paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact form with the receipt and we will look at it under the refund policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my cloud generations run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool keeps working free, and the allowance resets at the start of the next billing cycle."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

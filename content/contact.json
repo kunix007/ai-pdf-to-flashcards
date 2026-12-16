@@ -1,0 +1,42 @@
+{
+  "title": "Contact – AI PDF to Flashcards",
+  "description": "Write to the site's owner about a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Write through the form on this page. It reaches the owner of AI PDF to Flashcards directly, and you will hear back within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "Tell us what you were doing and what you expected, so your message can be acted on without a round of questions.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Name the section of the PDF and the answer you expected, and paste the card the tool wrote."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where the tool fell short of it."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the receipt from the payment page and the plan you bought."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say whether you want your account email or your records deleted."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "This site makes flashcards. It does not tutor course subjects, recover a deck you did not export, or advise on exam content. Plan prices and refund terms are answered on [pricing](/pricing/) and the [refund policy](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact"
+  }
+}

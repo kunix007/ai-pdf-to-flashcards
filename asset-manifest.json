@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/monthly-price.svg",
+    "/images/entities/annual-billing.svg",
+    "/images/entities/cloud-generations-a-month.svg",
+    "/images/entities/pages-per-pdf.svg",
+    "/images/entities/generation-method.svg",
+    "/images/entities/model.svg",
+    "/images/entities/cloud-jobs-in-exam-weeks.svg"
+  ],
+  "missing": []
+}

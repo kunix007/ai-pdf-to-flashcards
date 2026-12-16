@@ -1,0 +1,93 @@
+{
+  "title": "Refunds & Cancellations – AI PDF to Flashcards",
+  "description": "How cancellations and refunds work for AI PDF to Flashcards plans: cancel anytime, what happens to your remaining cloud generations, and how to request a refund.",
+  "h1": "Refunds & cancellations",
+  "heroText": "You can cancel a paid plan at any time, and your plan keeps working until the end of the period you already paid for. If something went wrong with a charge, write to us through the contact form and we will sort it out.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-cancelling-works",
+      "title": "How cancelling works",
+      "body": "Cancel whenever you like through the checkout provider's subscription management, or ask us to cancel for you through the contact form. Your plan stays active until the last day you have paid for, and it does not renew after that.",
+      "items": [
+        {
+          "title": "What you keep until the period ends",
+          "body": "Your monthly cloud deck generations stay usable until the period ends, and any decks you already exported as an Anki import file or CSV are yours to keep forever."
+        },
+        {
+          "title": "What does not carry over",
+          "body": "Unused generations reset each month and are not refunded or banked when you cancel. Decks made with the free on-device tool are unaffected, because free use never touches your plan."
+        }
+      ]
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "A refund request goes through the contact form, not an automated button, because it is a person reading it. Tell us the email you paid with and what went wrong.",
+      "items": [
+        {
+          "title": "We refund without argument",
+          "body": "A duplicate charge, a charge after you cancelled, or a month where the cloud generation feature never worked for you — we refund it in full, no questions."
+        },
+        {
+          "title": "What we cannot refund",
+          "body": "Months you used but simply no longer need, or decks you downloaded and only later decided not to study. Cancelling stops the next charge instead."
+        }
+      ]
+    },
+    {
+      "id": "not-covered-by-a-plan",
+      "title": "What never needs a refund",
+      "body": "The tool itself is free: upload pdf files on the home page, get chapter-grouped question answer cards, and export in the export formats on offer, all without an account or a charge. That side of the site has nothing to refund.",
+      "items": [
+        {
+          "title": "Free means free",
+          "body": "There is no free daily allowance of paid generations to run out of — the on-device path has no count at all. Only the stronger cloud model is paid, so a plan is the only thing money can change here."
+        },
+        {
+          "title": "A note on scanned files",
+          "body": "The on-device reader needs a text layer, so scanned pdf ocr conversion is not something the free path promises. If a scanned file led you to buy a plan, tell us — we would rather refund than keep a purchase that did not do the job."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel my subscription?",
+      "answer": "Cancel through your checkout provider's subscription settings, or send a message through the contact form and we will cancel it for you. Your plan runs until the end of the period you paid for, then stops renewing. Your exported decks stay yours."
+    },
+    {
+      "question": "Can I get a refund for a month I already paid?",
+      "answer": "Yes, in three cases: a duplicate charge, a charge after cancellation, or a month where the cloud generation feature never worked. Write through the contact form with the email you paid from. Months you used but no longer need are handled by cancelling instead."
+    },
+    {
+      "question": "Do my decks disappear when I cancel?",
+      "answer": "No. Every deck you exported, whether as an Anki import file or a CSV, stays on your device and imports into your spaced repetition app as before. Cancelling only stops future cloud generations."
+    },
+    {
+      "question": "What if the free tool doesn't work for my file?",
+      "answer": "The free path runs on your device and works on PDFs with a text layer, such as lecture slides saved digitally. A scanned page without one cannot be read there. If you bought a plan expecting a different result, tell us through the contact form and we will refund the purchase."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds & cancellations",
+    "description": "How cancellations and refunds work for AI PDF to Flashcards plans.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI PDF to Flashcards"
+    }
+  }
+}

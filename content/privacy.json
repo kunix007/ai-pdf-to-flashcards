@@ -1,0 +1,53 @@
+{
+  "title": "Privacy Policy – AI PDF to Flashcards",
+  "description": "What the tool processes, where free and paid generation run, how long anything is kept, and how to reach us about your data.",
+  "h1": "Privacy Policy",
+  "heroText": "This page says what the site processes, who processes it, how long it is kept and what you can ask for.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What is processed",
+      "body": "The site handles only what the tool needs to do its job.",
+      "items": [
+        {
+          "title": "Your PDF",
+          "body": "On the free path the file is parsed and turned into cards entirely in your browser and never uploaded. When you generate with a paid plan, the file's text is sent to the site's server and processed there for that one request."
+        },
+        {
+          "title": "Account email",
+          "body": "Collected when you buy a plan, so the plan can be delivered and restored. It is used for nothing else."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card details are entered on the hosted payment page and are handled by the payment provider. The site itself stores no card numbers."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is the only way a file ever leaves your browser: on the free path it stays there and is parsed on your own device. A file sent for a paid cloud generation is used for that one request and is not shared with anyone else."
+    },
+    {
+      "id": "retention",
+      "title": "How long it is kept",
+      "body": "A PDF sent for a paid cloud generation is kept only for that request. Account email and checkout records are kept while the plan is active and as long as billing records must be kept.",
+      "items": [
+        {
+          "title": "No advertising",
+          "body": "The site runs no ad network and no tracking cookies. The cookies the site does set are described on the cookies page."
+        },
+        {
+          "title": "Your rights",
+          "body": "Ask for a copy of your records or their deletion through the [contact form](/contact/), and we will act on it."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy"
+  }
+}

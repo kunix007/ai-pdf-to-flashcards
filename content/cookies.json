@@ -1,0 +1,25 @@
+{
+  "title": "Cookie Policy — AI PDF to Flashcards",
+  "description": "Cookie Policy for AI PDF to Flashcards: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI PDF to Flashcards. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they go live. The only cookies ever set are the narrow ones the site's own features need: a session cookie keeps you signed in after you buy a plan, so your allowance applies on your next visit, and the hosted payment page may set its own cookies to complete a payment securely — those are handled by the payment provider. You can clear what is set at any time in your browser settings, described further in the [Privacy Policy](/privacy/)."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks are the property of their respective owners."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-16"
+  }
+}

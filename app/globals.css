@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* AI PDF to Flashcards — the site's own palette, from the design recipe. */
+:root {
+  --background: #edf1f5;
+  --surface: #ffffff;
+  --text: #17222e;
+  --text-muted: #4c5d70;
+  --accent: #b3122e;
+  --accent-deep: #7d0d22;
+  --on-accent: #ffffff;
+  --accent-soft: #f8e6ea;
+  --accent-line: #e3aeb9;
+  --secondary: #1d4f8f;
+  --secondary-ink: #ffffff;
+  --secondary-soft: #e4edf8;
+  --secondary-line: #a9c2e0;
+  --line: #c9d3dd;
+  --radius: 12px;
+  --radius-control: 8px;
+}
+
+body {
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Red band signature: 4px solid band on top of painted panels. Never a 1px rule. */
+.aipdf-tool,
+.aipdf-band {
+  position: relative;
+}
+.aipdf-tool::before,
+.aipdf-band::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--accent);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* tool internals */
+.aipdf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+@media (max-width: 860px) {
+  .aipdf-layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+.aipdf-hint {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.aipdf-filechip {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+.aipdf-emptystate {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.aipdf-progress {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.aipdf-stage {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.aipdf-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.aipdf-steps li.done {
+  color: var(--secondary);
+  font-weight: 700;
+}
+.aipdf-error {
+  color: var(--accent-deep);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+.aipdf-success-actions {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.aipdf-options {
+  font-size: 0.875rem;
+}
+.aipdf-options summary {
+  cursor: pointer;
+  color: var(--secondary);
+  font-weight: 700;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.aipdf-opt {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  color: var(--text);
+}
+.aipdf-opt input[type="number"] {
+  width: 5rem;
+}
+.aipdf-deck {
+  background: var(--background);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  min-height: 240px;
+}
+.aipdf-deck-label {
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+.aipdf-deck-empty {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+.aipdf-cards {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 340px;
+  overflow: auto;
+  animation: aipdf-in 300ms ease-out;
+}
+.aipdf-card {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  padding: 0.875rem 1rem;
+}
+.aipdf-chap {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 0.25rem;
+}
+.aipdf-q {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.aipdf-a {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.aipdf-exports {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.aipdf-export {
+  background: var(--secondary);
+  color: var(--secondary-ink);
+  border: 0;
+  border-radius: var(--radius-control);
+  padding: 0.625rem 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.aipdf-export:hover {
+  background: #16407a;
+}
+@keyframes aipdf-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aipdf-cards {
+    animation: none;
+  }
+}
+
+/* content pages */
+.aipdf-page {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+.aipdf-prose h2 {
+  margin-top: 2rem;
+}
+.aipdf-prose p {
+  max-width: 62ch;
+}

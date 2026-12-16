@@ -1,0 +1,133 @@
+{
+  "title": "AI PDF to Flashcards – Free, No Sign-up",
+  "description": "Turn a PDF into question-answer flashcards in your browser, free and without an account. Cards grouped by chapter, Anki and CSV export.",
+  "h1": "AI PDF to Flashcards",
+  "heroText": "AI PDF to Flashcards turns a lecture PDF into a study deck without an account. Your file is read and turned into cards on your own device, so nothing is uploaded, and PDFs up to 50 pages are free. Download the result as an Anki-importable file or a CSV export and keep revising in the app you already use.",
+  "ctas": [
+    {
+      "label": "Turn a PDF into flashcards",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what a plan adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-explanation",
+      "title": "How the deck is made",
+      "body": "The tool above does one job: it reads a text PDF and writes a study deck from it. Parsing and card writing happen inside your browser, so the work starts the moment a file is chosen and nothing is sent anywhere.",
+      "items": [
+        {
+          "title": "Question-answer cards",
+          "body": "The flashcard generator writes a question and a short answer for each point in the document, the way you would write them yourself before an exam."
+        },
+        {
+          "title": "Chapter groups",
+          "body": "Cards come back grouped by the chapters and headings of the original file, so a study deck follows the same order as the course."
+        },
+        {
+          "title": "Lecture slides",
+          "body": "Slides exported to PDF from lecture software carry their text, so lecture slides go through the same pipeline and join the same deck."
+        },
+        {
+          "title": "CSV export",
+          "body": "Download the deck as an Anki-importable file or a CSV export for any other flashcard app or spreadsheet."
+        },
+        {
+          "title": "Where the work runs",
+          "body": "The PDF is parsed and every card is written on your own device by a small model that loads in the browser. See what that means for your file in the [Privacy Policy](/privacy/)."
+        },
+        {
+          "title": "Long files",
+          "body": "A bigger file simply takes longer on the device. The free tool always finishes the deck it starts; it does not stop halfway or hide the last pages behind a payment."
+        }
+      ]
+    },
+    {
+      "id": "paid-plan",
+      "title": "The faster paid plan",
+      "body": "Everything above stays free. A paid plan writes the deck on a server with a stronger cloud model, in seconds instead of a few minutes, and it takes PDFs beyond the free 50-page cap. See [what each plan includes](/pricing/)."
+    },
+    {
+      "id": "closing",
+      "title": "Start your deck",
+      "body": "Choose a PDF above and your first deck is minutes away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What kinds of PDF work?",
+      "answer": "Text-based PDFs: lecture notes, slides exported to PDF, textbook chapters. A scanned page is a picture of text, and the tool reads text, not pictures. Scanned PDFs need OCR first, and this tool skips that step."
+    },
+    {
+      "question": "How do I get the deck into Anki?",
+      "answer": "Download the Anki-importable file, then in Anki open the File menu, choose Import and pick the file. The CSV export works in any app that accepts a spreadsheet."
+    },
+    {
+      "question": "Why question-answer cards instead of cloze cards?",
+      "answer": "Cloze cards hide a phrase inside a sentence. A full question forces fuller recall and matches how exam questions ask, so this generator writes question-answer cards. If you revise with cloze cards, the CSV export lets you reformat any card in a spreadsheet."
+    },
+    {
+      "question": "Do I need an account to buy a plan?",
+      "answer": "No account is needed to use the tool. An account is created when you buy a plan, so the site can check your monthly allowance. The account terms are in the [Terms of Service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI PDF to Flashcards",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Turns a text-based PDF into chapter-grouped question-answer flashcards in the browser, with Anki and CSV export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What kinds of PDF work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Text-based PDFs: lecture notes, slides exported to PDF, textbook chapters. A scanned page is a picture of text, and the tool reads text, not pictures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get the deck into Anki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the Anki-importable file, then in Anki open the File menu, choose Import and pick the file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why question-answer cards instead of cloze cards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A full question forces fuller recall and matches how exam questions ask, so this generator writes question-answer cards. The CSV export lets you reformat cards in a spreadsheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to buy a plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No account is needed to use the tool. An account is created when you buy a plan, so the site can check your monthly allowance."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

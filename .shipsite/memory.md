@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-16 · 红顶线签名元素一律画 4px 实色红色带（#B3122E），页面其余处禁止 1px 细线分隔；页眉与区块靠色阶与间距分层。 — why: 首绘红顶线被测为 [design-tell:hairline] 告警，4px 色带可避免；细线是测得的老套告警。 (from run_b3a7adee-8e1-design)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-16 · 校验器的 components 缺失告警只认 prose 里的英文组件名（Primary button、Upload area 等），契约字段不算；组件规范要写进 prose 用英文名起头。 — why: 首轮把组件规格只放进契约 components 字段，check_design 仍报 components missing；改为 prose 英文名后通过。 (from run_b3a7adee-8e1-design)

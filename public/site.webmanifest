@@ -1,0 +1,16 @@
+{
+  "name": "AI PDF to Flashcards",
+  "short_name": "AI PDF to Flashcards",
+  "description": "Turn any PDF into flashcards in minutes. Free, no sign-up, runs in your browser, exports straight to Anki or CSV.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#edf1f5",
+  "theme_color": "#edf1f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
