@@ -437,7 +437,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const shown = grouped ? chapters.filter((c) => c.cards!.length) : [{ title: "Document text", lines: [], cards: chapters.flatMap((c) => c.cards!) }];
 
   return (
-    <section className="aipdf aipdf-band" data-capability="pdf-to-flashcards" data-operation="pdf-to-flashcards" data-state={state} aria-label={s.chooseTitle}>
+    <section className="aipdf aipdf-band aipdf-tool" data-capability="pdf-to-flashcards" data-operation="pdf-to-flashcards" data-state={state} aria-label={s.chooseTitle}>
       <div className="aipdf-layout">
         {/* input side */}
         <div className="aipdf-toolcol">

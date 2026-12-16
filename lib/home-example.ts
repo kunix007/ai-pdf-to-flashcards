@@ -51,11 +51,11 @@ export const exampleCards: ExampleCard[] = [
 
 export const exportPreview = {
   intro:
-    "The same deck, in the two formats the download buttons produce: the Anki-importable file for Anki, and the CSV export for any other flashcard app or spreadsheet.",
+    "Here is the deck the tool wrote from the excerpt above, in both download formats — the first card shows how a line is laid out in each file.",
   ankiHeading: "Anki import (tab-separated, deck name as a header line)",
   anki:
-    "#separator:tab\n#html:false\n#deck:HIST 204 — Week 9\nName the four long-term causes historians conventionally give for the First World War.\tMilitarism, alliances, imperialism and nationalism.\nRoughly how much did Germany's army grow between 1900 and 1913?\tFrom about 545,000 to 760,000 men.\nWhich two alliance blocs faced each other in Europe before 1914?\tThe Triple Alliance (Germany, Austria-Hungary, Italy) and the Triple Entente (France, Russia, Britain).",
+    "#separator:tab\n#html:false\n#deck:HIST 204 — Week 9\nRoughly how much did Germany's army grow between 1900 and 1913?\tFrom about 545,000 to 760,000 men.\nWhich two alliance blocs faced each other in Europe before 1914?\tThe Triple Alliance (Germany, Austria-Hungary, Italy) and the Triple Entente (France, Russia, Britain).",
   csvHeading: "CSV export",
   csv:
-    "chapter,question,answer\n\"The origins of the First World War\",\"Name the four long-term causes historians conventionally give for the First World War.\",\"Militarism, alliances, imperialism and nationalism.\"\n\"The origins of the First World War\",\"Who assassinated Archduke Franz Ferdinand, and when?\",\"Gavrilo Princip, a Bosnian Serb student, on 28 June 1914 in Sarajevo.\"",
+    "chapter,question,answer\n\"The origins of the First World War\",\"Why did a regional quarrel in 1914 become a general European war?\",\"The alliance system pulled all six great powers in within weeks of Austria-Hungary declaring war on Serbia.\"\n\"The origins of the First World War\",\"Who assassinated Archduke Franz Ferdinand, and when?\",\"Gavrilo Princip, a Bosnian Serb student, on 28 June 1914 in Sarajevo.\"",
 };
