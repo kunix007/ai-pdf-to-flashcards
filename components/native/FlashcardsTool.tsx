@@ -67,6 +67,9 @@ type Strings = {
   waitDismiss: string;
   tryExample: string;
   exampleCredit: string;
+  exampleCreditLink: string;
+  pickExport: string;
+  pickExportOne: string;
 };
 
 export const defaultStrings: Strings = uiStringsFor("en") as unknown as Strings;
@@ -76,13 +79,22 @@ type Chapter = { title: string; lines: { t: string; s: number }[]; cards?: { q: 
 /* ---------- PDF text extraction (client-side, from the prototype) ---------- */
 
 async function inflate(u8: Uint8Array): Promise<Uint8Array | null> {
-  for (const fmt of ["deflate-raw", "deflate"] as const) {
+  // PDF FlateDecode is zlib-wrapped: "deflate" first. A raw decoder "succeeds"
+  // on a zlib header (it reads as a stored block) and returns garbage, so
+  // deflate-raw is only a fallback for streams without the wrapper.
+  for (const fmt of ["deflate", "deflate-raw"] as const) {
     try {
+      const keep: Promise<unknown>[] = [];
       const ds = new DecompressionStream(fmt);
       const w = ds.writable.getWriter();
-      w.write(u8 as Uint8Array<ArrayBuffer>);
-      w.close();
-      return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      const pw = w.write(u8 as Uint8Array<ArrayBuffer>);
+      const pc = w.close();
+      pw.catch(() => {}); // attach a handler now: a rejection must never surface as unhandled
+      pc.catch(() => {});
+      keep.push(pw, pc);
+      const out = await new Response(ds.readable).arrayBuffer();
+      await Promise.allSettled(keep); // hold writer refs until the read finishes (GC safety)
+      return new Uint8Array(out);
     } catch { /* try next */ }
   }
   return null;
@@ -150,10 +162,16 @@ async function extractPdf(buf: ArrayBuffer): Promise<Line[] | null> {
     const start = m.index + m[0].length;
     const end = s.indexOf("endstream", start);
     if (end < 0) break;
-    const slice = u8.subarray(start, end);
+    let slice = u8.subarray(start, end);
+    // stream data may be followed by CR/LF before "endstream"; zlib rejects trailing bytes
+    while (slice.length && (slice[slice.length - 1] === 10 || slice[slice.length - 1] === 13 || slice[slice.length - 1] === 32 || slice[slice.length - 1] === 9)) slice = slice.subarray(0, slice.length - 1);
     if (slice.length < 6) continue;
     const inf = await inflate(slice);
-    const src = inf ? new TextDecoder("latin1").decode(inf) : s.substr(start, end - start);
+    // never treat raw compressed bytes as text: only an uncompressed (plain
+    // ASCII, BT-marked) content stream may pass through undecoded
+    const raw = s.substr(start, end - start);
+    const printable = raw.replace(/[^\x20-\x7e\r\n\t]/g, "").length / raw.length;
+    const src = inf ? new TextDecoder("latin1").decode(inf) : (printable > 0.9 && /\bBT\b/.test(raw) ? raw : "");
     if (/BT/.test(src)) { found = true; parseContent(src, texts); }
   }
   return found ? texts : null;
@@ -619,7 +637,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <button type="button" className="aipdf-examplebtn" data-shipsite-example onClick={() => { void loadExample(); }}>
               {s.tryExample}
             </button>
-            <span className="aipdf-examplecredit" data-shipsite-example-credit>{s.exampleCredit}</span>
+            <a className="aipdf-examplecredit" data-shipsite-example-credit href={s.exampleCreditLink} target="_blank" rel="noopener noreferrer">{s.exampleCredit}</a>
           </div>
           {state === "ready" && pageCount > 50 ? (
             <LimitCard
@@ -637,7 +655,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               className="primary"
               data-tool-primary=""
               data-tool-action="primary"
-              aria-disabled={state === "working" ? "true" : undefined}
+              aria-disabled={state === "empty" || state === "working" ? "true" : undefined}
               onClick={onPrimary}
             >
               {state === "empty" ? s.primaryNotReady
@@ -673,7 +691,8 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <>
             <div className="aipdf-success-actions">
               <p className="aipdf-hint">
-                <strong>{total}</strong> {s.cardsFrom} {chapters.filter((c) => c.cards!.length).length} chapters — pick your export.
+                <strong>{total}</strong> {s.cardsFrom} {chapters.filter((c) => c.cards!.length).length}{" "}
+                {chapters.filter((c) => c.cards!.length).length === 1 ? s.pickExportOne : s.pickExport}
               </p>
               <details className="aipdf-options">
                 <summary>{s.moreOptions}</summary>
@@ -686,9 +705,13 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                   <input type="number" min={5} max={40} value={perChapter} onChange={(e) => {
                     const v = Math.max(5, Math.min(40, Number(e.target.value) || 15));
                     setPerChapter(v);
-                    chaptersRef.current.forEach((c) => { c.cards = genCards(c, v); });
-                    setChapters([...chaptersRef.current]);
-                    setTotal(chaptersRef.current.reduce((n, c) => n + (c.cards?.length ?? 0), 0));
+                    // The built-in sample deck ships its own fixed cards and has
+                    // no source lines, so regenerating it would wipe the deck.
+                    if (!sampleRef.current) {
+                      chaptersRef.current.forEach((c) => { c.cards = genCards(c, v); });
+                      setChapters([...chaptersRef.current]);
+                      setTotal(chaptersRef.current.reduce((n, c) => n + (c.cards?.length ?? 0), 0));
+                    }
                   }} />
                 </label>
               </details>

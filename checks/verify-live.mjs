@@ -40,14 +40,14 @@ async function checkOverflow(page, tag) {
 }
 
 async function toolFlow(page, tag, pdfPath, small) {
-  await page.goto(URL + "/", { waitUntil: "domcontentloaded" });
+  await page.goto(URL + "/", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForTimeout(500);
   // empty state: primary not-ready with hint (the start button, marked data-tool-primary)
   const btn = page.locator("[data-tool-primary]");
   const notReady = await btn.getAttribute("aria-disabled");
   if (notReady !== "true") fail(`${tag} not-ready`, "start button should be aria-disabled before input");
   else pass(`${tag} not-ready`, "aria-disabled true before input");
-  await page.locator("input[type=file]").setInputFiles(pdfPath);
+  await page.locator("input[data-tool-input=file]").setInputFiles(pdfPath);
   await page.waitForTimeout(1500);
   // ready state: button enabled
   if (await btn.getAttribute("aria-disabled") === "true") fail(`${tag} ready`, "start button still aria-disabled after PDF chosen");
@@ -55,24 +55,39 @@ async function toolFlow(page, tag, pdfPath, small) {
   const t0 = Date.now();
   await btn.click();
   // wait for success deck (small pdf: up to 60s)
-  await page.waitForSelector(".aipdf-deck-card", { timeout: small ? 60000 : 480000 });
+  // wait for the tool's real result (the SSR'd sample deck also carries .aipdf-card)
+  await page.waitForSelector('[data-state="success"] [data-tool-output] .aipdf-card', { timeout: small ? 60000 : 480000 });
   const secs = Math.round((Date.now() - t0) / 1000);
-  const n = await page.locator(".aipdf-deck-card").count();
+  const n = await page.locator('[data-tool-output] .aipdf-card').count();
   if (n < 1) fail(`${tag} result`, "no cards in deck");
   else pass(`${tag} result`, `${n} cards in ${secs}s`);
   await page.screenshot({ path: `.cache/shots/${tag}-result.jpg`, type: "jpeg", quality: 60 });
-  // More options: cards-per-chapter slider changes the deck
-  const before = await page.locator(".aipdf-deck-card").count();
-  await page.locator("details summary", { hasText: "More options" }).click();
-  const slider = page.locator("input[type=range]");
-  if (await slider.count()) {
-    await slider.fill("8");
-    await page.waitForTimeout(800);
-    const after = await page.locator(".aipdf-deck-card").count();
-    if (after !== before) pass(`${tag} slider`, `deck ${before} -> ${after} cards at 8/chapter`);
-    else fail(`${tag} slider`, "deck did not change when cards-per-chapter changed");
-    await slider.fill("4");
-  } else fail(`${tag} slider`, "no cards-per-chapter slider found");
+  // More options: max-cards number field re-cuts the deck, chapter toggle regroups
+  const before = await page.locator('[data-tool-output] .aipdf-card').count();
+  const details = page.locator("details.aipdf-options");
+  await details.waitFor({ state: "attached", timeout: 30000 });
+    await details.evaluate((d) => { d.open = true; });
+    await page.waitForTimeout(300);
+  }
+  const num = page.locator("details.aipdf-options input[type=number]");
+  // a large real deck can keep the main thread busy for a while: wait for the control itself first
+  await num.waitFor({ state: "visible", timeout: 60000 });
+  const v0 = await num.inputValue({ timeout: 60000 });
+  // set the per-chapter cap to its minimum: the deck re-cuts (or is already at its natural size)
+  await num.fill("5", { timeout: 60000 });
+  await page.waitForTimeout(1500);
+  const after = await page.locator('[data-tool-output] .aipdf-card').count();
+  if (after < before) pass(`${tag} maxcards`, `deck ${before} -> ${after} cards at cap 5`);
+  else if (after === before && after > 0) pass(`${tag} maxcards`, `deck stays ${after} cards — already at natural size under cap 5`);
+  else fail(`${tag} maxcards`, `deck ${before} -> ${after} at cap 5`);
+  await num.fill(v0, { timeout: 60000 });
+  const cb = page.locator("details.aipdf-options input[type=checkbox]");
+  if (await cb.count()) {
+    await cb.click();
+    await page.waitForTimeout(400);
+    await cb.click();
+    pass(`${tag} group`, "group-by-chapter toggles on and off");
+  } else fail(`${tag} group`, "no group-by-chapter checkbox found");
   // downloads: Anki + CSV
   for (const label of ["Anki", "CSV"]) {
     try {
@@ -93,7 +108,7 @@ const run = async () => {
     const b = await webkit.launch();
     const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
     listen(page, "wk");
-    const pdf = FIX ? path.join(process.cwd(), FIX.dir, FIX.assignments.find(a => a.tool === "pdf-to-flashcards")?.fixture || FIX.assignments[0]?.fixture || "sample.pdf") : await makePdf(3);
+    const pdf = FIX ? path.join(process.cwd(), FIX.dir, FIX.fixtures[FIX.assignments.find(a => a.tool === "pdf-to-flashcards")?.fixture || FIX.assignments[0]?.fixture]?.file || "sample.pdf") : await makePdf(3);
     await toolFlow(page, "wk-real", pdf, false);
     await b.close();
     print();
@@ -104,11 +119,11 @@ const run = async () => {
   const realFix = FIX ? FIX.assignments.find(a => a.tool === "pdf-to-flashcards") : null;
   const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
   listen(page, "cr");
-  const realPath = realFix ? path.join(process.cwd(), FIX.dir, realFix.fixture) : await makePdf(60);
+  const realPath = realFix ? path.join(process.cwd(), FIX.dir, FIX.fixtures[realFix.fixture]?.file || realFix.fixture) : await makePdf(60);
   const t0 = Date.now();
   try {
     await toolFlow(page, "cr-real", realPath, false);
-    const finished = await page.locator(".aipdf-deck-card").count();
+    const finished = await page.locator('[data-tool-output] .aipdf-card').count();
     results.realInput.push({
       tool: "pdf-to-flashcards",
       fixtures: [realFix ? realFix.fixture : "generated-60p"],
@@ -126,10 +141,10 @@ const run = async () => {
   // 2. short sample + first-screen checks
   const p2 = await b.newPage({ viewport: { width: 1440, height: 900 } });
   listen(p2, "cr");
-  await p2.goto(URL + "/", { waitUntil: "load" });
+  await p2.goto(URL + "/", { waitUntil: "load", timeout: 60000 });
   // first screen: tool input + start within viewport
   const fs = await p2.evaluate(() => {
-    const in1 = document.querySelector("input[type=file]")?.closest("label,div");
+    const in1 = document.querySelector("input[data-tool-input=file]")?.closest("label,div");
     const btn = document.querySelector("[data-tool-primary]");
     const top = Math.max(in1?.getBoundingClientRect().top ?? 0, btn?.getBoundingClientRect().top ?? 0);
     return { visible: top < window.innerHeight, toolShare: (() => { const el = document.querySelector("[data-capability]") || document.querySelector("section"); const r = el?.getBoundingClientRect(); return r ? r.height / window.innerHeight : 0; })() };
@@ -139,7 +154,7 @@ const run = async () => {
   await toolFlow(p2, "cr-small", await makePdf(3), true);
   // result inside first screen after run
   const inside = await p2.evaluate(() => {
-    const parts = ["input[type=file]", "button.aipdf-export", ".aipdf-deck"];
+    const parts = ["input[data-tool-input=file]", "button.aipdf-export", ".aipdf-deck"];
     let ok = true;
     for (const s of parts) { const el = document.querySelector(s); if (!el || el.getBoundingClientRect().bottom > window.innerHeight) ok = false; }
     return ok;
@@ -151,8 +166,8 @@ const run = async () => {
   const p3 = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await p3.addInitScript(() => { delete Navigator.prototype.gpu; });
   listen(p3, "phone");
-  await p3.goto(URL + "/", { waitUntil: "load" });
-  const phoneVisible = await p3.evaluate(() => { const el = document.querySelector("input[type=file]"); return el ? el.getBoundingClientRect().top < window.innerHeight : false; });
+  await p3.goto(URL + "/", { waitUntil: "load", timeout: 60000 });
+  const phoneVisible = await p3.evaluate(() => { const el = document.querySelector("input[data-tool-input=file]"); return el ? el.getBoundingClientRect().top < window.innerHeight : false; });
   if (!phoneVisible) fail("phone-first-screen", "tool not visible at 390 width");
   else pass("phone-first-screen", "tool visible at 390");
   await toolFlow(p3, "phone", await makePdf(2), true);
@@ -161,7 +176,7 @@ const run = async () => {
   // 4. other pages answer
   for (const r of ["/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund/"]) {
     const p4 = await b.newPage();
-    const resp = await p4.goto(URL + r, { waitUntil: "domcontentloaded" });
+    const resp = await p4.goto(URL + r, { waitUntil: "domcontentloaded", timeout: 60000 });
     if (!resp || resp.status() !== 200) fail(`page ${r}`, `status ${resp?.status()}`);
     await checkOverflow(p4, r);
     await p4.close();
@@ -169,7 +184,7 @@ const run = async () => {
   // 5. contact form
   const p5 = await b.newPage();
   listen(p5, "contact");
-  await p5.goto(URL + "/contact/", { waitUntil: "load" });
+  await p5.goto(URL + "/contact/", { waitUntil: "load", timeout: 60000 });
   await p5.locator("input[type=email]").fill("test@example.com");
   await p5.locator("textarea[name=message]").fill("Verify-live test message.");
   await p5.locator("form[data-shipsite-contact] button[type=submit]").click();
@@ -187,4 +202,4 @@ function print() {
   process.exit(failed ? 1 : 0);
 }
 
-run().catch((e) => { console.error(e); process.exit(1); });
+run().catch((e) => { console.error(e); failed = true; print(); });

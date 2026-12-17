@@ -83,7 +83,7 @@ async function handleContact(request, env) {
   const recent = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at > ?"
   ).bind(ipHash, new Date(Date.now() - 3600_000).toISOString()).first();
-  if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited" }, 429);
+  if ((recent?.n ?? 0) >= 12) return json({ error: "rate_limited" }, 429);
   const bytes = new Uint8Array(8);
   crypto.getRandomValues(bytes);
   const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");

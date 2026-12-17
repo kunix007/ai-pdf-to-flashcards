@@ -42,6 +42,8 @@ const primary = {
   ankiDone: "Anki deck downloaded. Import the .txt file into Anki (File > Import).",
   csvDone: "CSV downloaded.",
   cardsFrom: "cards from",
+  pickExport: "chapters — pick your export.",
+  pickExportOne: "chapter — pick your export.",
   nothingGenerated: "No question-answer pairs could be generated from this text.",
   moreOptions: "More options",
   groupChapters: "Group cards by chapter",
@@ -65,7 +67,8 @@ const primary = {
   waitPaidLabel: "Pro, in the cloud",
   waitDismiss: "Hide this",
   tryExample: "Try a real example",
-  exampleCredit: "Sample: “Photosynthesis”, Wikipedia — CC BY-SA 4.0",
+  exampleCredit: "Sample: “Photosynthesis” by Wikipedia contributors, CC BY-SA 4.0",
+  exampleCreditLink: "https://en.wikipedia.org/wiki/Photosynthesis",
   // feedback invitation (experiment exp-trust-feedback-1216, lever review_invite)
   fbTitle: "How did these cards turn out?",
   fbQuestion: "Why did you like or not like it?",
