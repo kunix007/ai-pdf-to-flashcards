@@ -1,100 +1,107 @@
 {
-  "title": "AI PDF to Flashcards – Free, No Sign-up, Export to Anki",
-  "description": "Turn a lecture PDF into flashcards free in your browser. AI PDF to Flashcards runs locally, no sign-up, and exports straight to Anki or CSV.",
+  "title": "AI PDF to Flashcards — Free, No Sign-Up",
+  "description": "Turn a lecture PDF or pasted notes into question and answer flashcards right in your browser. Free, no sign-up, editable card by card, export to Anki or CSV.",
   "h1": "AI PDF to Flashcards",
-  "heroText": "Drop in a lecture PDF and AI PDF to Flashcards turns it into question-and-answer flashcards grouped by chapter, right in your browser. Nothing is uploaded: the whole job is local browser processing, with no sign-up and no daily count. Documents up to 50 pages are free, and the finished deck exports straight to Anki (.apkg) or CSV. Longer documents and faster cloud generation live on the [paid plans](/pricing/).",
+  "heroText": "Drop in a lecture PDF or paste your notes, and get question and answer cards grouped by chapter, ready to study. The free pdf to flashcards tool runs entirely in your browser, so your file never leaves your device and you never create an account. If you want a stronger cloud model to write the cards instead, that is what the [paid plans](/pricing/) are for.",
   "ctas": [
     {
-      "label": "Turn my PDF into flashcards",
-      "href": "/",
+      "label": "Make flashcards free",
+      "href": "/ai-flashcard-generator/",
       "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
+      "id": "tool",
+      "title": "What you get",
+      "body": "This ai flashcard generator reads your file, finds the points worth memorising and writes one card per point. Every card is editable, so you fix a wording before you study it. When the set looks right, export it as an Anki .apkg file or a CSV your other apps can open. Want the full picture first? Read [what AI PDF to flashcards actually means](/what-is-ai-pdf-to-flashcards/)."
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps from PDF to a deck you can start revising tonight.",
+      "body": "Three steps, no account at any point.",
       "steps": [
         {
-          "title": "Add your PDF or paste text",
-          "body": "Drop in lecture slides, class handouts or pasted notes. The tool reads pdf lecture notes as they are, so there is nothing to clean up first."
+          "title": "Add your material",
+          "body": "Upload a lecture PDF or paste lecture notes as text. The file is opened on your own device, so nothing is uploaded to a server."
         },
         {
-          "title": "Get cards grouped by chapter",
-          "body": "The generator writes question-and-answer cards and sorts them into chapter groups, so your deck follows the same order as your course."
+          "title": "Review the cards",
+          "body": "The tool drafts question and answer cards, grouped by chapter. Open any card, reword it or delete it before the set is final."
         },
         {
-          "title": "Edit any card",
-          "body": "Every card opens in a preview where you can rewrite the question, shorten the answer or delete what you already know."
-        },
-        {
-          "title": "Export to Anki or CSV",
-          "body": "Download an .apkg file Anki opens directly, or a plain csv export for any other app. Spaced repetition scheduling then carries on inside Anki."
+          "title": "Export and study",
+          "body": "Download an Anki .apkg package or a CSV file, and study flashcards online in Anki or whichever app you already revise with."
         }
       ]
     },
     {
-      "id": "faq",
-      "title": "Questions before you start",
-      "body": "Short answers to what people check before their first deck."
+      "id": "limitations",
+      "title": "What to expect",
+      "body": "The free path is honest about its trade-offs, and none of them block the job.",
+      "items": [
+        {
+          "title": "Scanned pages",
+          "body": "A PDF needs a text layer. A photocopy that is only images gives the tool nothing to read, so type or paste the text instead."
+        },
+        {
+          "title": "Long files",
+          "body": "A large PDF is parsed on your device, so it takes longer there than a server would. Keep working in another tab while it runs."
+        },
+        {
+          "title": "Reviewing",
+          "body": "The tool makes the cards; scheduling and spaced repetition belong to Anki or the app you import into."
+        },
+        {
+          "title": "Refunds",
+          "body": "Paid generation has its own terms, set out on the [refunds page](/refund/)."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start now",
+      "body": "Your first set of cards is one PDF away, and it stays free."
     }
   ],
   "faq": [
     {
-      "question": "Is it actually free?",
-      "answer": "Yes. The free tier generates flashcards from documents up to 50 pages, on your own device, with no sign-up, and includes both the Anki and CSV export. The paid plans only add the faster cloud generation for longer documents."
+      "question": "Is it really free?",
+      "answer": "Yes. The browser-based path is a free flashcard maker with no sign-up and no daily count, because it runs on your own device. Cloud generation, where a stronger model writes the cards, is sold on the paid plans."
     },
     {
-      "question": "Does my PDF get uploaded anywhere?",
-      "answer": "No. The free tier runs entirely in your browser and your file never leaves your device. The trade-off is that the first run downloads the on-device model, about 3 GB, and phones are slower. The paid plans run in the cloud instead, so no download is needed."
+      "question": "Do I need Anki?",
+      "answer": "No. You can study the cards from the exported file in any app that opens .apkg or CSV. Anki is simply the most common home for them, and the export is built to import cleanly."
     },
     {
-      "question": "What can I export the deck to?",
-      "answer": "Two formats: an .apkg package that Anki imports in one step, or a CSV file of question-and-answer pairs for any other flashcard app or spreadsheet."
+      "question": "What happens to my PDF?",
+      "answer": "On the free path, nothing leaves your device: the file is read in your browser and never uploaded. A paid cloud generation does send the text to the site's server, and that is stated where you choose it."
     },
     {
-      "question": "What about scanned PDFs?",
-      "answer": "A scan with no text layer can give the on-device model nothing to read. Pages like that are where the paid plans help, because cloud generation handles them at upload."
-    },
-    {
-      "question": "How does the free tier compare with other tools?",
-      "answer": "It is more generous than most. Scholarly's free tier allows a single generation and offers no export ([Scholarly](https://scholarly.so), read 17 Dec 2026), and Revisely's free tier needs an account and caps documents at 5 pages ([Revisely](https://www.revisely.com/pricing), read 16 Dec 2026). Here the deck is yours, file included, with no account."
+      "question": "A card looks wrong. Can I report it?",
+      "answer": "Yes. Write through the form on the [contact page](/contact/) and include the input you gave and the card you expected. Wrong cards are worth reporting because they point at the extraction."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "name": "AI PDF to Flashcards",
-        "url": "https://aipdftoflashcards.com/"
-      },
-      {
-        "@type": "Organization",
-        "name": "AI PDF to Flashcards",
-        "url": "https://aipdftoflashcards.com/"
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "AI PDF to Flashcards",
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web browser",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9",
-            "priceCurrency": "USD"
-          }
-        ],
-        "url": "https://aipdftoflashcards.com/"
+        "operatingSystem": "Any modern web browser",
+        "url": "https://aipdftoflashcards.com/",
+        "description": "Turns a lecture PDF or pasted text into question-and-answer flashcards, editable card by card and exportable as Anki .apkg or CSV.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }

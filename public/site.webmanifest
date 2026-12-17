@@ -1,11 +1,11 @@
 {
   "name": "AI PDF to Flashcards",
   "short_name": "AI PDF to Flashcards",
-  "description": "Turn your lecture PDF into flashcards right in your browser. Free, no sign-up, up to 50 pages, export to Anki or CSV. Paid cloud tiers for bigger files and faster, better cards.",
+  "description": "Turn any lecture PDF into study flashcards right in your browser. Free, no sign-up, your file never leaves your device. Export straight to Anki.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#eef2f6",
-  "theme_color": "#eef2f6",
+  "background_color": "#eff1f4",
+  "theme_color": "#eff1f4",
   "icons": [
     {
       "src": "/favicon.svg",

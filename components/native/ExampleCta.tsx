@@ -12,7 +12,6 @@ export default function ExampleCta({ chooseLabel }: { chooseLabel: string }) {
       {chooseLabel}
       <input
         ref={ref}
-        data-tool-input="pdf"
         type="file"
         accept="application/pdf,.pdf"
         onChange={(e) => {

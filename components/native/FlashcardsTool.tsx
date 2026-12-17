@@ -186,6 +186,7 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
     let q: string | undefined;
     let a: string | undefined;
     const m = sn.match(/^(.{4,60}?)\s+(?:is|are|was|were|refers to|means)\s+(.{20,})$/);
+    const defVerb = sn.match(/^(.{4,70}?)\s+(?:states that|consists of|comprises|describes|denotes|occ?curs? in|takes place in|converts)\s+(.{12,})$/);
     if (m) {
       const subj = m[1].replace(/^(the|a|an)\s+/i, "").replace(/^[^A-Za-z]+/, "").trim();
       if (subj && subj.length < 60 && !seen[subj.toLowerCase()]) {
@@ -215,6 +216,31 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
         a = sub[1];
       }
     }
+    if (!q && defVerb) {
+      // "Mendel's first law states that …", "The Calvin cycle occurs in …":
+      // the opening subject is the answer, the rest of the sentence the clue.
+      const subj = defVerb[1].replace(/^[^A-Za-z]+/, "").trim();
+      if (subj.length >= 3 && subj.length < 70 && !seen[subj.toLowerCase()]) {
+        seen[subj.toLowerCase()] = 1;
+        q = "_____ " + sn.slice(defVerb[1].length).trim();
+        a = subj;
+      }
+    }
+    if (!q) {
+      // Last resort for a plain narrative sentence ("The Treaty of Westphalia
+      // ended the Thirty Years' War in 1648."): blank its opening subject.
+      const words = sn.split(" ");
+      const n = Math.min(4, Math.max(2, Math.floor(words.length / 3)));
+      if (words.length > 7) {
+        const lead = words.slice(0, n).join(" ");
+        const rest = sn.slice(lead.length).trim();
+        if (rest.length > 25 && /[A-Za-z]{3}/.test(lead) && !seen[lead.toLowerCase()]) {
+          seen[lead.toLowerCase()] = 1;
+          q = "_____ " + rest;
+          a = lead;
+        }
+      }
+    }
     if (q && a) cards.push({ q, a });
     if (cards.length >= perChapter) break;
   }
@@ -233,7 +259,7 @@ if (typeof window !== "undefined" && !(window as BootWindow).__aipdfPdfHook) {
     "change",
     (ev) => {
       const el = ev.target;
-      if (el instanceof HTMLInputElement && el.type === "file" && el.dataset.toolInput === "pdf" && el.files && el.files[0]) {
+      if (el instanceof HTMLInputElement && el.type === "file" && el.dataset.toolInput === "file" && el.files && el.files[0]) {
         (window as BootWindow).__aipdfPdfFile = el.files[0];
       }
     },
@@ -551,7 +577,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <span className="ss-file ss-secondary aipdf-choose">
               {s.chooseFile}
               <input
-                data-tool-input="pdf"
+                data-tool-input="file"
                 ref={inputRef}
                 type="file"
                 accept="application/pdf,.pdf"

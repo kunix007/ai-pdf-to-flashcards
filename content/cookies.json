@@ -1,50 +1,35 @@
 {
-  "title": "Cookie Policy – AI PDF to Flashcards",
-  "description": "How AI PDF to Flashcards uses cookies: the free flashcard tool runs on your device with no cookies, and sign-in and checkout set only what they need.",
+  "title": "Cookie Policy — AI PDF to Flashcards",
+  "description": "Cookie Policy for AI PDF to Flashcards: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Make flashcards from a PDF",
-      "href": "/",
-      "primary": true
-    }
-  ],
-  "sections": [
-    {
-      "id": "what-we-set",
-      "title": "Cookies this site sets",
-      "body": "AI PDF to Flashcards keeps cookies to a minimum. The free tool itself sets none: your PDF is read and turned into question answer cards entirely on your own device, so there is no session to remember and nothing to track. Cookies appear only when you sign in or buy a plan.",
-      "items": [
-        {
-          "title": "Strictly necessary",
-          "body": "A short-lived session cookie when you sign in or complete a checkout. It keeps you logged in and carries no advertising data."
-        },
-        {
-          "title": "Payments",
-          "body": "Checkout is handled by Stripe, which may set its own cookies on its payment pages to process your payment securely. We never see card details."
-        },
-        {
-          "title": "No tracking cookies",
-          "body": "This site runs no advertising or cross-site tracking cookies. Your flashcards, your files and your study workflow stay on your side of the screen."
-        }
-      ]
-    },
-    {
-      "id": "managing",
-      "title": "Managing cookies",
-      "body": "You can block or delete cookies in your browser settings at any time. Doing so does not affect the free tool: open a PDF, edit the cards it produces, and use the Anki export or CSV download with no cookie accepted. Only sign-in and checkout need cookies to work."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If the cookies this site sets ever change, this page will say so with a new date at the top. Questions about cookies go through the contact form on our [contact page](/contact/)."
-    }
-  ],
+  "heroText": "This page states the cookie policy for AI PDF to Flashcards. Practices change only after this page is updated.",
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://aipdftoflashcards.com/cookies/"
-  }
+    "dateModified": "2026-12-17"
+  },
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever switched on, this page is updated first and the change is dated."
+    },
+    {
+      "id": "what-is-stored",
+      "title": "What is stored, and where",
+      "body": "On the free path nothing is stored on the site's side at all. Your preferences and unsaved edits live in your own browser's storage on your device, and clearing it clears them."
+    },
+    {
+      "id": "checkout",
+      "title": "Checkout",
+      "body": "Buying a paid plan happens on the payment provider's pages, which may use their own cookies under their own policies. This site sets none of them."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If something on this page does not match what your browser shows, write through the [contact form](/contact/) and it will be fixed or explained. The [privacy policy](/privacy/) covers everything beyond cookies."
+    }
+  ]
 }

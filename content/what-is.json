@@ -1,0 +1,114 @@
+{
+  "title": "What Is AI PDF to Flashcards? — Cards From Any Lecture PDF",
+  "description": "AI PDF to flashcards means a tool that reads a lecture PDF and writes study cards from it. Here is how the generation works, what free and paid change, and when it is worth it.",
+  "h1": "What is AI PDF to flashcards?",
+  "heroText": "It is a tool that reads a PDF and writes study cards from it, so you revise from question and answer cards instead of rereading thirty pages of lecture notes. This page explains what the cards look like, how the generation actually works, and where the free path ends and the paid one begins.",
+  "ctas": [
+    {
+      "label": "Try it on your PDF",
+      "href": "/ai-flashcard-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "definition",
+      "title": "The short definition",
+      "body": "AI PDF to flashcards is a conversion, not a summary. The tool reads the text of a PDF, picks out the statements that can be tested, and turns each one into a question and answer card. A good set keeps the wording of your course, because a card that paraphrases a definition into friendlier language trains the wrong recall.",
+      "items": [
+        {
+          "title": "What goes in",
+          "body": "A lecture PDF or pasted text: slides, lecture notes, a textbook chapter, your own summary of a topic."
+        },
+        {
+          "title": "What comes out",
+          "body": "Question and answer cards grouped by chapter, each one editable, exported as an Anki .apkg file or a CSV."
+        },
+        {
+          "title": "What does not come out",
+          "body": "No summary, no essay, no chat. The job is one conversion, done once, which is why the site is a single tool rather than a study platform."
+        }
+      ]
+    },
+    {
+      "id": "how-generation-works",
+      "title": "How the generation works",
+      "body": "There are two ways cards get written here, and the difference is where the work happens.",
+      "steps": [
+        {
+          "title": "The PDF is read",
+          "body": "The free path parses the file in your browser with the same open-source PDF parsing approach [PDF.js](https://mozilla.github.io/pdf.js/) uses, a general-purpose web-standards platform for parsing PDFs, so the text never leaves your device."
+        },
+        {
+          "title": "Testable points are found",
+          "body": "Definitions, causes, named processes, figures: the tool looks for sentences that can become a question with a checkable answer, and skips filler."
+        },
+        {
+          "title": "Cards are written",
+          "body": "Each point becomes one question and answer card. On the free path this step also runs on your device, using rules rather than a large model, which is why the wording is plainer and why editing matters."
+        },
+        {
+          "title": "You export",
+          "body": "The finished set downloads as .apkg for Anki or CSV for anything else. Paid cloud generation repeats these steps on the site's server with a stronger model writing the cards."
+        }
+      ]
+    },
+    {
+      "id": "why-free-costs-nothing",
+      "title": "Why the free path costs nothing",
+      "body": "Because it runs on your device, it uses your browser's processing instead of the site's. That is why there is no sign-up, no daily limit and no upload: a server would have to receive the file first. The paid plans exist for the opposite trade-off, when you would rather a stronger model write the cards and accept that the text is sent to the site's server. See [what each plan includes](/pricing/)."
+    },
+    {
+      "id": "when-to-use-it",
+      "title": "When converting beats rereading",
+      "body": "Rereading feels productive and tests little. A card forces recall: you either produce the answer or you do not. That is why flashcards pair well with spaced repetition, the practice of reviewing each card again just before you would forget it, which Anki schedules for you. Conversion suits material with testable statements: definitions in a law module, drug mechanisms in pharmacology, dates and causes in history. It suits less well material that is one long argument, where the useful unit is the thread of the argument, not a sentence.",
+      "items": [
+        {
+          "title": "Good fit",
+          "body": "Exam revision from lecture slides and notes, where each slide hides several testable facts. Study flashcards online in Anki or import the CSV into a revision app you already use."
+        },
+        {
+          "title": "Weak fit",
+          "body": "Essay subjects where you need to reconstruct an argument, or problem sets where practice questions beat recall cards."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the AI read scanned PDFs?",
+      "answer": "Only PDFs with a text layer. A scan that is a photograph of pages gives the parser no text to read, so the tool cannot write cards from it. Copy the text out or use a PDF that was produced digitally, such as slides exported from PowerPoint."
+    },
+    {
+      "question": "How many cards does one PDF make?",
+      "answer": "It depends on how dense the material is, not on the page count. A slide deck that states one fact per line produces more cards than a chapter of connected prose, and you can delete cards you do not need before exporting."
+    },
+    {
+      "question": "Is my document uploaded?",
+      "answer": "Not on the free path: the file is parsed and the cards are written in your browser. Only a paid cloud generation sends the text to the site's server, and that is stated on the pricing page before you pay."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "An independent site run by its owner. Nothing here is affiliated with Anki, with the platforms named in the guides, or with any university whose notes a visitor might convert."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "What is AI PDF to flashcards?",
+        "description": "What AI PDF to flashcards means, how the generation works in the browser, and where free ends and paid begins.",
+        "url": "https://aipdftoflashcards.com/what-is-ai-pdf-to-flashcards/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI PDF to Flashcards"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI PDF to Flashcards"
+        }
+      }
+    ]
+  }
+}

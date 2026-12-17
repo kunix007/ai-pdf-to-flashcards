@@ -1,111 +1,201 @@
 {
-  "title": "AI Flashcard Generator – Free PDF to Flashcards, Export to Anki",
-  "description": "A free ai flashcard generator for exam prep: drop in a lecture PDF, get chapter-grouped cards, edit them card by card and export to Anki or CSV.",
+  "title": "AI Flashcard Generator — Free, From Any PDF | AI PDF to Flashcards",
+  "description": "Turn any lecture PDF or pasted notes into question-and-answer flashcards. The free path runs in your browser with no sign-up; cloud generation is on the paid plans.",
   "h1": "AI Flashcard Generator",
-  "heroText": "This generator is set up for exam prep. Feed it a PDF of lecture notes, slides or handouts and it writes question-and-answer flashcards sorted into chapter groups, ready to review. Everything up to 50 pages runs free in your browser with no sign-up, and the finished deck exports to Anki (.apkg) or CSV in one click.",
+  "heroText": "Paste your notes or upload a PDF and get question-and-answer flashcards, grouped by chapter, on this page. The free path runs on your own device: no sign-up, no payment, and your file is never uploaded. If you would rather have the text read and drafted for you, cloud generation is available on the paid plans.",
   "ctas": [
     {
-      "label": "Generate flashcards from my PDF",
-      "href": "/ai-flashcard-generator/",
+      "label": "Make my flashcards",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See the paid plans",
+      "label": "See plans and prices",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-you-get",
-      "title": "What you get",
-      "body": "A deck you would have spent an evening typing by hand, in the time it takes your browser to read the file.",
-      "items": [
-        {
-          "title": "Cards in course order",
-          "body": "The deck is sorted into chapter groups that mirror your pdf lecture notes, so you can revise one topic at a time instead of one shuffled pile."
-        },
-        {
-          "title": "A card you can correct",
-          "body": "Each card opens in a preview before you export it. Fix the wording, merge two answers, or delete cards for material the exam will not cover."
-        },
-        {
-          "title": "Files that travel",
-          "body": "Export an .apkg Anki opens directly or a csv export for any other app, spreadsheet included."
-        },
-        {
-          "title": "Text or PDF input",
-          "body": "Slides, handouts with a text layer or pasted passages all work; the generator needs text, not images alone."
-        }
-      ]
-    },
-    {
-      "id": "free-vs-paid",
-      "title": "Free versus paid",
-      "body": "The free tier is local browser processing: your PDF stays on your device, documents up to 50 pages, no sign-up, and the deck still exports to Anki or CSV. The paid plans add cloud generation: Pro is $9 a month for 600 cloud pages, Studio $20 for 1,500 pages with batch upload of up to 10 PDFs and a priority queue, and Exam Pass is one $38 payment for 2,000 pages across 30 days with no renewal. Competitors gate their free tiers harder: Scholarly's free plan allows a single generation and offers no export ([Scholarly](https://scholarly.so), read 17 Dec 2026), and Revisely's requires an account and stops at 5 pages per document ([Revisely](https://www.revisely.com/pricing), read 16 Dec 2026). Here the full deck, file and all, is yours on the free tier. [Full plan details](/pricing/)."
-    },
-    {
-      "id": "exam-prep-tips",
-      "title": "Getting cards worth revising",
-      "body": "The generator is only half the work; a few habits make the deck stick.",
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The whole job is three steps, and every one of them happens on this page.",
       "steps": [
         {
-          "title": "Split big decks by chapter",
-          "body": "Keep the chapter groups as separate decks, or export them separately, so a revision session covers one topic instead of the whole term."
+          "title": "Add your material",
+          "body": "Upload a text-based PDF of a lecture, a paper or a handout, or paste the text straight in. On the free path the file stays on your device."
         },
         {
-          "title": "Cut before you memorise",
-          "body": "Delete cards for definitions you already know. A deck of 120 cards you half-know beats 400 you scroll past."
+          "title": "Get your cards",
+          "body": "The tool reads the text, writes a question-and-answer card for each point worth remembering, and groups the cards by chapter or section so a deck matches the way your course is organised."
         },
         {
-          "title": "Let scheduling do the timing",
-          "body": "Import the .apkg into Anki and let its spaced repetition decide what comes back tomorrow, next week and before the exam."
+          "title": "Edit and export",
+          "body": "Change any card's question or answer by hand, then export the deck. Two formats: an Anki .apkg package or a plain CSV file."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Start your next deck now",
-      "body": "Your next exam is closer than your next free evening."
+      "id": "export",
+      "title": "Get the cards into Anki",
+      "body": "Flashcard export is built for Anki first: the .apkg file opens in Anki with File → Import, no add-ons and no reformatting. The CSV export suits Quizlet, Brainscape or a spreadsheet when Anki is not your deck home.",
+      "items": [
+        {
+          "title": "Anki import",
+          "body": "Download the .apkg file, open Anki, choose Import, and the deck lands with its chapter structure intact."
+        },
+        {
+          "title": "CSV export",
+          "body": "A two-column question-and-answer file that any flashcard app or spreadsheet reads."
+        }
+      ]
+    },
+    {
+      "id": "why-anki",
+      "title": "Why export to Anki at all",
+      "body": "A deck is only useful if you remember it in six weeks, not six hours. Anki schedules each card with [spaced repetition](https://docs.ankiweb.net/background.html), so hard cards come back sooner and easy ones later, until the whole deck sticks. Make the cards here, do the revision in Anki.",
+      "items": [
+        {
+          "title": "Exam revision that schedules itself",
+          "body": "Import the deck once and Anki plans your reviews across the weeks before the exam, front-loading what you keep forgetting."
+        },
+        {
+          "title": "Free, everywhere",
+          "body": "Anki runs on Windows, macOS, Linux, iOS and Android, so the same deck follows you from laptop to phone."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-cloud",
+      "title": "Free on your device, cloud on the plans",
+      "body": "Both paths end at the same deck. What differs is where the work happens and who pays for it.",
+      "items": [
+        {
+          "title": "The free path",
+          "body": "Runs on your own device, needs no account, and never uploads your PDF. Speed depends on your machine, so a long document takes a moment."
+        },
+        {
+          "title": "Cloud generation",
+          "body": "Sold on the paid plans, not given as a trial: your text is sent to this site's server and drafted for you there. [Pro and Studio](/pricing/) cover 100 and 400 generations a month, and each month's allowance resets."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start with your next lecture",
+      "body": "The tool is already on this page. Open your course reader, drop it in, and walk out with a deck you can revise tonight. If you want the method in more depth first, [what AI PDF to flashcards are](/what-is-ai-pdf-to-flashcards/) explains it in plain terms."
     }
   ],
   "faq": [
     {
-      "question": "Why does the first run download something?",
-      "answer": "The free tier runs a small model on your own device, and the first use downloads it, about 3 GB, once. After that it is cached and later decks start straight away. The paid plans run in the cloud and need no download at all."
+      "question": "Do I need to sign up to make flashcards?",
+      "answer": "No. The tool on this page works without an account, a sign-up or a payment. Your PDF stays on your device and the cards are made there. An account only enters when you buy a paid plan for cloud generation."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "It runs, but slowly: on-device generation is heavier on phones than on laptops, and a long PDF can take a while. Short chapters work best on a phone; for whole modules, the paid cloud plans are the faster choice."
+      "question": "Does it work with scanned PDFs?",
+      "answer": "It works with text-based PDFs, where the words can be selected and copied. A scan that is only a picture of a page has no text layer to read, so paste the text in or use a PDF that carries it."
     },
     {
-      "question": "Can I paste text instead of uploading a PDF?",
-      "answer": "Yes. Paste lecture text or notes directly and the generator treats it the same way, producing the same chapter-grouped, editable, exportable deck."
+      "question": "What exactly do I get when I export?",
+      "answer": "A deck of question-and-answer cards grouped by the chapters or sections of your document, as an Anki .apkg package or a CSV file. Every card stays editable before you export, so you can fix or drop any card."
     },
     {
-      "question": "Is the generator free to use more than once?",
-      "answer": "Yes, on the free tier: no sign-up, no daily count, documents up to 50 pages, as many times as you like. Only longer documents and cloud generation sit behind the paid plans."
+      "question": "How do I import the deck into Anki?",
+      "answer": "Download the .apkg file, open Anki, and choose File → Import. The deck appears with its chapter grouping and is ready for Anki's spaced-repetition scheduling. Nothing else needs installing."
+    },
+    {
+      "question": "Can I use pasted text instead of a PDF?",
+      "answer": "Yes. Paste lecture notes, a transcript or any block of study text and the tool writes cards from it the same way. Pasting also works on the free path, and the text stays on your device."
+    },
+    {
+      "question": "Is my document uploaded anywhere?",
+      "answer": "On the free path, no: your file is read on your own device and never leaves it. Cloud generation, sold on the paid plans, is the one path that sends your text to this site's server, so that the cards are drafted for you there."
+    },
+    {
+      "question": "What do the paid plans add?",
+      "answer": "Cloud generation, where the server drafts the cards for you instead of your device. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "AI Flashcard Generator",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web browser",
-    "url": "https://aipdftoflashcards.com/ai-flashcard-generator/",
-    "offers": [
+    "@graph": [
       {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD"
+        "@type": "SoftwareApplication",
+        "name": "AI Flashcard Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "Turns a lecture PDF or pasted text into question-and-answer flashcards grouped by chapter, editable card by card and exportable as an Anki .apkg or CSV file.",
+        "offers": {
+          "@type": "Offer",
+          "price": "6",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI PDF to Flashcards",
+          "url": "https://aipdftoflashcards.com/"
+        }
       },
       {
-        "@type": "Offer",
-        "name": "Pro",
-        "price": "9",
-        "priceCurrency": "USD"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up to make flashcards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool on this page works without an account, a sign-up or a payment. Your PDF stays on your device and the cards are made there. An account only enters when you buy a paid plan for cloud generation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work with scanned PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It works with text-based PDFs, where the words can be selected and copied. A scan that is only a picture of a page has no text layer to read, so paste the text in or use a PDF that carries it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What exactly do I get when I export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A deck of question-and-answer cards grouped by the chapters or sections of your document, as an Anki .apkg package or a CSV file. Every card stays editable before you export, so you can fix or drop any card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I import the deck into Anki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the .apkg file, open Anki, and choose File → Import. The deck appears with its chapter grouping and is ready for Anki's spaced-repetition scheduling. Nothing else needs installing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use pasted text instead of a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste lecture notes, a transcript or any block of study text and the tool writes cards from it the same way. Pasting also works on the free path, and the text stays on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my document uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the free path, no: your file is read on your own device and never leaves it. Cloud generation, sold on the paid plans, is the one path that sends your text to this site's server, so that the cards are drafted for you there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the paid plans add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cloud generation, where the server drafts the cards for you instead of your device. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
+            }
+          }
+        ]
       }
     ]
   }
