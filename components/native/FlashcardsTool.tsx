@@ -513,6 +513,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     const saved = (window as BootWindow).__aipdfText;
     if (saved && textRef.current && !textRef.current.value) {
       textRef.current.value = saved;
+      setText(saved);
     }
     if ((window as BootWindow).__aipdfPrimaryPressed) {
       (window as BootWindow).__aipdfPrimaryPressed = false;
@@ -655,11 +656,11 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               className="primary"
               data-tool-primary=""
               data-tool-action="primary"
-              aria-disabled={state === "empty" || state === "working" ? "true" : undefined}
+              aria-disabled={(state === "empty" && !text.trim()) || state === "working" ? "true" : undefined}
               onClick={onPrimary}
             >
-              {state === "empty" ? s.primaryNotReady
-                : state === "ready" ? s.primaryReady
+              {state === "empty" && !text.trim() ? s.primaryNotReady
+                : state === "empty" || state === "ready" ? s.primaryReady
                 : state === "working" ? stage
                 : s.primaryAgain}
             </PrimaryAction>
