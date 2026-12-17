@@ -17,9 +17,10 @@
   border-top: 4px solid var(--accent, #b3122e);
 }
 .ss-inner {
-  max-width: 1024px;
+  /* The frame's feature line (app/frame.css): header, sections and footer share one edge. */
+  inline-size: min(1200px, 100% - 96px);
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 0;
 }
 .ss-header-inner {
   display: flex;
