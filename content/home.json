@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "What you get",
-      "body": "This ai flashcard generator reads your file, finds the points worth memorising and writes one card per point. Every card is editable, so you fix a wording before you study it. When the set looks right, export it as an Anki .apkg file or a CSV your other apps can open. Want the full picture first? Read [what AI PDF to flashcards actually means](/what-is-ai-pdf-to-flashcards/)."
+      "body": "This ai flashcard generator reads your file, finds the points worth memorising and writes one question-and-answer card per point, grouped by the chapters it detects in your document. Tune the deck before you export — regroup it flat, or set how many cards each chapter may hold — then download it as an Anki text file or a CSV your other apps can open. Want the full picture first? Read [what AI PDF to flashcards actually means](/what-is-ai-pdf-to-flashcards/)."
     },
     {
       "id": "how-it-works",
@@ -28,15 +28,15 @@
       "steps": [
         {
           "title": "Add your material",
-          "body": "Upload a lecture PDF or paste lecture notes as text. The file is opened on your own device, so nothing is uploaded to a server."
+          "body": "Drop in a lecture PDF or paste lecture notes as text. The file is opened on your own device, so nothing is uploaded to a server."
         },
         {
-          "title": "Review the cards",
-          "body": "The tool drafts question and answer cards, grouped by chapter. Open any card, reword it or delete it before the set is final."
+          "title": "Review the deck",
+          "body": "The tool drafts question and answer cards, grouped by the chapters it finds in your text. Count them, flip the grouping off for one flat deck, or raise and lower the cards per chapter until the set feels right."
         },
         {
           "title": "Export and study",
-          "body": "Download an Anki .apkg package or a CSV file, and study flashcards online in Anki or whichever app you already revise with."
+          "body": "Download an Anki text file that imports straight into Anki, or a CSV file any flashcard app or spreadsheet reads, and study flashcards online wherever you revise."
         }
       ]
     },
@@ -51,7 +51,7 @@
         },
         {
           "title": "Long files",
-          "body": "A large PDF is parsed on your device, so it takes longer there than a server would. Keep working in another tab while it runs."
+          "body": "The free path reads documents of up to 50 pages on your device; a longer file asks for a plan. Parsing happens in your browser, so a long document takes a moment there."
         },
         {
           "title": "Reviewing",
@@ -76,7 +76,7 @@
     },
     {
       "question": "Do I need Anki?",
-      "answer": "No. You can study the cards from the exported file in any app that opens .apkg or CSV. Anki is simply the most common home for them, and the export is built to import cleanly."
+      "answer": "No. The deck exports as an Anki text file and as a CSV, so you can study the cards in any app that opens either. Anki is simply the most common home for them, and the Anki file is written to import cleanly with File → Import."
     },
     {
       "question": "What happens to my PDF?",

@@ -1,1 +1,28 @@
-{}
+{
+  "/images/deck-illustration.png": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      {
+        "src": "/images/derived/deck-illustration.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/deck-illustration.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/deck-illustration.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/deck-illustration.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}

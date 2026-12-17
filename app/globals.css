@@ -337,10 +337,12 @@ blockquote {
   /* width:100% keeps the auto margins from turning this grid item into a
      fit-content box: a wide table inside (min-content 442px at 390px) then
      inflated the wrap past its grid track and pushed 20+ elements off-screen. */
-  width: 100%;
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  /* Span the full grid, then size like the chrome's .ss-container so the
+     page, header and footer share one content edge (1200px / 100%-2gutter). */
+  width: min(1200px, 100% - 96px);
+  grid-column: 1 / -1;
+  margin-inline: auto;
+  padding: 2.5rem 0 4rem;
 }
 .aipdf-narrow {
   max-width: 46rem;

@@ -26,27 +26,27 @@
           "body": "Upload a text-based PDF of a lecture, a paper or a handout, or paste the text straight in. On the free path the file stays on your device."
         },
         {
-          "title": "Get your cards",
-          "body": "The tool reads the text, writes a question-and-answer card for each point worth remembering, and groups the cards by chapter or section so a deck matches the way your course is organised."
+          "title": "Get your deck",
+          "body": "The tool reads the text, writes a question-and-answer card for each point worth remembering, and groups the cards by the chapters or sections it detects, so a deck matches the way your course is organised."
         },
         {
-          "title": "Edit and export",
-          "body": "Change any card's question or answer by hand, then export the deck. Two formats: an Anki .apkg package or a plain CSV file."
+          "title": "Tune and export",
+          "body": "Switch the chapter grouping off for one flat deck, set how many cards each chapter may hold (5 to 40, 15 by default), then export the deck as an Anki text file or a CSV."
         }
       ]
     },
     {
       "id": "export",
       "title": "Get the cards into Anki",
-      "body": "Flashcard export is built for Anki first: the .apkg file opens in Anki with File → Import, no add-ons and no reformatting. The CSV export suits Quizlet, Brainscape or a spreadsheet when Anki is not your deck home.",
+      "body": "Flashcard export is built for Anki first: the tab-separated text file opens in Anki with File → Import, no add-ons and no reformatting. The CSV export — Chapter, Front, Back — suits Quizlet, Brainscape or a spreadsheet when Anki is not your deck home.",
       "items": [
         {
           "title": "Anki import",
-          "body": "Download the .apkg file, open Anki, choose Import, and the deck lands with its chapter structure intact."
+          "body": "Download the Anki text file, open Anki, choose File → Import, and the deck lands ready for Anki's scheduling."
         },
         {
           "title": "CSV export",
-          "body": "A two-column question-and-answer file that any flashcard app or spreadsheet reads."
+          "body": "A three-column Chapter, Front, Back file that any flashcard app or spreadsheet reads."
         }
       ]
     },
@@ -72,7 +72,7 @@
       "items": [
         {
           "title": "The free path",
-          "body": "Runs on your own device, needs no account, and never uploads your PDF. Speed depends on your machine, so a long document takes a moment."
+          "body": "Runs on your own device, needs no account, and never uploads your PDF. It reads documents of up to 50 pages; speed depends on your machine, so a long document takes a moment."
         },
         {
           "title": "Cloud generation",
@@ -97,11 +97,11 @@
     },
     {
       "question": "What exactly do I get when I export?",
-      "answer": "A deck of question-and-answer cards grouped by the chapters or sections of your document, as an Anki .apkg package or a CSV file. Every card stays editable before you export, so you can fix or drop any card."
+      "answer": "A deck of question-and-answer cards grouped by the chapters or sections of your document, as a tab-separated Anki text file or a three-column CSV (Chapter, Front, Back). Before you export you can tune the deck: turn the chapter grouping off, or set how many cards each chapter holds."
     },
     {
       "question": "How do I import the deck into Anki?",
-      "answer": "Download the .apkg file, open Anki, and choose File → Import. The deck appears with its chapter grouping and is ready for Anki's spaced-repetition scheduling. Nothing else needs installing."
+      "answer": "Download the Anki text file, open Anki, and choose File → Import. Anki reads the file as is — no add-ons — and the deck is ready for its spaced-repetition scheduling."
     },
     {
       "question": "Can I use pasted text instead of a PDF?",
@@ -112,8 +112,12 @@
       "answer": "On the free path, no: your file is read on your own device and never leaves it. Cloud generation, sold on the paid plans, is the one path that sends your text to this site's server, so that the cards are drafted for you there."
     },
     {
+      "question": "Can I edit individual cards before exporting?",
+      "answer": "Not one by one — the deck adjusts as a whole. Regroup it flat, or set the cards-per-chapter cap (5 to 40) and the deck regenerates to match; the card counts and grouping follow your setting before either export."
+    },
+    {
       "question": "What do the paid plans add?",
-      "answer": "Cloud generation, where the server drafts the cards for you instead of your device. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
+      "answer": "Cloud generation, where the server drafts the cards for you instead of your device, and longer documents: the free path reads up to 50 pages, where the paid plans cover 200. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
     }
   ],
   "schema": {

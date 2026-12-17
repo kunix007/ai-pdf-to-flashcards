@@ -1,183 +1,187 @@
 {
-  "title": "Pricing — Free, Pro and Studio | AI PDF to Flashcards",
-  "description": "Use the tool free in your browser, or subscribe to cloud generation: Pro at $6 a month for 100 generations, Studio at $12 a month for 400. Cancel anytime.",
-  "h1": "Simple pricing for AI PDF to Flashcards",
-  "heroText": "The free path needs no plan: it runs in your browser with no sign-up. The paid plans are for cloud generation, where a stronger model writes the cards and the work happens on the site's server instead of your device.",
-  "ctas": [
-    {
-      "label": "Start free in the browser",
-      "href": "/ai-flashcard-generator/",
-      "primary": false
-    }
-  ],
-  "sections": [
-    {
-      "id": "plans",
-      "title": "The plans",
-      "body": "Pick by how many sets you make in a month. Checkout is secure and every subscription cancels anytime; the refund terms are on the [refunds page](/refund/).",
-      "items": [
-        {
-          "title": "Free",
-          "body": "$0. Cards from the tool in your browser, no sign-up, no count. Your file stays on your device. Suited to occasional revision from one PDF at a time."
-        },
-        {
-          "title": "Pro",
-          "body": "$6 a month. 100 cloud generations a month, written by a stronger model than the free path uses. Suited to a student revising weekly through term."
-        },
-        {
-          "title": "Studio",
-          "body": "$12 a month. 400 cloud generations a month. Suited to heavy exam seasons, several subjects at once, or shared revision material for a study group."
-        }
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "Everywhere else the plans are the same tool.",
-      "table": {
-        "caption": "Plan differences",
-        "columns": [
-          "Free",
-          "Pro",
-          "Studio"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$6 a month"
-            ],
-            "status": "working",
-            "recordKey": "plan-price"
-          },
-          {
-            "cells": [
-              "Cloud generations",
-              "Not included",
-              "100 a month"
-            ],
-            "status": "working",
-            "recordKey": "plan-generations"
-          },
-          {
-            "cells": [
-              "Where cards are written",
-              "Your device",
-              "Site server"
-            ],
-            "status": "working",
-            "recordKey": "plan-runtime"
-          },
-          {
-            "cells": [
-              "Sign-up",
-              "None",
-              "With purchase"
-            ],
-            "status": "working",
-            "recordKey": "plan-signup"
-          }
-        ],
-        "lastCheckedAt": "2026-12-17"
-      }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "The billing questions visitors ask before they subscribe, answered below."
-    }
-  ],
-  "faq": [
-    {
-      "question": "What counts as one generation?",
-      "answer": "One pass over one document or paste that produces a set of cards. Editing, exporting and re-reading a finished set never uses an allowance."
-    },
-    {
-      "question": "When does the allowance reset?",
-      "answer": "Monthly, with your billing cycle, on both paid plans."
-    },
-    {
-      "question": "Can I cancel?",
-      "answer": "Anytime. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for."
-    },
-    {
-      "question": "Do you refund?",
-      "answer": "The refund terms are stated on the refunds page, linked under the plans above, and apply to every subscription."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Product",
-        "name": "AI PDF to Flashcards",
-        "url": "https://aipdftoflashcards.com/pricing/",
-        "description": "Cloud flashcard generation plans for AI PDF to Flashcards.",
-        "brand": {
-          "@type": "Brand",
-          "name": "AI PDF to Flashcards"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "6",
-            "priceCurrency": "USD",
-            "description": "100 cloud generations a month"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "12",
-            "priceCurrency": "USD",
-            "description": "400 cloud generations a month"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What counts as one generation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One pass over one document or paste that produces a set of cards. Editing, exporting and re-reading a finished set never uses an allowance."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When does the allowance reset?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Monthly, with your billing cycle, on both paid plans."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Anytime. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The refund terms are stated on the refunds page, linked under the plans above, and apply to every subscription."
-            }
-          }
-        ]
-      }
-    ]
+ "title": "Pricing — Free, Pro and Studio | AI PDF to Flashcards",
+ "description": "Use the tool free in your browser, or subscribe to cloud generation: Pro at $6 a month for 100 generations, Studio at $12 a month for 400. Cancel anytime.",
+ "h1": "Simple pricing for AI PDF to Flashcards",
+ "heroText": "The free path needs no plan: it runs in your browser with no sign-up. The paid plans are for cloud generation, where a stronger model writes the cards and the work happens on the site's server instead of your device.",
+ "ctas": [
+  {
+   "label": "Start free in the browser",
+   "href": "/ai-flashcard-generator/",
+   "primary": false
   }
+ ],
+ "sections": [
+  {
+   "id": "plans",
+   "title": "The plans",
+   "body": "Pick by how many sets you make in a month. Checkout is secure and every subscription cancels anytime; the refund terms are on the [refunds page](/refund/).",
+   "items": [
+    {
+     "title": "Free",
+     "body": "$0. Cards from the tool in your browser, no sign-up, no count. Your file stays on your device. Suited to occasional revision from one PDF at a time."
+    },
+    {
+     "title": "Pro",
+     "body": "$6 a month. 100 cloud generations a month, written by a stronger model than the free path uses. Suited to a student revising weekly through term."
+    },
+    {
+     "title": "Studio",
+     "body": "$12 a month. 400 cloud generations a month. Suited to heavy exam seasons, several subjects at once, or shared revision material for a study group."
+    }
+   ]
+  },
+  {
+   "id": "comparison",
+   "title": "What separates the plans",
+   "body": "Everywhere else the plans are the same tool.",
+   "table": {
+    "caption": "Plan differences",
+    "columns": [
+     "Free",
+     "Pro",
+     "Studio"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Price",
+       "$0",
+       "$6 a month",
+       "$12 a month"
+      ],
+      "status": "working",
+      "recordKey": "plan-price"
+     },
+     {
+      "cells": [
+       "Cloud generations",
+       "Not included",
+       "100 a month",
+       "400 a month"
+      ],
+      "status": "working",
+      "recordKey": "plan-generations"
+     },
+     {
+      "cells": [
+       "Where cards are written",
+       "Your device",
+       "Site server",
+       "Site server"
+      ],
+      "status": "working",
+      "recordKey": "plan-runtime"
+     },
+     {
+      "cells": [
+       "Sign-up",
+       "None",
+       "With purchase",
+       "With purchase"
+      ],
+      "status": "working",
+      "recordKey": "plan-signup"
+     }
+    ],
+    "lastCheckedAt": "2026-12-17"
+   }
+  },
+  {
+   "id": "faq",
+   "title": "Billing questions",
+   "body": "The billing questions visitors ask before they subscribe, answered below."
+  }
+ ],
+ "faq": [
+  {
+   "question": "What counts as one generation?",
+   "answer": "One pass over one document or paste that produces a set of cards. Editing, exporting and re-reading a finished set never uses an allowance."
+  },
+  {
+   "question": "When does the allowance reset?",
+   "answer": "Monthly, with your billing cycle, on both paid plans."
+  },
+  {
+   "question": "Can I cancel?",
+   "answer": "Anytime. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for."
+  },
+  {
+   "question": "Do you refund?",
+   "answer": "The refund terms are stated on the refunds page, linked under the plans above, and apply to every subscription."
+  }
+ ],
+ "schema": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Product",
+    "name": "AI PDF to Flashcards",
+    "url": "https://aipdftoflashcards.com/pricing/",
+    "description": "Cloud flashcard generation plans for AI PDF to Flashcards.",
+    "brand": {
+     "@type": "Brand",
+     "name": "AI PDF to Flashcards"
+    },
+    "offers": [
+     {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD"
+     },
+     {
+      "@type": "Offer",
+      "name": "Pro",
+      "price": "6",
+      "priceCurrency": "USD",
+      "description": "100 cloud generations a month"
+     },
+     {
+      "@type": "Offer",
+      "name": "Studio",
+      "price": "12",
+      "priceCurrency": "USD",
+      "description": "400 cloud generations a month"
+     }
+    ]
+   },
+   {
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What counts as one generation?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "One pass over one document or paste that produces a set of cards. Editing, exporting and re-reading a finished set never uses an allowance."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "When does the allowance reset?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Monthly, with your billing cycle, on both paid plans."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I cancel?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Anytime. Cancelling stops the next charge and keeps the plan active until the end of the period you already paid for."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do you refund?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "The refund terms are stated on the refunds page, linked under the plans above, and apply to every subscription."
+      }
+     }
+    ]
+   }
+  ]
+ }
 }

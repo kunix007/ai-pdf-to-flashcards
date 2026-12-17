@@ -1,6 +1,8 @@
 .ss-skip {
   position: absolute;
-  left: 12px;
+  /* Rests on the content edge (18px is its own left padding), so the
+     focused link lands where the page's text begins. */
+  left: calc(max(0px, (100% - min(1200px, 100% - 96px)) / 2) - 18px);
   top: 12px;
   transform: translateY(calc(-100% - 24px));
   z-index: 50;
