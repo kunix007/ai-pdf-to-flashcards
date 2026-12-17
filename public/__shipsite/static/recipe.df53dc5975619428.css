@@ -1,0 +1,43 @@
+:root{
+  --background:#EFF1F4;
+  --surface:#FFFFFF;
+  --surface-alt:#E4E8EC;
+  --text:#17242D;
+  --text-quiet:#4A5A66;
+  --accent:#B3122E;
+  --accent-deep:#8C0E24;
+  --accent-quiet:#D97C8B;
+  --on-accent:#FFFFFF;
+  --secondary:#2E5C74;
+  --line:#7A8692;
+  --radius:8px;
+  --radius-sheet:12px;
+  --band:4px;
+}
+html{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible','Segoe UI',sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Anek Latin','Segoe UI',sans-serif;font-weight:640;letter-spacing:-0.01em;color:var(--text)}
+a{color:var(--secondary);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+ 
+.ss-tool,.ss-card-featured,.deck-card{border-top:var(--band) solid var(--accent);border-radius:var(--radius-sheet)}
+.ss-section{background:transparent}
+.ss-tool{background:var(--surface)}
+.ss-field input,.ss-field textarea,.ss-field select,.ss-tool .ss-drop{border:2px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text)}
+.ss-field input:hover,.ss-field textarea:hover,.ss-field select:hover,.ss-tool .ss-drop:hover{border-color:var(--secondary)}
+.ss-drop.is-dragover{background:var(--surface-alt);border-color:var(--secondary)}
+.ss-drop:active{background:var(--surface-alt)}
+button.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius);font-family:'Anek Latin','Segoe UI',sans-serif;font-weight:600;transition:background-color 140ms cubic-bezier(0.2,0,0,1),color 140ms cubic-bezier(0.2,0,0,1),opacity 140ms cubic-bezier(0.2,0,0,1)}
+button.ss-primary:hover{background:var(--accent-deep)}
+button.ss-primary:active{background:#6E0A1B}
+button.ss-primary[aria-disabled="true"]{background:var(--accent-quiet);color:#FFFFFF;cursor:not-allowed}
+button.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius);transition:border-color 140ms cubic-bezier(0.2,0,0,1),background-color 140ms cubic-bezier(0.2,0,0,1)}
+button.ss-secondary:hover{border-color:var(--secondary);background:var(--background)}
+button.ss-secondary:active{background:var(--surface-alt)}
+.deck-card{background:var(--surface);padding:1rem}
+.deck-card .answer{color:var(--text-quiet)}
+.progress-line .bar{background:var(--surface-alt)}
+.progress-line .bar-fill{background:var(--accent)}
+.note-error{background:var(--surface);border-radius:var(--radius);color:var(--accent-deep);font-weight:600}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}

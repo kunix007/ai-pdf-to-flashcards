@@ -1,81 +1,24 @@
 {
-  "title": "Refunds & Cancellation – AI PDF to Flashcards",
-  "description": "Cancel your AI PDF to Flashcards plan any time and see when refunds apply to monthly, yearly and one-time Exam Pass purchases.",
-  "h1": "Refunds & Cancellation",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Request a refund",
-      "href": "/contact/",
-      "primary": true
-    },
-    {
-      "label": "See plans",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "title": "Refunds and Cancellation | AI PDF to Flashcards",
+  "description": "How to cancel a paid plan on AI PDF to Flashcards and how to ask for a refund, through the contact form, with what to include so it is handled quickly.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "You can cancel a paid plan at any time and ask for a refund through the contact form. This page says what to include so either happens without a round of emails.",
+  "ctas": [],
   "sections": [
     {
       "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "You can cancel a monthly or yearly plan at any time by writing to us through the contact form on our [contact page](/contact/). Cancellation stops the next charge; your plan, with its monthly page allowance, stays active until the end of the period you have already paid for.",
-      "items": [
-        {
-          "title": "What stays after cancelling",
-          "body": "Any cards you exported keep working. Question answer cards you saved as an Anki .apkg or CSV file are yours and need no account to open."
-        },
-        {
-          "title": "Back to free",
-          "body": "After your paid period ends, the free tool is still there: it runs on your own device with no sign-in and no page count."
-        }
-      ]
+      "title": "Cancelling",
+      "body": "Write through the [contact form](/contact/) and say you want to cancel, with the plan name and roughly when you bought it. Cancelling stops the next charge; the allowance you already have runs to the end of the period you paid for."
     },
     {
       "id": "refunds",
-      "title": "When refunds apply",
-      "body": "If a charge went out in error, or the paid service did not work for you, tell us within 14 days of the charge and we will refund it. Include the email you paid with and the date of the charge so we can find the payment.",
-      "items": [
-        {
-          "title": "Monthly and yearly plans",
-          "body": "Refundable within 14 days of a charge. Pages already processed in that period do not need to be unused; tell us what went wrong and we will make it right."
-        },
-        {
-          "title": "Exam Pass",
-          "body": "The one-time Exam Pass ($38, 2000 pages that never expire) is refundable within 14 days of purchase if fewer than 100 pages have been processed on it."
-        }
-      ]
+      "title": "Refunds",
+      "body": "If a plan did not do what this site promised, ask for a refund through the contact form. Include what you tried to generate and what went wrong, so the request can be judged on the facts rather than discussed in the abstract."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask for one",
-      "body": "Send one message through the contact form with three things: the email on the payment, the date and amount of the charge, and one line on what did not work — a result that looked wrong, a PDF that would not process, or a study workflow that got slower than the plan promised. We answer every request and process approved refunds to the original payment method.",
-      "items": [
-        {
-          "title": "Before you ask",
-          "body": "Many issues are plan limits, not faults: a paid plan is needed for cloud pages above the free device-only path, and larger PDFs fit the higher plans. The pricing page lists every plan and its page allowance."
-        }
-      ]
+      "id": "before-you-buy",
+      "title": "Before you buy",
+      "body": "The free path on this site needs no payment and no account, so the plans are only for cloud generation. Try the free path first; it is the same deck at the end. [Plans and prices](/pricing/) carry what each tier includes."
     }
-  ],
-  "faq": [
-    {
-      "question": "Does cancelling delete my flashcards?",
-      "answer": "No. Cards you exported as an Anki .apkg or CSV file are on your device and keep working without an account. Editable flashcards you made stay yours."
-    },
-    {
-      "question": "Can I get a refund on the Exam Pass?",
-      "answer": "Yes, within 14 days of buying it, if fewer than 100 of its 2000 pages have been processed. Write through the contact form with the email you paid from."
-    },
-    {
-      "question": "When does cancellation take effect?",
-      "answer": "At the end of the period you already paid for. You keep your monthly page allowance until then, and no further charge goes out."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refunds & Cancellation",
-    "url": "https://aipdftoflashcards.com/refund/"
-  }
+  ]
 }

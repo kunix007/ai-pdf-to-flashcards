@@ -1,56 +1,39 @@
 {
-  "title": "Privacy Policy – AI PDF to Flashcards",
-  "description": "What AI PDF to Flashcards collects, what stays on your device, and how to reach the owner about your data.",
+  "title": "Privacy Policy | AI PDF to Flashcards",
+  "description": "What AI PDF to Flashcards does and does not keep: the free path never uploads your PDF, cloud generation sends your text to this site's server, and deletion requests go through the contact form.",
   "h1": "Privacy Policy",
-  "heroText": "AI PDF to Flashcards is an independent site run by its owner. This page says what happens to your material when you use it.",
-  "ctas": [
-    {
-      "label": "Contact the owner",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This policy covers the two paths this site offers and the data each one touches. The short version: the free path never uploads your document, and the site stores the least it can.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-handle",
-      "title": "What happens to your material",
-      "body": "The free tool converts your PDF or pasted text in your own browser. That material never leaves your device, so the site never receives, stores or sees it.",
-      "items": [
-        {
-          "title": "Paid cloud processing",
-          "body": "If you use a paid plan, the pages you send for cloud processing go to the site's server, where they are used to make your cards."
-        },
-        {
-          "title": "No accounts on the free tool",
-          "body": "The free tool asks for no sign-up, so it holds no account data about you."
-        }
-      ]
-    },
-    {
-      "id": "your-requests",
-      "title": "Your requests",
-      "body": "To ask what data of yours the site holds, or to ask for its deletion, write through the form on the [contact page](/contact/). Say which plan you used and roughly when, so the request can be acted on."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If the way the site handles data changes, this page is updated and the change is dated here. The [terms of service](/terms/) cover the rest of the site's rules."
+      "id": "free-path",
+      "title": "The free path: nothing leaves your device",
+      "body": "When you upload a PDF or paste text on the free path, the work happens in your browser. Your document, your cards and your edits stay on your device, and no copy reaches this site or anyone else."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI PDF to Flashcards",
-      "url": "https://aipdftoflashcards.com/"
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its duration and whether it succeeded) to keep the service working; no document content is in it."
     },
-    "url": "https://aipdftoflashcards.com/privacy/"
-  }
+    {
+      "id": "cloud-path",
+      "title": "Cloud generation",
+      "body": "Cloud generation, part of the paid plans, sends the text you supply to this site's server so the cards can be drafted there. Only the paid plans sell it, and its allowance resets monthly."
+    },
+    {
+      "id": "contact-form",
+      "title": "The contact form",
+      "body": "Messages sent through the contact form go to the owner, who reads them to answer you. Include only what you are comfortable sharing; a deletion request through the same form removes earlier messages."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Paid plans are checked out through a payment provider, which handles your payment details under its own policy. The site itself never sees your card number."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "If this policy changes in a way that matters, the changed version replaces this page and carries its own date. Questions in the meantime go through the [contact form](/contact/), and the [terms of service](/terms/) cover use of the site."
+    }
+  ]
 }

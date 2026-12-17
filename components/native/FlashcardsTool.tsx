@@ -65,6 +65,11 @@ type Strings = {
   waitFreeLabel: string;
   waitPaidLabel: string;
   waitDismiss: string;
+  tryExample: string;
+  exampleCredit: string;
+  exampleCreditLink: string;
+  pickExport: string;
+  pickExportOne: string;
 };
 
 export const defaultStrings: Strings = uiStringsFor("en") as unknown as Strings;
@@ -74,13 +79,22 @@ type Chapter = { title: string; lines: { t: string; s: number }[]; cards?: { q: 
 /* ---------- PDF text extraction (client-side, from the prototype) ---------- */
 
 async function inflate(u8: Uint8Array): Promise<Uint8Array | null> {
-  for (const fmt of ["deflate-raw", "deflate"] as const) {
+  // PDF FlateDecode is zlib-wrapped: "deflate" first. A raw decoder "succeeds"
+  // on a zlib header (it reads as a stored block) and returns garbage, so
+  // deflate-raw is only a fallback for streams without the wrapper.
+  for (const fmt of ["deflate", "deflate-raw"] as const) {
     try {
+      const keep: Promise<unknown>[] = [];
       const ds = new DecompressionStream(fmt);
       const w = ds.writable.getWriter();
-      w.write(u8 as Uint8Array<ArrayBuffer>);
-      w.close();
-      return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      const pw = w.write(u8 as Uint8Array<ArrayBuffer>);
+      const pc = w.close();
+      pw.catch(() => {}); // attach a handler now: a rejection must never surface as unhandled
+      pc.catch(() => {});
+      keep.push(pw, pc);
+      const out = await new Response(ds.readable).arrayBuffer();
+      await Promise.allSettled(keep); // hold writer refs until the read finishes (GC safety)
+      return new Uint8Array(out);
     } catch { /* try next */ }
   }
   return null;
@@ -148,10 +162,16 @@ async function extractPdf(buf: ArrayBuffer): Promise<Line[] | null> {
     const start = m.index + m[0].length;
     const end = s.indexOf("endstream", start);
     if (end < 0) break;
-    const slice = u8.subarray(start, end);
+    let slice = u8.subarray(start, end);
+    // stream data may be followed by CR/LF before "endstream"; zlib rejects trailing bytes
+    while (slice.length && (slice[slice.length - 1] === 10 || slice[slice.length - 1] === 13 || slice[slice.length - 1] === 32 || slice[slice.length - 1] === 9)) slice = slice.subarray(0, slice.length - 1);
     if (slice.length < 6) continue;
     const inf = await inflate(slice);
-    const src = inf ? new TextDecoder("latin1").decode(inf) : s.substr(start, end - start);
+    // never treat raw compressed bytes as text: only an uncompressed (plain
+    // ASCII, BT-marked) content stream may pass through undecoded
+    const raw = s.substr(start, end - start);
+    const printable = raw.replace(/[^\x20-\x7e\r\n\t]/g, "").length / raw.length;
+    const src = inf ? new TextDecoder("latin1").decode(inf) : (printable > 0.9 && /\bBT\b/.test(raw) ? raw : "");
     if (/BT/.test(src)) { found = true; parseContent(src, texts); }
   }
   return found ? texts : null;
@@ -186,6 +206,7 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
     let q: string | undefined;
     let a: string | undefined;
     const m = sn.match(/^(.{4,60}?)\s+(?:is|are|was|were|refers to|means)\s+(.{20,})$/);
+    const defVerb = sn.match(/^(.{4,70}?)\s+(?:states that|consists of|comprises|describes|denotes|occ?curs? in|takes place in|converts)\s+(.{12,})$/);
     if (m) {
       const subj = m[1].replace(/^(the|a|an)\s+/i, "").replace(/^[^A-Za-z]+/, "").trim();
       if (subj && subj.length < 60 && !seen[subj.toLowerCase()]) {
@@ -205,14 +226,39 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
       }
     }
     if (!q) {
-      // A sentence that opens on "The ribosome …" but is no definition still
-      // makes a cloze card: blank the opening subject.
-      const sub = sn.match(/^(?:The|A|An)\s+([a-z][A-Za-z]{2,}?s?)\s+/);
+      // A sentence that opens on "The ribosome …" or "The Calvin cycle …"
+      // but is no definition still makes a cloze card: blank the opening subject.
+      const sub = sn.match(/^(?:The|A|An)\s+([A-Za-z][A-Za-z-]{2,}?s?)\s+/);
       const stop = new Set(["first", "second", "third", "last", "next", "other", "same", "most", "following", "question", "answer", "result", "figure", "table", "chapter", "study", "number", "rest"]);
       if (sub && !stop.has(sub[1].toLowerCase()) && !seen[sub[1].toLowerCase()]) {
         seen[sub[1].toLowerCase()] = 1;
         q = "_____ " + sn.slice(sub[0].length);
         a = sub[1];
+      }
+    }
+    if (!q && defVerb) {
+      // "Mendel's first law states that …", "The Calvin cycle occurs in …":
+      // the opening subject is the answer, the rest of the sentence the clue.
+      const subj = defVerb[1].replace(/^[^A-Za-z]+/, "").trim();
+      if (subj.length >= 3 && subj.length < 70 && !seen[subj.toLowerCase()]) {
+        seen[subj.toLowerCase()] = 1;
+        q = "_____ " + sn.slice(defVerb[1].length).trim();
+        a = subj;
+      }
+    }
+    if (!q) {
+      // Last resort for a plain narrative sentence ("The Treaty of Westphalia
+      // ended the Thirty Years' War in 1648."): blank its opening subject.
+      const words = sn.split(" ");
+      const n = Math.min(4, Math.max(2, Math.floor(words.length / 3)));
+      if (words.length > 7) {
+        const lead = words.slice(0, n).join(" ");
+        const rest = sn.slice(lead.length).trim();
+        if (rest.length > 25 && /[A-Za-z]{3}/.test(lead) && !seen[lead.toLowerCase()]) {
+          seen[lead.toLowerCase()] = 1;
+          q = "_____ " + rest;
+          a = lead;
+        }
       }
     }
     if (q && a) cards.push({ q, a });
@@ -233,7 +279,7 @@ if (typeof window !== "undefined" && !(window as BootWindow).__aipdfPdfHook) {
     "change",
     (ev) => {
       const el = ev.target;
-      if (el instanceof HTMLInputElement && el.type === "file" && el.dataset.toolInput === "pdf" && el.files && el.files[0]) {
+      if (el instanceof HTMLInputElement && el.type === "file" && el.dataset.toolInput === "file" && el.files && el.files[0]) {
         (window as BootWindow).__aipdfPdfFile = el.files[0];
       }
     },
@@ -467,6 +513,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     const saved = (window as BootWindow).__aipdfText;
     if (saved && textRef.current && !textRef.current.value) {
       textRef.current.value = saved;
+      setText(saved);
     }
     if ((window as BootWindow).__aipdfPrimaryPressed) {
       (window as BootWindow).__aipdfPrimaryPressed = false;
@@ -477,6 +524,17 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const onFiles = (files: FileList | null) => {
     const f = files?.[0];
     if (f) void load(f);
+  };
+
+  const loadExample = async () => {
+    try {
+      const res = await fetch("/examples/photosynthesis.pdf");
+      if (!res.ok) return;
+      const buf = await res.arrayBuffer();
+      void load(new File([buf], "Photosynthesis.pdf", { type: "application/pdf" }));
+    } catch {
+      /* network unavailable: no example to load */
+    }
   };
 
   // A file chosen before React hydrated: the capture listener above kept it,
@@ -551,7 +609,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <span className="ss-file ss-secondary aipdf-choose">
               {s.chooseFile}
               <input
-                data-tool-input="pdf"
+                data-tool-input="file"
                 ref={inputRef}
                 type="file"
                 accept="application/pdf,.pdf"
@@ -576,6 +634,12 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               placeholder={s.pastePlaceholder}
             />
           </div>
+          <div className="aipdf-example">
+            <button type="button" className="aipdf-examplebtn" data-shipsite-example onClick={() => { void loadExample(); }}>
+              {s.tryExample}
+            </button>
+            <a className="aipdf-examplecredit" data-shipsite-example-credit href={s.exampleCreditLink} target="_blank" rel="noopener noreferrer">{s.exampleCredit}</a>
+          </div>
           {state === "ready" && pageCount > 50 ? (
             <LimitCard
               offer={offer}
@@ -592,11 +656,11 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               className="primary"
               data-tool-primary=""
               data-tool-action="primary"
-              aria-disabled={state === "working" ? "true" : undefined}
+              aria-disabled={(state === "empty" && !text.trim()) || state === "working" ? "true" : undefined}
               onClick={onPrimary}
             >
-              {state === "empty" ? s.primaryNotReady
-                : state === "ready" ? s.primaryReady
+              {state === "empty" && !text.trim() ? s.primaryNotReady
+                : state === "empty" || state === "ready" ? s.primaryReady
                 : state === "working" ? stage
                 : s.primaryAgain}
             </PrimaryAction>
@@ -628,7 +692,8 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <>
             <div className="aipdf-success-actions">
               <p className="aipdf-hint">
-                <strong>{total}</strong> {s.cardsFrom} {chapters.filter((c) => c.cards!.length).length} chapters — pick your export.
+                <strong>{total}</strong> {s.cardsFrom} {chapters.filter((c) => c.cards!.length).length}{" "}
+                {chapters.filter((c) => c.cards!.length).length === 1 ? s.pickExportOne : s.pickExport}
               </p>
               <details className="aipdf-options">
                 <summary>{s.moreOptions}</summary>
@@ -641,9 +706,13 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                   <input type="number" min={5} max={40} value={perChapter} onChange={(e) => {
                     const v = Math.max(5, Math.min(40, Number(e.target.value) || 15));
                     setPerChapter(v);
-                    chaptersRef.current.forEach((c) => { c.cards = genCards(c, v); });
-                    setChapters([...chaptersRef.current]);
-                    setTotal(chaptersRef.current.reduce((n, c) => n + (c.cards?.length ?? 0), 0));
+                    // The built-in sample deck ships its own fixed cards and has
+                    // no source lines, so regenerating it would wipe the deck.
+                    if (!sampleRef.current) {
+                      chaptersRef.current.forEach((c) => { c.cards = genCards(c, v); });
+                      setChapters([...chaptersRef.current]);
+                      setTotal(chaptersRef.current.reduce((n, c) => n + (c.cards?.length ?? 0), 0));
+                    }
                   }} />
                 </label>
               </details>

@@ -1,46 +1,39 @@
 {
-  "title": "Terms of Service – AI PDF to Flashcards",
-  "description": "The rules for using AI PDF to Flashcards: free use, paid plans, your material and the site's limits.",
+  "title": "Terms of Service | AI PDF to Flashcards",
+  "description": "The terms of AI PDF to Flashcards: use the tool lawfully with material you have the right to use, paid plans bill monthly, and the service is provided as is.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover the free tool and the paid plans on AI PDF to Flashcards. By using the site you agree to them.",
-  "ctas": [
-    {
-      "label": "Contact the owner",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "These terms cover the free tool and the paid plans. Using the site means accepting them.",
+  "ctas": [],
   "sections": [
     {
       "id": "the-service",
-      "title": "The service",
-      "body": "AI PDF to Flashcards converts lecture PDFs and pasted text into question-and-answer flashcards grouped by chapter, editable card by card and exportable as Anki .apkg or CSV. The free tool runs in your browser. Paid plans process pages in the cloud and are sold on the [pricing page](/pricing/), whose allowances and prices are part of these terms."
+      "title": "What the service is",
+      "body": "AI PDF to Flashcards turns a PDF or pasted text into question-and-answer flashcards, grouped by chapter, editable and exportable as Anki .apkg or CSV. The free path runs in your browser with no account; cloud generation is sold on the paid plans."
     },
     {
       "id": "your-material",
       "title": "Your material",
-      "body": "You keep the rights to everything you convert. You confirm you may use the documents you give the tool, and you will not upload material that is unlawful or that you have no right to process. Decks you export are yours."
+      "body": "You use the tool only with material you have the right to use. Cards made from your material belong to you, and the site claims no right in them."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Paid plans bill monthly and cover a monthly generation allowance that resets each month. Cancellation and refunds follow the [refunds page](/refund/)."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Don't try to break the site, resell its output as a service, or use automated means to abuse the paid page allowances. Accounts that do may be ended."
+      "body": "Do not use the site to break the law, to distribute what you have no right to distribute, or to attack the service itself."
     },
     {
-      "id": "no-warranty",
+      "id": "as-is",
       "title": "No warranty",
-      "body": "The free tool is provided as it is. AI-made cards can be wrong: review them before you rely on them for an exam. The site is an independent service and is not affiliated with Anki or any other study platform."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI PDF to Flashcards",
-      "url": "https://aipdftoflashcards.com/"
+      "body": "The service is provided as is. Cards are drafts made from your text: check them before you rely on them in an exam. The site is not liable for a deck that turns out to be wrong."
     },
-    "url": "https://aipdftoflashcards.com/terms/"
-  }
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This site is an independent site run by its owner. It is not affiliated with, endorsed by or connected to Anki, Mozilla, or any flashcard platform or university named on these pages."
+    }
+  ]
 }

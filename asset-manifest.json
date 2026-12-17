@@ -1,10 +1,9 @@
 {
   "available": [
-    "/images/entities/where-it-runs.svg",
-    "/images/entities/model-download-needed.svg",
-    "/images/entities/batch-upload-of-pdfs.svg",
-    "/images/entities/queue.svg",
-    "/images/entities/renews.svg"
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-generations.svg",
+    "/images/entities/plan-runtime.svg",
+    "/images/entities/plan-signup.svg"
   ],
   "missing": []
 }
