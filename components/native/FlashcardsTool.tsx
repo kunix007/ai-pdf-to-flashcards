@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Dropzone, PrimaryAction } from "../Layout";
 import { LimitCard, OfferCard, PaywallMoments, WaitCompare, type PaywallOffer } from "../Paywall";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { track } from "../../lib/shipsite-events";
 
 type Strings = {
   chooseTitle: string;
@@ -53,6 +54,11 @@ type Strings = {
   limitFreeLabel: string;
   limitPaidLabel: string;
   limitUnit: string;
+  fbTitle: string;
+  fbQuestion: string;
+  fbSubmit: string;
+  fbSkip: string;
+  fbThanks: string;
   waitTitle: string;
   waitFreeLabel: string;
   waitPaidLabel: string;
@@ -239,6 +245,9 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const [perChapter, setPerChapter] = useState(15);
   const [downloadNote, setDownloadNote] = useState("");
   const [pageCount, setPageCount] = useState(0);
+  const [fb, setFb] = useState<"open" | "done" | "dismissed">("open");
+  const [fbRating, setFbRating] = useState(0);
+  const [fbReason, setFbReason] = useState("");
   const offer: PaywallOffer = {
     id: "pro",
     tierId: "pro",
@@ -275,6 +284,9 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     async () => {
       setState("working");
       setError("");
+      setFb("open");
+      setFbRating(0);
+      setFbReason("");
       setDownloadNote("");
       setChapters([]);
       setTotal(0);
@@ -557,6 +569,73 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               bullets={[s.offerB1, s.offerB2, s.offerB3]}
               workaround={s.offerWorkaround}
             />
+            {state === "success" && fb !== "dismissed" ? (
+              <div
+                className="aipdf-fbcard"
+                data-shipsite-feedback
+                data-shipsite-review-prompt
+                data-shipsite-moment="result"
+              >
+                <strong className="aipdf-fb-title">{s.fbTitle}</strong>
+                <p className="aipdf-fb-q">{s.fbQuestion}</p>
+                <div className="aipdf-fb-reasons">
+                  {(["once", "price", "quality", "feature", "privacy"] as const).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      className="aipdf-chip"
+                      data-shipsite-reason={r}
+                      aria-pressed={fbReason === r}
+                      onClick={() => setFbReason(r)}
+                    >
+                      {r === "once" ? "Only needed it once" : r === "price" ? "Price" : r === "quality" ? "Card quality" : r === "feature" ? "Missing features" : "Privacy"}
+                    </button>
+                  ))}
+                </div>
+                <div className="aipdf-fb-stars" role="radiogroup" aria-label="Rating">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      role="radio"
+                      aria-checked={fbRating === n}
+                      aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                      className="aipdf-chip aipdf-star"
+                      onClick={() => setFbRating(n)}
+                    >
+                      {fbRating >= n ? "★" : "☆"}
+                    </button>
+                  ))}
+                </div>
+                {fb === "done" ? (
+                  <p className="aipdf-hint">{s.fbThanks}</p>
+                ) : (
+                  <div className="aipdf-fb-actions">
+                    <button
+                      type="button"
+                      className="aipdf-btn aipdf-btn-primary"
+                      onClick={() => {
+                        setFb("done");
+                        void track("review_submitted", {
+                          moment: "result",
+                          ...(fbRating > 0 ? { rating: fbRating } : {}),
+                          ...(fbReason ? { reason: fbReason } : {}),
+                        });
+                      }}
+                    >
+                      {s.fbSubmit}
+                    </button>
+                    <button
+                      type="button"
+                      className="aipdf-chip"
+                      onClick={() => setFb("dismissed")}
+                    >
+                      {s.fbSkip}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : null}
             </>
           ) : null}
         </div>

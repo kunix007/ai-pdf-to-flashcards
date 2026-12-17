@@ -125,6 +125,63 @@ blockquote {
   font-size: 0.875rem;
   line-height: 1.5;
 }
+.aipdf-fbcard {
+  box-sizing: border-box;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius, 12px);
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+.aipdf-fb-title {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.aipdf-fb-q {
+  margin: 0;
+  color: var(--text-muted);
+}
+.aipdf-fb-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.aipdf-chip {
+  padding: 0.3rem 0.7rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.aipdf-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.aipdf-fb-stars {
+  display: flex;
+  gap: 0.2rem;
+}
+.aipdf-star {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0 0.15rem;
+  cursor: pointer;
+}
+.aipdf-fb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
 .aipdf-filechip {
   margin-top: 0.75rem;
   font-size: 0.8125rem;
