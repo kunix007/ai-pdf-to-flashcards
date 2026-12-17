@@ -1005,13 +1005,13 @@
     }
   ],
   "footerNote": "AI PDF to Flashcards is an independent site run by its owner and is not affiliated with Anki, Quizlet, Knowt, Revisely or StudyFetch. Free generation runs on your own device; paid plans from $9 a month.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ML7G2VK6YE",
     "plausible": {
