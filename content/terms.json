@@ -1,41 +1,46 @@
 {
-  "title": "Terms of Service — AI PDF to Flashcards",
-  "description": "Terms of Service for AI PDF to Flashcards: data practices, commitments, and how to reach the operator.",
+  "title": "Terms of Service – AI PDF to Flashcards",
+  "description": "The rules for using AI PDF to Flashcards: free use, paid plans, your material and the site's limits.",
   "h1": "Terms of Service",
-  "heroText": "This page states the terms of service for AI PDF to Flashcards. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "These terms cover the free tool and the paid plans on AI PDF to Flashcards. By using the site you agree to them.",
+  "ctas": [
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable Use",
-      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone's rights, and do not attempt to disrupt, overload or circumvent the service or its limits.",
-      "items": [
-        {
-          "title": "No guarantee of accuracy",
-          "body": "Cards are machine-written and can be wrong or incomplete. Check them against the source before you sit an exam."
-        },
-        {
-          "title": "Availability",
-          "body": "The free tool runs in your browser; paid generation is provided as it is, and the site does not promise a fixed level of service for it."
-        }
-      ]
+      "id": "the-service",
+      "title": "The service",
+      "body": "AI PDF to Flashcards converts lecture PDFs and pasted text into question-and-answer flashcards grouped by chapter, editable card by card and exportable as Anki .apkg or CSV. The free tool runs in your browser. Paid plans process pages in the cloud and are sold on the [pricing page](/pricing/), whose allowances and prices are part of these terms."
     },
     {
-      "id": "liability",
-      "title": "Liability and Termination",
-      "body": "The site is not liable for outcomes built on its cards, including exam results. Accounts used against these terms can be suspended.",
-      "items": [
-        {
-          "title": "Independence",
-          "body": "This is an independent site run by its owner. It is not affiliated with Anki, Quizlet, Knowt or any study platform or software it names."
-        }
-      ]
+      "id": "your-material",
+      "title": "Your material",
+      "body": "You keep the rights to everything you convert. You confirm you may use the documents you give the tool, and you will not upload material that is unlawful or that you have no right to process. Decks you export are yours."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Don't try to break the site, resell its output as a service, or use automated means to abuse the paid page allowances. Accounts that do may be ended."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The free tool is provided as it is. AI-made cards can be wrong: review them before you rely on them for an exam. The site is an independent service and is not affiliated with Anki or any other study platform."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-16"
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI PDF to Flashcards",
+      "url": "https://aipdftoflashcards.com/"
+    },
+    "url": "https://aipdftoflashcards.com/terms/"
   }
 }

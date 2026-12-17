@@ -1,42 +1,52 @@
 {
-  "title": "Contact – AI PDF to Flashcards",
-  "description": "Write to the site's owner about a result that looks wrong, a missing feature, a billing question or a privacy request.",
-  "h1": "Contact",
-  "heroText": "Write through the form on this page. It reaches the owner of AI PDF to Flashcards directly, and you will hear back within a few days.",
-  "ctas": [],
+  "title": "Contact Us – AI PDF to Flashcards",
+  "description": "Write to the people behind AI PDF to Flashcards: report a wrong result, ask about billing, or request deletion of your account data.",
+  "h1": "Contact us",
+  "heroText": "The fastest way to reach us is the message form below — a person reads every message. Tell us what you were doing in the tool and what you expected, and we will reply by email.",
+  "ctas": [
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to include",
-      "body": "Tell us what you were doing and what you expected, so your message can be acted on without a round of questions.",
+      "title": "What to write about",
+      "body": "A message that carries the details below can be acted on the same day.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Name the section of the PDF and the answer you expected, and paste the card the tool wrote."
+          "body": "Include the file or text you used, the pages that produced bad cards, and what you expected instead. That is everything we need to reproduce it."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you tried to do and where the tool fell short of it."
+          "title": "A billing or plan question",
+          "body": "Include the email address you paid with and the date of the charge. Cancellation, renewal and refund questions all come here."
         },
         {
-          "title": "A billing question",
-          "body": "Include the receipt from the payment page and the plan you bought."
+          "title": "Privacy or deletion requests",
+          "body": "Tell us the account email and what you want removed. Paid uploads are processed for your request only; deletion requests are honoured without argument."
         },
         {
-          "title": "A privacy request",
-          "body": "Say whether you want your account email or your records deleted."
+          "title": "A missing feature or a bug",
+          "body": "Describe what you tried to do and what happened instead, including your browser and device if something failed to run."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
-      "title": "What this site cannot help with",
-      "body": "This site makes flashcards. It does not tutor course subjects, recover a deck you did not export, or advise on exam content. Plan prices and refund terms are answered on [pricing](/pricing/) and the [refund policy](/refund/)."
+      "title": "What we cannot help with",
+      "body": "We cannot write your flashcards by hand, tutor you on course content, or recover material you did not save — the tool processes what you give it, and the site does not keep your files. For plan comparisons and prices, the pricing page answers faster than a message will."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact"
+    "headline": "Contact AI PDF to Flashcards",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI PDF to Flashcards"
+    }
   }
 }

@@ -5,10 +5,11 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import GeneratorPage from "./GeneratorPage";
 import ContactPage from "./ContactPage";
-import GuidePage from "./GuidePage";
 import LegalPage from "./LegalPage";
 import PricingPage from "./PricingPage";
+import GuidePage from "./GuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -22,6 +23,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/ai-flashcard-generator/": GeneratorPage,
   "/contact/": ContactPage,
   "/cookies/": LegalPage,
   "/pricing/": PricingPage,

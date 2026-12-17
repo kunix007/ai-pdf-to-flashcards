@@ -1,325 +1,423 @@
 {
-  "title": "AI PDF to Flashcards",
-  "description": "Turn any PDF into flashcards in minutes. Free, no sign-up, runs in your browser, exports straight to Anki or CSV.",
+  "title": "AI PDF to Flashcards – Free, No Sign-up, Export to Anki",
+  "description": "Turn your lecture PDF into flashcards right in your browser. Free, no sign-up, up to 50 pages, export to Anki or CSV. Paid cloud tiers for bigger files and faster, better cards.",
   "brandName": "AI PDF to Flashcards",
-  "domain": "ai-pdf-to-flashcards.shipsite-preview.dev",
+  "domain": "aipdftoflashcards.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "AI PDF to Flashcards – Free, No Sign-up",
-      "description": "Turn a PDF into question-answer flashcards in your browser, free and without an account. Cards grouped by chapter, Anki and CSV export.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Flashcard Generator",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "2a4d82c53864dc935cd2b20c339a8217e4a0983c2fccf983016603401484822c",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:ee886e345964a0e144dfcfed72ae95b6b431023be9b899768b1a347a632921db",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-16"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing – AI PDF to Flashcards",
-      "description": "Free on-device flashcard generation, or a paid plan that handles longer PDFs with a stronger cloud model. Plans from $6 a month. Cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "8bc8d1e9a06b29e25ec0f5c6cd7f81572a53b8c4fa5ec13b2e4c5e8d65b70748",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:78f6113ded70c9e5b42961faec70a1030138da83c098c60e27fea11c22dce6ad",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-16"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact – AI PDF to Flashcards",
-      "description": "Write to the site's owner about a result that looks wrong, a missing feature, a billing question or a privacy request.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b8c42875f0213c4b0d4402e3eda4d32884d927564e4d572670c6f4f387197855",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:45eb22994929a5f7fb82c749231805286f5bf25082afb9f0e0c9ade4ba086229",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-16"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – AI PDF to Flashcards",
-      "description": "What the tool processes, where free and paid generation run, how long anything is kept, and how to reach us about your data.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "07a573660290d1f16caa5a2fe6864c0b69d3f88effb0c8e52423409c68f54246",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:6b6e69aecbf9ecd6c5c41de5bfda18e0526e0cf9d5ba5edea308c457e66dadc8",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-16"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service – AI PDF to Flashcards",
-      "description": "The terms for using the tool and the paid plans: acceptable use, no guarantee of card accuracy, liability and termination.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "11680ed7cfe1694ffc27fe4ca4c6b2252d896bf4443f6d37e64e7c4042ecdc2d",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:9d46653da2d78b71262c6b094bf10db04041e29a08e024ff516a1405276b5ef6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-16"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookies – AI PDF to Flashcards",
-      "description": "The only cookies this site sets are the ones sign-in and checkout need. No advertising or tracking cookies.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies – AI PDF to Flashcards",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "d4a05c11d1bdf93e8aff1e6d195229745c8c85309423231be999aa28932bdaa9",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:b25f749bc25bfad7eff4a6fa25f7593cbc830559f1beb7ac25652b53391475bf",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-16"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refunds & Cancellations – AI PDF to Flashcards",
-      "description": "How cancellations and refunds work for AI PDF to Flashcards plans: cancel anytime, what happens to your remaining cloud generations, and how to request a refund.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds & Cancellations – AI PDF to Flashcards",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "56358078cb8ee78cb115ce2ca7cc8253f2f0a8865788ab7ae04d450f71fb9103",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:0daa1dbf6212788043aa3653737f09f6e6263084bf0619351ebbfb6ddcb674d2",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-16"
-    },
-    {
-      "path": "/what-is-ai-pdf-to-flashcards/",
-      "contentKey": "what-is-ai-pdf-to-flashcards",
-      "role": "guide",
-      "title": "What Is AI PDF to Flashcards? How It Works & When to Use It",
-      "description": "A plain explanation of AI PDF to flashcards tools: what they do, real cards made from a real lecture PDF, card quality, when they help, and how to export to Anki.",
-      "index": true,
-      "navLabel": "What it is",
-      "lastModified": "2026-12-17",
-      "canonical": "/what-is-ai-pdf-to-flashcards/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI PDF to Flashcards – Free, No Sign-up, Export to Anki",
+    "description": "Turn a lecture PDF into flashcards free in your browser. AI PDF to Flashcards runs locally, no sign-up, and exports straight to Anki or CSV.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "37655b0ec4ad080fb107440f245882352336f3d1b1af445ba7a6ec3ac9ef053e",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:5a8783ff18275bc4c52b64933941c37dec24b13b65c8d02d0e8be0998e9fe1ea",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/ai-flashcard-generator/",
+    "contentKey": "ai-flashcard-generator",
+    "title": "AI Flashcard Generator – Free PDF to Flashcards, Export to Anki",
+    "description": "A free ai flashcard generator for exam prep: drop in a lecture PDF, get chapter-grouped cards, edit them card by card and export to Anki or CSV.",
+    "index": true,
+    "canonical": "/ai-flashcard-generator/",
+    "navLabel": "Flashcard Generator",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/ai-flashcard-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "89df978e88eba60d52d0686b13784a279f8f3fd679da275ba9a3b1f065792c65",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5e054adfc4c1279d69b53819c71069a8820a69b51553f2a0794d6a46bb42fe38",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/what-is-ai-pdf-to-flashcards/",
+    "contentKey": "what-is-ai-pdf-to-flashcards",
+    "title": "What Is AI PDF to Flashcards? How It Works in 2026",
+    "description": "AI PDF to flashcards, explained: how a lecture PDF becomes question-and-answer cards grouped by chapter, ready for Anki or CSV export, free in your browser.",
+    "index": true,
+    "canonical": "/what-is-ai-pdf-to-flashcards/",
+    "navLabel": "What Is It?",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/what-is-ai-pdf-to-flashcards/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cb441e5da10e2596306e37719c33eb5464ec21e38ae073baade05237354c6ee0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b0d295449a23cfe081436a204f8d0a455de3d75a4b71bd4333de913d96e1f2a1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Plans & Pricing – AI PDF to Flashcards",
+    "description": "Free local generation up to 50 pages, or paid cloud plans from $9 a month for faster, longer documents. One-time Exam Pass, cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "feeffcbe1ee0d475f2ec22adc0bfbd568cabc61e46a3c57afc9e3ccfaf671794",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:c9380868eb73ace66da16c9ba78d9dd0c54c4e024c86f3159536d97ebddaa7d2",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Us – AI PDF to Flashcards",
+    "description": "Write to the people behind AI PDF to Flashcards: report a wrong result, ask about billing, or request deletion of your account data.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "116e943b97b33d186eca75ba3c74487c30d93f08bce9c22b71d2b8f47c59ca15",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3e6defae65594c2549f2d02da0703866869ca11a91962752d66d7a8e6cf23b4b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – AI PDF to Flashcards",
+    "description": "What AI PDF to Flashcards collects, what stays on your device, and how to reach the owner about your data.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b8e457dda28ae85e95c6ae3e20c7cda7bf733a1ac3d2e0ae62f36f5de14141ee",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d90e1bce122aefb7d7a23fdd18abff7b8d762e2340059299a65b780db772798f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – AI PDF to Flashcards",
+    "description": "The rules for using AI PDF to Flashcards: free use, paid plans, your material and the site's limits.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4052c8cedfedbb3552ff5aff7f5902e4bdc70d7d1210946b26c9dcb22cd6172d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:69859ab0b9b8f8f6ad99f90e2e5dca8eabe87804839b82dc7cfc555d2a4d5c8d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – AI PDF to Flashcards",
+    "description": "How AI PDF to Flashcards uses cookies: the free flashcard tool runs on your device with no cookies, and sign-in and checkout set only what they need.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "339499d22b20308c49d12756cd3e574e4bb85861402fcbf134f2d61f47b4fe05",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ed655acf19c494656f401366ddb0ec8d549d5f2f7ff3fb1e77f4b37a0b4687d0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds & Cancellation – AI PDF to Flashcards",
+    "description": "Cancel your AI PDF to Flashcards plan any time and see when refunds apply to monthly, yearly and one-time Exam Pass purchases.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cf3a48bb1753c848e347a35a652c4bed116c5a3cb0762da750703b280d62bead",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:680840a99514f2c104e94b3170528449fedb9cb3eb9d1c783b796ab1cd9b760e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  }
+],
   "nav": [
-    {
-      "label": "Flashcard Generator",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "What it is",
-      "href": "/what-is-ai-pdf-to-flashcards/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Flashcard Generator",
+        "href": "/ai-flashcard-generator/"
+      },
+      {
+        "label": "What Is It?",
+        "href": "/what-is-ai-pdf-to-flashcards/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#edf1f5",
-    "surface": "#ffffff",
-    "text": "#17222e",
-    "accent": "#b3122e",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#eef2f6",
+  "surface": "#ffffff",
+  "text": "#16222e",
+  "accent": "#b3122e",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One content edge for header, sections and footer; the tool s",
-    "navigationModel": "Header with the card mark and wordmark left, three links gro",
-    "heroComposition": "One compact H1 line on the desk-grey ground, then the oversi",
-    "radiusFamily": "12px on the tool sheet and cards, 8px on controls — a rounde",
-    "buttonGeometry": "Flat filled rectangles, 48px tall, 8px radius, no shadow or",
-    "surfaceTreatment": "Depth by lightness only: desk-grey ground, white card surfac",
-    "backgroundTexture": "None — the flat cool ground is the desk; the only recurring",
-    "dataDisplay": "Results are index cards: question on the face, answer reveal",
-    "iconLanguage": "No icon set; the red top rule and the chapter tab are the on",
-    "sectionSequence": [
-      "tool",
-      "how-the-deck-is-made-prose-illustration",
-      "paid-plan-aside",
-      "closing-action",
-      "footer"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "finished cards enter with a 200ms fade-rise and rest",
-      "the progress bar fills while the stage line names the runnin",
-      "a chapter tab flips over when its group completes"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1180,
-    "colors": {
-      "background": "#edf1f5",
-      "surface": "#ffffff",
-      "text": "#17222e",
-      "accent": "#b3122e",
-      "secondary": "#1d4f8f",
-      "gradient": {
-        "angle": 165,
-        "from": "#e6d6dd",
-        "to": "#dcaeb9"
-      },
-      "font": "'Instrument Sans', 'Segoe UI', sans-serif",
-      "headingFont": "'Instrument Sans', 'Segoe UI', sans-serif"
+  "layoutArchetype": "one content edge at 1180px; the tool card owns the home's fi",
+  "navigationModel": "header: mark and wordmark left, four links grouped close, no",
+  "heroComposition": "one compact H1 line on the cold grey-blue field, the white t",
+  "radiusFamily": "12px on the tool card and sheets, 8px on controls — a trimme",
+  "buttonGeometry": "one flat crimson rectangle, 52px tall, 8px radius, no gradie",
+  "surfaceTreatment": "depth by lightness only: grey-blue ground #EEF2F6, white she",
+  "backgroundTexture": "none — the flat grey-blue field is the material",
+  "dataDisplay": "results render as chapter-grouped cards with a crimson left",
+  "iconLanguage": "no icon set; the 4px crimson band is the only recurring mark",
+  "sectionSequence": [
+    "hero-tool",
+    "how-it-works-steps",
+    "deck-illustration",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "progress bar with a stage line while generating",
+    "deck cards fade in once ready, resting instantly under reduc"
+  ],
+  "typeScale": 1.3,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1180,
+  "colors": {
+    "background": "#eef2f6",
+    "surface": "#ffffff",
+    "text": "#16222e",
+    "accent": "#b3122e",
+    "secondary": "#1d4f8f",
+    "gradient": {
+      "angle": 165,
+      "from": "#e7d7de",
+      "to": "#dcafba"
     },
-    "variantDefaults": {
-      "hero": "One compact line naming the job; no eyebrow, badge, sentence",
-      "tool": "The index-card sheet: white face, red top rule, dropzone wel",
-      "cards": "Quiet white cards one lightness step from the ground, each c",
-      "actions": "One closing action per page — a red button whose words are t"
-    },
-    "aestheticDirection": "index-card desk",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1,
-        "section": 1.15
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Your lecture, in cards.",
-      "lede": "Turn a text PDF into chapter-grouped question-answer flashcards on your own device, then export straight to Anki or CSV."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Hanken Grotesk','Segoe UI',sans-serif",
+    "headingFont": "'Hanken Grotesk','Segoe UI',sans-serif"
   },
+  "variantDefaults": {
+    "hero": "one compact line, at most two lines, directly above the tool",
+    "tool": "The white sheet card: a 4px solid crimson band (#B3122E) acr",
+    "cards": "quiet sheets one lightness step from the ground, left-aligne",
+    "faq": "questions bold in the body face, grouped by spacing, no divi",
+    "actions": "one closing action per page, a crimson button or underlined"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your lecture notes, ready to recall.",
+    "lede": "Turn a lecture PDF into chapter-grouped flashcards on your own device, then export straight to Anki or CSV."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact title line on the cold grey-blue field, nothing",
+        "label": "AI PDF to Flashcards",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "one white card with a 4px crimson top band; left column inpu",
+        "capability": "pdf-to-flashcards",
+        "motion": "progress bar and stage line while working; deck cards enter"
+      },
+      {
+        "type": "prose",
+        "variant": "reading column with three numbered steps set as text entries",
+        "source": "how-it-works",
+        "span": 12
+      },
+      {
+        "type": "media",
+        "variant": "wide flat illustration of a chapter-grouped card deck in the",
+        "source": "how-it-works",
+        "span": 12
+      },
+      {
+        "type": "faq",
+        "source": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -328,72 +426,59 @@
         },
         {
           "type": "hero",
-          "variant": "one compact line naming the job, left-aligned on the desk-gr",
-          "source": "tool-explanation"
+          "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "one oversized index-card sheet: white face, printed red top",
-          "capability": "pdf-to-flashcards",
-          "motion": "while working, a progress line and stage words inside the sh"
+          "capability": "pdf-to-flashcards"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "tool-explanation",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "the deck illustration set at column width as an attributed f",
-                  "source": "tool-explanation"
-                }
-              ]
-            }
-          ]
+          "type": "prose",
+          "source": "how-it-works"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "quiet white cards, one lightness step from the ground, each",
-                  "source": "tool-explanation"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "one calm panel: the paid plan as a single benefit line plus",
-                  "source": "paid-plan"
-                }
-              ]
-            }
-          ]
+          "type": "media",
+          "source": "how-it-works"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/ai-flashcard-generator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "capability": "pdf-to-flashcards"
+        },
+        {
+          "type": "prose",
+          "source": "what-you-get"
+        },
+        {
+          "type": "prose",
+          "source": "free-vs-paid"
+        },
+        {
+          "type": "prose",
+          "source": "exam-prep-tips"
         },
         {
           "type": "actions",
-          "variant": "the page's one closing action, a red pen button saying the t",
           "source": "closing"
         },
         {
@@ -402,617 +487,508 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact headline line and the billing fact, on the desk-"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "plan cards side by side: Free quieter, Pro highlighted with",
-                "source": "plans",
-                "span": 12
-              },
-              {
-                "type": "table",
-                "variant": "one comparison table, recommended column tinted, mobilePrese",
-                "source": "comparison",
-                "span": 12
-              },
-              {
-                "type": "prose",
-                "source": "trust-line",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline and the promise of a reply within days"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "what to include, as small index cards",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-cannot-help"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline plus one plain lede"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "data"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "retention"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 4,
-                "sticky": true,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "the processed items as a quiet side list",
-                    "source": "data"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "use"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "categories"
-          },
-          {
-            "type": "prose",
-            "source": "consent"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "how-cancelling-works"
-          },
-          {
-            "type": "prose",
-            "source": "when-we-refund"
-          },
-          {
-            "type": "prose",
-            "source": "not-covered-by-a-plan"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact line naming the job, left-aligned on the desk-gr",
-            "source": "tool-explanation"
-          },
-          {
-            "type": "tool",
-            "variant": "one oversized index-card sheet: white face, printed red top",
-            "capability": "pdf-to-flashcards",
-            "motion": "while working, a progress line and stage words inside the sh"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "tool-explanation",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "the deck illustration set at column width as an attributed f",
-                    "source": "tool-explanation"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "quiet white cards, one lightness step from the ground, each",
-                    "source": "tool-explanation"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "one calm panel: the paid plan as a single benefit line plus",
-                    "source": "paid-plan"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "variant": "the page's one closing action, a red pen button saying the t",
-            "source": "closing"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/what-is-ai-pdf-to-flashcards/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "definition",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "study-with-them"
+        },
+        {
+          "type": "prose",
+          "source": "free-vs-paid"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "capabilities": [],
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "cards",
+          "variant": "plan cards side by side, recommended card marked by the crim",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "form",
+          "capability": "contact-message",
+          "children": [
+            {
+              "type": "input",
+              "label": "Email",
+              "name": "email",
+              "required": true,
+              "inputType": "email"
+            },
+            {
+              "type": "textarea",
+              "label": "Message",
+              "name": "message",
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-handle"
+        },
+        {
+          "type": "prose",
+          "source": "your-requests"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "your-material"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "no-warranty"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-set"
+        },
+        {
+          "type": "prose",
+          "source": "managing"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-ask"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Send a contact message",
+    "summary": "Sanitize the visitor's message text in the browser before the contact form hands it to the site's mail handler.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "strip-html",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The message text never leaves the page unsanitized; the form posts to the site's own contact endpoint.",
+    "inputs": [
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Clean message"
+      }
+    ],
+    "states": {
+      "idle": "form ready",
+      "working": "sending",
+      "success": "message sent status line",
+      "error": "send failed, try again",
+      "empty": "fields empty"
+    },
+    "validation": [
+      {
+        "id": "msg-len",
+        "rule": "length = 5000",
+        "message": "Please keep the message under 5000 characters."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 25600,
+      "notes": "plain text only"
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
   "toolSpecs": [
-    {
-      "id": "pdf-to-flashcards",
-      "title": "Flashcard Generator",
-      "jtbd": "Read a text-based PDF in the visitor's browser, generate chapter-grouped question-answer flashcards from it with an on-device model, and export the deck as an Anki-importable file or CSV.",
-      "inputs": [
-        {
-          "id": "pdf",
-          "kind": "file",
-          "label": "Choose a text PDF",
-          "required": true,
-          "typical": {
-            "kind": "document",
-            "profile": "lecture slides or notes exported to PDF, 2-20 MB, text layer present, up to 50 pages on the free path"
-          }
-        }
-      ],
-      "output": {
-        "label": "Study deck",
-        "description": "Question-answer cards grouped by the document's chapters and headings, shown on the sheet and exportable as an Anki-importable file or CSV. While it works the sheet names the running stage and shows o"
+  {
+    "id": "pdf-to-flashcards",
+    "title": "AI PDF to Flashcards",
+    "jtbd": "Turns a lecture PDF or pasted text into question-and-answer flashcards grouped by chapter, editable card by card and exportable as an Anki .apkg or CSV file, running in the visitor's browser.",
+    "inputs": [
+      {
+        "id": "pdf",
+        "kind": "file",
+        "label": "Upload lecture PDF",
+        "required": true
       },
-      "acceptance": [
-        {
-          "id": "invoice-to-deck",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "INV-2026-001"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "pdf": {
-              "base64": "JVBERi0xLjQK",
-              "mimeType": "application/pdf",
-              "name": "sample-invoice.pdf"
-            }
+      {
+        "id": "text",
+        "kind": "text",
+        "label": "or paste text"
+      }
+    ],
+    "output": {
+      "label": "Chapter-grouped flashcard deck"
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {
+          "text": "Chapter 1 — Cell Structure. The ribosome translates mRNA into polypeptide chains. The mitochondrion produces most of the cell's ATP."
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "ribosome"
+          },
+          {
+            "kind": "contains",
+            "value": "Chapter"
+          }
+        ]
+      },
+      {
+        "id": "export-csv",
+        "given": {
+          "text": "Chapter 2 — Membranes. Selective permeability means a membrane lets some molecules cross while blocking others."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Export CSV"
+          },
+          {
+            "kind": "contains",
+            "value": "Export Anki deck"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "pdf-test-invoice",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "pdf": {
+            "name": "sample-invoice.pdf",
+            "mimeType": "application/pdf",
+            "base64": "JVBERi0xLjQK"
           }
         },
-        {
-          "id": "run-and-export",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "pdf",
-              "fixture": "invoice-pdf"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 3000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "INV-2026-001"
-            },
-            {
-              "do": "download",
-              "target": "Export CSV",
-              "type": "csv"
-            }
-          ]
-        },
-        {
-          "id": "no-file-not-ready",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "assert-attr",
-              "target": "@primary",
-              "attr": "aria-disabled",
-              "equals": "true"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Choose a PDF"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Parsing and card writing run in the visitor's browser; the file never leaves the device on the free path. A paid cloud generation sends the file's text to the server for that single request."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "file-transform"
+        "expectedState": "success",
+        "platformNote": "Added by Shipsite: no successful case uploaded a file to pdf, so this one plays the platform's test invoice, known answer invoice number INV-2026-001, 3 line items, total 126.00 USD; its PDF bytes are a placeholder the platform replaces with that invoice."
+      }
     ],
-    "toolPromises": [
-      "Read a text-based PDF in the visitor's browser, generate chapter-grouped question-answer flashcards from it with an on-device model, and export the deck as an Anki-importable file or CSV."
-    ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free lane reads and generates entirely on the visitor's device; the file is never uploaded. Paid cloud tiers upload pages, deleted within 7 days."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Turns a lecture PDF or pasted text into question-and-answer flashcards grouped by chapter, editable card by card and exportable as an Anki .apkg or CSV file, running in the visitor's browser."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "89d109b76b95899664418782d3a2277e55a9b0611682e61160c1b011dc40746a",
+  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "4e3c7693d426d749f34c3d052215ceba08d099d721799bb6273f4bc538559f9c",
   "assetPlan": [
-    {
-      "path": "/images/entities/monthly-price.svg",
-      "subject": "Monthly price",
-      "purpose": "",
-      "alt": "Monthly price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Monthly price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/annual-billing.svg",
-      "subject": "Annual billing",
-      "purpose": "",
-      "alt": "Annual billing",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Annual billing",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cloud-generations-a-month.svg",
-      "subject": "Cloud generations a month",
-      "purpose": "",
-      "alt": "Cloud generations a month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Cloud generations a month",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pages-per-pdf.svg",
-      "subject": "Pages per PDF",
-      "purpose": "",
-      "alt": "Pages per PDF",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Pages per PDF",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/generation-method.svg",
-      "subject": "Generation method",
-      "purpose": "",
-      "alt": "Generation method",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Generation method",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/model.svg",
-      "subject": "Model",
-      "purpose": "",
-      "alt": "Model",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Model",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cloud-jobs-in-exam-weeks.svg",
-      "subject": "Cloud jobs in exam weeks",
-      "purpose": "",
-      "alt": "Cloud jobs in exam weeks",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Cloud jobs in exam weeks",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#EDF1F5;--surface:#FFFFFF;--text:#17222E;--accent:#B3122E;--on-accent:#FFFFFF;--secondary:#1D4F8F;--line:#C9D3DD;--radius:12px;--rule:3px solid var(--accent);} .ss-tool,.sheet-card{background:var(--surface);border-radius:var(--radius);position:relative;} .ss-tool::before,.index-rule::before{content:\"\";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent);border-radius:var(--radius) var(--radius) 0 0;} a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;} @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}",
+  {
+    "path": "/images/entities/where-it-runs.svg",
+    "subject": "Where it runs",
+    "purpose": "",
+    "alt": "Where it runs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Where it runs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/model-download-needed.svg",
+    "subject": "Model download needed",
+    "purpose": "",
+    "alt": "Model download needed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Model download needed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/batch-upload-of-pdfs.svg",
+    "subject": "Batch upload of PDFs",
+    "purpose": "",
+    "alt": "Batch upload of PDFs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Batch upload of PDFs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/queue.svg",
+    "subject": "Queue",
+    "purpose": "",
+    "alt": "Queue",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Queue",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/renews.svg",
+    "subject": "Renews?",
+    "purpose": "",
+    "alt": "Renews?",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Renews?",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#EEF2F6;--surface:#FFFFFF;--text:#16222E;--accent:#B3122E;--accent-deep:#96102A;--accent-pressed:#7D0D22;--secondary:#1D4F8F;--line:#7A8692;--muted:#4A5A6A;--radius-card:12px;--radius-ctl:8px;--band:4px}body{background:var(--background);color:var(--text);font-family:'Hanken Grotesk','Segoe UI',sans-serif;font-size:17px;line-height:1.55}.ss-primary{background:var(--accent);color:#fff;height:52px;border-radius:var(--radius-ctl);font-weight:600;font-size:18px;transition:background .2s ease}.ss-primary:hover{background:var(--accent-deep)}.ss-primary:active{background:var(--accent-pressed);transform:translateY(1px)}.ss-primary:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}.ss-primary[aria-disabled=\"true\"]{opacity:.4;cursor:not-allowed}.ss-secondary{background:transparent;border:1.5px solid var(--secondary);color:var(--secondary);height:44px;border-radius:var(--radius-ctl);font-weight:600}.ss-secondary:hover{background:#EAF0F8}.ss-secondary:active{background:#D7E3F2}.ss-secondary:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}.ss-drop{border:1.5px dashed var(--line);border-radius:var(--radius-ctl);transition:border-color .2s ease,background .2s ease}.ss-drop:hover,.ss-drop.dragover{border-color:var(--accent);background:#FBF1F3}.ss-drop:active{background:#F5E3E7;border-color:var(--accent-deep)}.ss-drop:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}.ss-field input,.ss-field textarea,.ss-field select{border:1.5px solid var(--line);border-radius:var(--radius-ctl);background:var(--surface);padding:12px 14px;font:inherit}.ss-field input:focus,.ss-field textarea:focus,.ss-field select:focus{border-color:var(--secondary);outline:none}.ss-field select{appearance:none;padding-right:38px}.ss-field .ss-select-chevron{position:absolute;right:14px;width:10px;height:6px;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--secondary)}.ss-field .error{border-color:var(--accent)}.ss-choose{background:var(--surface);border:1.5px solid var(--line);transition:border-color .2s,color .2s,background .2s}.ss-choose:hover{border-color:var(--accent);color:var(--accent)}.ss-choose:active{background:#F5E3E7;color:var(--accent-deep)}.ss-choose:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}@media (max-width:900px){.ss-header-links{display:none}.ss-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:var(--radius-ctl);background:var(--surface);margin-left:auto}.ss-menu-btn:active{background:#EAF0F8}}@media (min-width:901px){.ss-menu-btn{display:none}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "pdf-to-flashcards"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "contact-message",
+    "pdf-to-flashcards"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Flashcard Generator",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "What it is",
-          "href": "/what-is-ai-pdf-to-flashcards/"
-        },
-        {
-          "label": "Refunds & Cancellations",
-          "href": "/refund/"
-        }
-      ]
-    },
-    {
-      "title": "Contact",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Service",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "AI PDF to Flashcards is an independent site run by its owner and is not affiliated with Anki, Quizlet or Knowt. Cards are machine-written — check them against your source before an exam.",
-  "attribution": false,
-  "contactEmail": "hello@aipdftoflashcards.com",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Flashcard Generator",
+        "href": "/ai-flashcard-generator/"
+      },
+      {
+        "label": "What Is It?",
+        "href": "/what-is-ai-pdf-to-flashcards/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-ML7G2VK6YE",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "aipdftoflashcards.com"
-    }
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refunds & Cancellation",
+        "href": "/refund/"
+      }
+    ]
   },
-  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI PDF to Flashcards is an independent site run by its owner and is not affiliated with Anki, Quizlet, Knowt, Revisely or StudyFetch. Free generation runs on your own device; paid plans from $9 a month."
 }

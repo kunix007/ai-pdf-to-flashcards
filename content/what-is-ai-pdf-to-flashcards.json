@@ -1,87 +1,206 @@
 {
-  "title": "What Is AI PDF to Flashcards? How It Works & When to Use It",
-  "description": "A plain explanation of AI PDF to flashcards tools: what they do, real cards made from a real lecture PDF, card quality, when they help, and how to export to Anki.",
-  "h1": "What Is an AI PDF to Flashcards Tool?",
-  "heroText": "It reads a lecture PDF and turns it into question-and-answer study cards, grouped by chapter. With this tool you upload, generate and export without signing up, and on the free tier your file never leaves your browser.",
+  "title": "What Is AI PDF to Flashcards? How It Works in 2026",
+  "description": "AI PDF to flashcards, explained: how a lecture PDF becomes question-and-answer cards grouped by chapter, ready for Anki or CSV export, free in your browser.",
+  "h1": "What Is AI PDF to Flashcards? How It Works in 2026",
+  "heroText": "AI PDF to flashcards means turning a lecture PDF into ready-to-study question-and-answer cards without writing them by hand. This guide explains what the process does, how it works step by step, and how to export the result to Anki or a spreadsheet. The free tool runs in your browser: paste your notes or pick a PDF, and nothing is uploaded.",
   "ctas": [
     {
-      "label": "Turn your PDF into flashcards",
+      "label": "Make flashcards from a PDF",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "definition",
-      "title": "The short answer",
-      "body": "An AI PDF to flashcards tool takes a lecture PDF — slides, notes, a chapter handout — and generates study cards from it: each card a question on the front, the answer on the back, grouped by the chapters of the source file. Instead of reading fifty pages and typing cards by hand, you upload the PDF and get a deck you can review or import into Anki. Here, there is no account step at all: the file is parsed and the cards are generated inside your own browser on the free tier, so the PDF is not uploaded to a server."
-    },
-    {
-      "id": "example",
-      "title": "From one lecture page to chapter-grouped cards",
-      "body": "Here is a page from a real lecture PDF, and the cards the tool generates from it. This is the actual sample result the tool on the home page produces — not a mock-up.",
+      "title": "What the tool actually produces",
+      "body": "An AI PDF to flashcards converter reads a document and writes flashcards from it: each card is one question on the front and one short answer on the back. AI PDF to Flashcards produces question-and-answer cards grouped by the chapters of your source, so a 60-page lecture PDF becomes one deck with a subdeck per chapter instead of one unsorted pile.",
       "items": [
         {
-          "title": "Before — the lecture page",
-          "body": "A dense page of slides and paragraphs: definitions of action potential, depolarization and repolarization, the role of sodium and potassium channels, the resting membrane potential of −70 mV — five bullet points and two paragraphs of prose, none of it in question form."
+          "title": "Question-and-answer cards",
+          "body": "Every card asks one specific question and answers it in a line or two. Facts, definitions, mechanisms and lists each become their own card, the way a careful student would split them."
         },
         {
-          "title": "After — the cards, grouped under their chapter",
-          "body": "The tool returns a deck headed by the chapter title, and inside it:\n\nQ: What is the resting membrane potential of a typical neuron?\nA: About −70 mV.\n\nQ: What happens during depolarization?\nA: Sodium channels open and Na⁺ flows into the cell, making the membrane potential less negative.\n\nQ: What restores the resting potential after an action potential?\nA: Repolarization — potassium channels open and K⁺ flows out of the cell."
+          "title": "Chapter groups",
+          "body": "Cards carry the chapter they came from. Export the whole deck, or just the chapters your exam covers."
+        },
+        {
+          "title": "Editable flashcards",
+          "body": "Nothing is final. Change a question's wording, fix an answer, merge two cards or delete one, card by card, before you export."
+        },
+        {
+          "title": "Two export formats",
+          "body": "Export as an Anki .apkg file that opens straight in Anki, or as a CSV file that any flashcard generator, spreadsheet or quiz app can read."
         }
       ]
     },
     {
-      "id": "card-quality",
-      "title": "Are AI-generated flashcards any good?",
-      "body": "Honestly: they are good when the source is good and the card is small. A good card tests one fact with a clear question — the action-potential cards above work because each asks one thing you can answer in a sentence. What doesn't work is a vague prompt (\"explain this chapter\" produces a wall of text, not a card) or a card that tries to hold a whole paragraph. The tool is built to split material into small question-answer pairs for that reason. On quality between tiers: the free tier runs a small model inside your browser, which is slower to generate and a little rougher around the edges — the same cards, just with more patience required. The paid plans generate on a server with a stronger cloud model, which is both faster and produces cleaner wording. Details and prices are on the [pricing page](/pricing/)."
-    },
-    {
-      "id": "when-to-use",
-      "title": "When to use it — and when to write cards by hand",
-      "body": "Use it for the job it was built for: exam prep from your own lecture slides and handouts, the same task repeating every term and every course. It shines when the deadline is close and the material is a stack of PDFs you have not yet turned into anything reviewable. Write cards by hand instead when you are working from your own scattered notes across sources, when a concept needs a mnemonic or a personal example only you would write, or when you are distilling a textbook down to the twenty things you keep forgetting — judgement calls the generator has no basis to make.",
-      "items": [
+      "id": "how-it-works",
+      "title": "How it works, step by step",
+      "body": "The whole conversion takes about a minute on a typical lecture PDF. Here is the path from file to deck.",
+      "steps": [
         {
-          "title": "A good fit",
-          "body": "A semester of lecture slides before a midterm; a course PDF handed out each term that you re-deck every year; a long handout you want grouped by chapter so you can revise topic by topic."
+          "title": "Open the tool",
+          "body": "Go to the [flashcard generator](/) on the home page. There is no sign-up, no account and no daily count to read past: the free tool is right there on the first screen."
         },
         {
-          "title": "Better by hand",
-          "body": "Synthesising several sources into one concept; cards that rely on your own memory tricks; material the PDF states poorly and you understand better than the slide does."
+          "title": "Give it your material",
+          "body": "Pick a lecture PDF, or paste raw text from your notes. Lecture slides, textbook chapters and handwritten-notes transcriptions all work."
+        },
+        {
+          "title": "Review the card preview",
+          "body": "The tool shows each card it wrote with its chapter. Use this card preview to catch vague questions and wrong answers while editing is still cheap."
+        },
+        {
+          "title": "Export",
+          "body": "Download the deck as an Anki .apkg file, or as CSV for any other flashcard generator or spreadsheet."
+        },
+        {
+          "title": "Study",
+          "body": "Import the deck into Anki, or your study app of choice, and start reviewing. See the study section below for the schedule that makes it stick."
+        }
+      ]
+    },
+    {
+      "id": "study-with-them",
+      "title": "Study the deck with spaced repetition",
+      "body": "The cards are only half the product. The other half is when you review them, and spaced repetition is the schedule that answers that: you see each card again just before you would forget it, which is why Anki decks made from lecture notes work so well for exam prep.",
+      "items": [
+        {
+          "title": "Review daily, in short sessions",
+          "body": "Twenty minutes a day beats three hours the night before. Anki tells you how many cards are due each day; clear the queue before adding a new chapter."
+        },
+        {
+          "title": "Grade honestly",
+          "body": "Rate a card hard when you hesitated, even if you got it right. The schedule only works if it knows what you actually struggled with."
+        },
+        {
+          "title": "Split decks by chapter",
+          "body": "Keep each chapter group as its own subdeck. Before an exam you can cram one chapter without dragging the others along."
         }
       ]
     },
     {
       "id": "free-vs-paid",
-      "title": "What stays free, what is paid",
-      "body": "The free tier needs no sign-up: your PDF is parsed and the cards are generated locally in your browser, the file never leaves your device, and you can export the deck to Anki or CSV at no cost. What a paid plan adds is generation on a server — faster, with a stronger cloud model, and able to take longer PDFs. Nothing about the export differs between tiers; you are paying for speed and quality, not access to your own deck. Prices and page limits for each plan are on the [pricing page](/pricing/)."
+      "title": "Free flashcards vs the paid plans",
+      "body": "Both paths make the same kind of deck. They differ in where the work happens.",
+      "items": [
+        {
+          "title": "The free path",
+          "body": "Free flashcards are made on your own device: the file stays with you, nothing is uploaded, and you keep the Anki and CSV exports. Use it as much as you like, with no sign-in."
+        },
+        {
+          "title": "The paid plans",
+          "body": "Paid plans process pages in the cloud, for larger documents or when you want the conversion to run on the site's server instead of your machine. [Compare the plans](/pricing/) for allowances and prices."
+        }
+      ]
     },
     {
-      "id": "anki-export",
-      "title": "Getting the deck into Anki",
-      "body": "Every deck exports in two formats: an Anki import file, which you bring in through Anki's own import dialog, and a plain CSV you can open in any spreadsheet or other flashcard app. Cards keep their question-answer structure and chapter grouping on the way out. For a walkthrough of the import itself — deck naming, note types, scheduling settings — see the [PDF to Anki guide](/)."
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Short answers to the questions the sections above leave open. Each one stands on its own, so feel free to jump straight to the one you came with."
     }
   ],
   "faq": [
     {
-      "question": "What is AI PDF to flashcards?",
-      "answer": "It is a tool that reads a lecture PDF and automatically generates question-answer study cards from it, grouped by chapter. This one works without sign-up, and on the free tier entirely inside your browser."
+      "question": "Do I need to install anything?",
+      "answer": "No. The free tool runs in your browser on your own device, so there is nothing to install and no account to create. Anki itself is only needed if you want to study the deck with its scheduling; the exported .apkg file opens in it directly."
     },
     {
-      "question": "How do AI flashcard tools work?",
-      "answer": "The PDF's text is extracted, a language model reads the content and turns statements into questions with their answers, and the cards are grouped by the chapters of the source. You review them in the browser or export the deck."
+      "question": "Can I use the cards if I don't use Anki?",
+      "answer": "Yes. Export the deck as a CSV file instead, and import it into any app that reads flashcards from a spreadsheet, or open it in Excel or Google Sheets to print and cut physical cards."
     },
     {
-      "question": "What does \"PDF to flashcards\" mean?",
-      "answer": "Converting a PDF document into a set of flashcards: each key fact in the document becomes one card with a question on the front and the answer on the back."
+      "question": "How many cards will my PDF make?",
+      "answer": "It depends on how dense the material is. A chapter full of definitions and mechanisms makes more cards than a chapter of worked examples. You see the full deck before you export, and you can delete or merge cards you don't need."
     },
     {
-      "question": "Is there a file size limit?",
-      "answer": "Yes, as a page limit per PDF, and it depends on the tier — the free tier takes shorter files than the paid plans. The exact page limits are listed on the [pricing page](/pricing/)."
+      "question": "What does a paid plan add?",
+      "answer": "Paid plans process pages in the cloud, which suits larger documents or a device that struggles with the local conversion. The free path stays free, with no stated cap, on your own device; the [plans page](/pricing/) lists each plan's page allowance and price."
     },
     {
-      "question": "Does it work on scanned PDFs?",
-      "answer": "No. Scanned pages are images, not text, and the tool does not run OCR — it refuses scanned files honestly rather than guessing at cards it cannot read. If your PDF can be selected and copied, it will work."
+      "question": "Who runs this site?",
+      "answer": "AI PDF to Flashcards is an independent site run by its owner. It is not affiliated with Anki or with any university or publisher. If a result looks wrong or a feature is missing, the [contact page](/contact/) takes messages."
+    },
+    {
+      "question": "Is my PDF uploaded?",
+      "answer": "On the free path, no: the conversion happens in your browser and the file never leaves your device. Only the paid plans send pages to the site's server, because that is where their cloud conversion runs."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://aipdftoflashcards.com/what-is-ai-pdf-to-flashcards/#article",
+        "headline": "What Is AI PDF to Flashcards? How It Works in 2026",
+        "description": "How a lecture PDF becomes question-and-answer flashcards grouped by chapter, editable and exportable to Anki or CSV.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI PDF to Flashcards",
+          "url": "https://aipdftoflashcards.com/"
+        },
+        "url": "https://aipdftoflashcards.com/what-is-ai-pdf-to-flashcards/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://aipdftoflashcards.com/what-is-ai-pdf-to-flashcards/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free tool runs in your browser on your own device, so there is nothing to install and no account to create. Anki itself is only needed if you want to study the deck with its scheduling; the exported .apkg file opens in it directly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the cards if I don't use Anki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Export the deck as a CSV file instead, and import it into any app that reads flashcards from a spreadsheet, or open it in Excel or Google Sheets to print and cut physical cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many cards will my PDF make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on how dense the material is. A chapter full of definitions and mechanisms makes more cards than a chapter of worked examples. You see the full deck before you export, and you can delete or merge cards you don't need."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a paid plan add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paid plans process pages in the cloud, which suits larger documents or a device that struggles with the local conversion. The free path stays free, with no stated cap, on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI PDF to Flashcards is an independent site run by its owner. It is not affiliated with Anki or with any university or publisher."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my PDF uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the free path, no: the conversion happens in your browser and the file never leaves your device. Only the paid plans send pages to the site's server, because that is where their cloud conversion runs."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

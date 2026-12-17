@@ -1,0 +1,112 @@
+{
+  "title": "AI Flashcard Generator – Free PDF to Flashcards, Export to Anki",
+  "description": "A free ai flashcard generator for exam prep: drop in a lecture PDF, get chapter-grouped cards, edit them card by card and export to Anki or CSV.",
+  "h1": "AI Flashcard Generator",
+  "heroText": "This generator is set up for exam prep. Feed it a PDF of lecture notes, slides or handouts and it writes question-and-answer flashcards sorted into chapter groups, ready to review. Everything up to 50 pages runs free in your browser with no sign-up, and the finished deck exports to Anki (.apkg) or CSV in one click.",
+  "ctas": [
+    {
+      "label": "Generate flashcards from my PDF",
+      "href": "/ai-flashcard-generator/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "A deck you would have spent an evening typing by hand, in the time it takes your browser to read the file.",
+      "items": [
+        {
+          "title": "Cards in course order",
+          "body": "The deck is sorted into chapter groups that mirror your pdf lecture notes, so you can revise one topic at a time instead of one shuffled pile."
+        },
+        {
+          "title": "A card you can correct",
+          "body": "Each card opens in a preview before you export it. Fix the wording, merge two answers, or delete cards for material the exam will not cover."
+        },
+        {
+          "title": "Files that travel",
+          "body": "Export an .apkg Anki opens directly or a csv export for any other app, spreadsheet included."
+        },
+        {
+          "title": "Text or PDF input",
+          "body": "Slides, handouts with a text layer or pasted passages all work; the generator needs text, not images alone."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free versus paid",
+      "body": "The free tier is local browser processing: your PDF stays on your device, documents up to 50 pages, no sign-up, and the deck still exports to Anki or CSV. The paid plans add cloud generation: Pro is $9 a month for 600 cloud pages, Studio $20 for 1,500 pages with batch upload of up to 10 PDFs and a priority queue, and Exam Pass is one $38 payment for 2,000 pages across 30 days with no renewal. Competitors gate their free tiers harder: Scholarly's free plan allows a single generation and offers no export ([Scholarly](https://scholarly.so), read 17 Dec 2026), and Revisely's requires an account and stops at 5 pages per document ([Revisely](https://www.revisely.com/pricing), read 16 Dec 2026). Here the full deck, file and all, is yours on the free tier. [Full plan details](/pricing/)."
+    },
+    {
+      "id": "exam-prep-tips",
+      "title": "Getting cards worth revising",
+      "body": "The generator is only half the work; a few habits make the deck stick.",
+      "steps": [
+        {
+          "title": "Split big decks by chapter",
+          "body": "Keep the chapter groups as separate decks, or export them separately, so a revision session covers one topic instead of the whole term."
+        },
+        {
+          "title": "Cut before you memorise",
+          "body": "Delete cards for definitions you already know. A deck of 120 cards you half-know beats 400 you scroll past."
+        },
+        {
+          "title": "Let scheduling do the timing",
+          "body": "Import the .apkg into Anki and let its spaced repetition decide what comes back tomorrow, next week and before the exam."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Start your next deck now",
+      "body": "Your next exam is closer than your next free evening."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the first run download something?",
+      "answer": "The free tier runs a small model on your own device, and the first use downloads it, about 3 GB, once. After that it is cached and later decks start straight away. The paid plans run in the cloud and need no download at all."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "It runs, but slowly: on-device generation is heavier on phones than on laptops, and a long PDF can take a while. Short chapters work best on a phone; for whole modules, the paid cloud plans are the faster choice."
+    },
+    {
+      "question": "Can I paste text instead of uploading a PDF?",
+      "answer": "Yes. Paste lecture text or notes directly and the generator treats it the same way, producing the same chapter-grouped, editable, exportable deck."
+    },
+    {
+      "question": "Is the generator free to use more than once?",
+      "answer": "Yes, on the free tier: no sign-up, no daily count, documents up to 50 pages, as many times as you like. Only longer documents and cloud generation sit behind the paid plans."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Flashcard Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://aipdftoflashcards.com/ai-flashcard-generator/",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+}

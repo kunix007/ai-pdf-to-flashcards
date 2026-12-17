@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-17 · AI PDF to Flashcards 设计定稿：4px 实色绯红带 #B3122E 为全站唯一签名元素，层次只靠明度台阶与间距（禁止 1px 细线）；控件边线用 #7A8692（≥3:1），每个控件必须写 :hover/:focus-visible/:active，未就绪主按钮用 aria-disabled + "Add a PDF first"。 — why: 渲染实测曾报手机页眉无导航、控件缺按下态、边线 1.5:1、缺 error 时刻四处阻断；修复已写入契约，后续构建照文档执行，不要再回退到 1px 细线与浅边线。 (from run_5248b748-a90-design)
 - 2026-12-16 · 校验器的 components 缺失告警只认 prose 里的英文组件名（Primary button、Upload area 等），契约字段不算；组件规范要写进 prose 用英文名起头。 — why: 首轮把组件规格只放进契约 components 字段，check_design 仍报 components missing；改为 prose 英文名后通过。 (from run_b3a7adee-8e1-design)
