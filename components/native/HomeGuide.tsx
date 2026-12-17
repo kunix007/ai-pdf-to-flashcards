@@ -6,25 +6,25 @@ type GuideStep = { title: string; body: string };
 const steps: GuideStep[] = [
   {
     title: "Open the PDF of your notes",
-    body: "Pick the lecture notes or slides your course gave you as a PDF. The file stays on your device — the tool reads it in your browser and nothing is uploaded to a server.",
+    body: "Pick the lecture notes or slides your course gave you as a PDF.",
   },
   {
     title: "The tool reads the text and finds the headings",
-    body: "It extracts the text layer page by page and uses the document's own headings to split the notes into chapters, in the order they appear.",
+    body: "It splits the notes into chapters, in the order they appear.",
   },
   {
     title: "It writes question-answer cards per chapter",
-    body: "For each chapter it writes cards that ask one recallable question and answer it in a line or two — the form shown in the worked example below.",
+    body: "One recallable question per card, answered in a line or two.",
   },
   {
     title: "Review, then export to Anki or CSV",
-    body: "Read through the deck, delete any card you do not need, and download it as an Anki-importable file or a CSV you can edit in a spreadsheet.",
+    body: "Delete what you do not need, download the .apkg or CSV.",
   },
 ];
 
-/** The homepage's guide for turning PDF notes into flashcards: four steps, the
- *  worked example on this same page, limits, mistakes, and the call to action
- *  that hands the visitor to this page's one tool. */
+/** The homepage's guide for turning PDF notes into flashcards: four steps and
+ *  a link to the full guide, then the call to action that hands the visitor to
+ *  this page's one tool. */
 export default function HomeGuide() {
   return (
     <>
@@ -45,52 +45,12 @@ export default function HomeGuide() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="aipdf-section" id="notes-guide-example">
-        <h2>A real lecture page, and the cards it makes</h2>
         <p>
-          The worked example on this page shows a turn pdf notes into flashcards job end to end:
-          a verbatim history lecture excerpt, then the five question-answer cards the tool writes
-          from it, with nothing added and no sentences copied. Read the{" "}
-          <a href="#example-excerpt">excerpt and its cards</a> before you run your own file — it
-          is exactly what your notes come back as.
-        </p>
-      </section>
-
-      <section className="aipdf-section" id="notes-guide-export">
-        <h2>Chapter grouping and Anki / CSV export</h2>
-        <p>
-          A deck follows the document's own structure: one heading in the notes becomes one group
-          of cards. When you take pdf notes to Anki, the download keeps the group as the deck name,
-          so Anki files the cards under the right chapter automatically. The{" "}
-          <a href="#example-export">export preview in the example</a> shows both formats — the
-          Anki import file and the CSV, which keeps a chapter column you can sort on. That is the
-          whole pdf to anki flashcards path: file in, grouped deck out, import done in Anki's File
-          menu.
-        </p>
-      </section>
-
-      <section className="aipdf-section" id="notes-guide-ocr">
-        <h2>Scanned pages need OCR first (when it won't work)</h2>
-        <p>
-          The tool reads text, not pictures. Lecture notes and slides exported to PDF carry a text
-          layer and convert as they are. A photocopy or phone photo saved as PDF is one image per
-          page, and on those files the tool finds no text to card. Run the file through OCR first
-          — Acrobat's "Recognize Text", or a free OCR tool — and the text-layer PDF it produces
-          converts like any other.
-        </p>
-      </section>
-
-      <section className="aipdf-section" id="notes-guide-mistakes">
-        <h2>Common mistakes: one card per question, not a copied paragraph</h2>
-        <p>
-          Three habits make a deck from pdf notes to flashcards hard to memorise. A card that asks
-          three things tests nothing — split it into one card per question. A card that pastes a
-          sentence of the source reads back as recognition, not recall — keep the wording yours and
-          the facts the lecture's. And a deck that keeps every sentence makes rereading feel like
-          studying; the example deck above is five cards from a full page, and that ratio is the
-          point.
+          The depth lives on the guide page: how chapter grouping works, the two export formats
+          and the habits that make a deck hard to memorise — the{" "}
+          <a href="/what-is-ai-pdf-to-flashcards/">full guide to AI PDF to flashcards</a> covers
+          them step by step. Scanned pages are answered in the{" "}
+          <a href="#faq">questions above</a>.
         </p>
       </section>
 

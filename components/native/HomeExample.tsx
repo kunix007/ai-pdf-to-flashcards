@@ -55,44 +55,6 @@ export default function HomeExample() {
         </div>
       </section>
 
-      <section className="aipdf-section" id="example-why">
-        <h2>Why these cards are easy to memorise: one question, one answer, no copied sentences</h2>
-        <p>
-          Each card above does three things. It asks <em>one</em> question, so a single fact is
-          recalled at a time. It answers in a line or two, so the whole answer fits in working
-          memory. And it never copies a sentence of the source, because a question you wrote
-          yourself is what exam papers ask; the wording of the card is yours, only the facts are
-          the lecture's. That is why the deck is short: five cards, not five paragraphs reprinted.
-        </p>
-        <p className="aipdf-small">
-          Learning researchers call this the{" "}
-          <a href="https://en.wikipedia.org/wiki/Testing_effect" target="_blank" rel="noopener noreferrer">
-            testing effect</a>: practising recall beats rereading for long-term memory.
-        </p>
-      </section>
-
-      <section className="aipdf-section" id="example-chapters">
-        <h2>What chapter grouping looks like in the example</h2>
-        <p>
-          The handout has one heading — <em>The origins of the First World War</em> — and every
-          card above sits under it, so the deck follows the document's own structure. A longer
-          chapter with four headings comes back as four groups, in the order the headings appear:
-        </p>
-        <ul className="aipdf-items">
-          <li><strong>Militarism and the arms race</strong><span>Cards on army and naval growth, 1900–1913.</span></li>
-          <li><strong>The alliance system</strong><span>Cards on the Triple Alliance and the Triple Entente.</span></li>
-          <li><strong>The July Crisis</strong><span>Cards on Sarajevo, the ultimatum and the declarations of war.</span></li>
-        </ul>
-      </section>
-
-      <section className="aipdf-section" id="example-export">
-        <h2>What the Anki / CSV export looks like</h2>
-        <p>{exportPreview.intro}</p>
-        <pre className="aipdf-code" role="region" aria-label={exportPreview.ankiHeading}><code>{exportPreview.anki}</code></pre>
-        <pre className="aipdf-code" role="region" aria-label={exportPreview.csvHeading}><code>{exportPreview.csv}</code></pre>
-        <p className="aipdf-small">The Anki block shows the header lines and the tab-separated question–answer pairs; the CSV keeps the chapter column so you can sort or filter in any spreadsheet.</p>
-      </section>
-
       <section className="aipdf-section" id="example-cta">
         <h2>Convert your PDF with the tool above</h2>
         <p>

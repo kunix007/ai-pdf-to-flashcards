@@ -99,6 +99,16 @@ export default function ContactPage({ content }: { content: PageContent; route?:
           <div className="aipdf-prose">
             {rest.slice(1).map((s) => <ProseSection key={s.id ?? s.title} section={s} />)}
           </div>
+
+          <section className="aipdf-section" id="back-to-tool">
+            <h2>Back to the tool</h2>
+            <p>
+              Most questions are faster to answer by trying it: the <a href="/#tool">free PDF to
+              flashcards tool</a> turns a lecture PDF into question-and-answer cards in your
+              browser, exportable to Anki or CSV. If it gets something wrong, the form above is
+              exactly where to tell us.
+            </p>
+          </section>
         </div>
       </main>
       <SiteFooter config={siteConfig} />
