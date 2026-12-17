@@ -1,0 +1,79 @@
+"use client";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { InlineMd } from "../site/Prose";
+import type { PageContent } from "../../lib/content";
+import { siteConfig } from "../../lib/site-config";
+
+/** Split an approved body on blank lines into paragraphs (the copy uses
+    them for the question/answer cards of the worked example). */
+function Paragraphs({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\n\n+/).map((p, i) => (
+        <p key={i}><InlineMd text={p} /></p>
+      ))}
+    </>
+  );
+}
+
+/** The /what-is-ai-pdf-to-flashcards/ guide: the definitional page in the
+    same family as /pricing/ — same chrome, wrap, pagehead, prose, FAQ. */
+export default function GuidePage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
+  const cta = content.ctas?.[0];
+  return (
+    <>
+      <SiteHeader config={siteConfig} currentPath="/what-is-ai-pdf-to-flashcards/" />
+      <main id="main">
+        <div className="aipdf-wrap">
+          <article className="aipdf-article">
+            <header className="aipdf-pagehead">
+              <h1 className="aipdf-pagehead-title">{content.h1}</h1>
+              <p className="aipdf-lede"><InlineMd text={content.heroText} /></p>
+              {cta ? (
+                <p className="aipdf-pagehead-actions">
+                  <a className={"aipdf-btn" + (cta.primary ? " aipdf-btn-primary" : " aipdf-btn-secondary")} href={cta.href}>
+                    {cta.label}
+                  </a>
+                </p>
+              ) : null}
+            </header>
+
+            <div className="aipdf-prose">
+              {content.sections.map((s) => (
+                <section className="aipdf-section" id={s.id} key={s.id ?? s.title}>
+                  <h2>{s.title}</h2>
+                  <Paragraphs text={s.body} />
+                  {s.items?.length ? (
+                    <div className="aipdf-plans">
+                      {s.items.map((it) => (
+                        <article className="aipdf-plan" key={it.title}>
+                          <h3 className="aipdf-plan-name">{it.title}</h3>
+                          <div className="aipdf-plan-body"><Paragraphs text={it.body} /></div>
+                        </article>
+                      ))}
+                    </div>
+                  ) : null}
+                </section>
+              ))}
+
+              {content.faq?.length ? (
+                <section className="aipdf-section" id="faq">
+                  <h2>Questions</h2>
+                  <dl className="aipdf-faq">
+                    {content.faq.map((f) => (
+                      <div key={f.question}>
+                        <dt>{f.question}</dt>
+                        <dd><InlineMd text={f.answer} /></dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
+            </div>
+          </article>
+        </div>
+      </main>
+      <SiteFooter config={siteConfig} />
+    </>
+  );
+}

@@ -1,0 +1,87 @@
+{
+  "title": "What Is AI PDF to Flashcards? How It Works & When to Use It",
+  "description": "A plain explanation of AI PDF to flashcards tools: what they do, real cards made from a real lecture PDF, card quality, when they help, and how to export to Anki.",
+  "h1": "What Is an AI PDF to Flashcards Tool?",
+  "heroText": "It reads a lecture PDF and turns it into question-and-answer study cards, grouped by chapter. With this tool you upload, generate and export without signing up, and on the free tier your file never leaves your browser.",
+  "ctas": [
+    {
+      "label": "Turn your PDF into flashcards",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "definition",
+      "title": "The short answer",
+      "body": "An AI PDF to flashcards tool takes a lecture PDF — slides, notes, a chapter handout — and generates study cards from it: each card a question on the front, the answer on the back, grouped by the chapters of the source file. Instead of reading fifty pages and typing cards by hand, you upload the PDF and get a deck you can review or import into Anki. Here, there is no account step at all: the file is parsed and the cards are generated inside your own browser on the free tier, so the PDF is not uploaded to a server."
+    },
+    {
+      "id": "example",
+      "title": "From one lecture page to chapter-grouped cards",
+      "body": "Here is a page from a real lecture PDF, and the cards the tool generates from it. This is the actual sample result the tool on the home page produces — not a mock-up.",
+      "items": [
+        {
+          "title": "Before — the lecture page",
+          "body": "A dense page of slides and paragraphs: definitions of action potential, depolarization and repolarization, the role of sodium and potassium channels, the resting membrane potential of −70 mV — five bullet points and two paragraphs of prose, none of it in question form."
+        },
+        {
+          "title": "After — the cards, grouped under their chapter",
+          "body": "The tool returns a deck headed by the chapter title, and inside it:\n\nQ: What is the resting membrane potential of a typical neuron?\nA: About −70 mV.\n\nQ: What happens during depolarization?\nA: Sodium channels open and Na⁺ flows into the cell, making the membrane potential less negative.\n\nQ: What restores the resting potential after an action potential?\nA: Repolarization — potassium channels open and K⁺ flows out of the cell."
+        }
+      ]
+    },
+    {
+      "id": "card-quality",
+      "title": "Are AI-generated flashcards any good?",
+      "body": "Honestly: they are good when the source is good and the card is small. A good card tests one fact with a clear question — the action-potential cards above work because each asks one thing you can answer in a sentence. What doesn't work is a vague prompt (\"explain this chapter\" produces a wall of text, not a card) or a card that tries to hold a whole paragraph. The tool is built to split material into small question-answer pairs for that reason. On quality between tiers: the free tier runs a small model inside your browser, which is slower to generate and a little rougher around the edges — the same cards, just with more patience required. The paid plans generate on a server with a stronger cloud model, which is both faster and produces cleaner wording. Details and prices are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to use it — and when to write cards by hand",
+      "body": "Use it for the job it was built for: exam prep from your own lecture slides and handouts, the same task repeating every term and every course. It shines when the deadline is close and the material is a stack of PDFs you have not yet turned into anything reviewable. Write cards by hand instead when you are working from your own scattered notes across sources, when a concept needs a mnemonic or a personal example only you would write, or when you are distilling a textbook down to the twenty things you keep forgetting — judgement calls the generator has no basis to make.",
+      "items": [
+        {
+          "title": "A good fit",
+          "body": "A semester of lecture slides before a midterm; a course PDF handed out each term that you re-deck every year; a long handout you want grouped by chapter so you can revise topic by topic."
+        },
+        {
+          "title": "Better by hand",
+          "body": "Synthesising several sources into one concept; cards that rely on your own memory tricks; material the PDF states poorly and you understand better than the slide does."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "What stays free, what is paid",
+      "body": "The free tier needs no sign-up: your PDF is parsed and the cards are generated locally in your browser, the file never leaves your device, and you can export the deck to Anki or CSV at no cost. What a paid plan adds is generation on a server — faster, with a stronger cloud model, and able to take longer PDFs. Nothing about the export differs between tiers; you are paying for speed and quality, not access to your own deck. Prices and page limits for each plan are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "anki-export",
+      "title": "Getting the deck into Anki",
+      "body": "Every deck exports in two formats: an Anki import file, which you bring in through Anki's own import dialog, and a plain CSV you can open in any spreadsheet or other flashcard app. Cards keep their question-answer structure and chapter grouping on the way out. For a walkthrough of the import itself — deck naming, note types, scheduling settings — see the [PDF to Anki guide](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is AI PDF to flashcards?",
+      "answer": "It is a tool that reads a lecture PDF and automatically generates question-answer study cards from it, grouped by chapter. This one works without sign-up, and on the free tier entirely inside your browser."
+    },
+    {
+      "question": "How do AI flashcard tools work?",
+      "answer": "The PDF's text is extracted, a language model reads the content and turns statements into questions with their answers, and the cards are grouped by the chapters of the source. You review them in the browser or export the deck."
+    },
+    {
+      "question": "What does \"PDF to flashcards\" mean?",
+      "answer": "Converting a PDF document into a set of flashcards: each key fact in the document becomes one card with a question on the front and the answer on the back."
+    },
+    {
+      "question": "Is there a file size limit?",
+      "answer": "Yes, as a page limit per PDF, and it depends on the tier — the free tier takes shorter files than the paid plans. The exact page limits are listed on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Does it work on scanned PDFs?",
+      "answer": "No. Scanned pages are images, not text, and the tool does not run OCR — it refuses scanned files honestly rather than guessing at cards it cannot read. If your PDF can be selected and copied, it will work."
+    }
+  ]
+}

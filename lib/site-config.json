@@ -210,6 +210,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/what-is-ai-pdf-to-flashcards/",
+      "contentKey": "what-is-ai-pdf-to-flashcards",
+      "role": "guide",
+      "title": "What Is AI PDF to Flashcards? How It Works & When to Use It",
+      "description": "A plain explanation of AI PDF to flashcards tools: what they do, real cards made from a real lecture PDF, card quality, when they help, and how to export to Anki.",
+      "index": true,
+      "navLabel": "What it is",
+      "lastModified": "2026-12-17",
+      "canonical": "/what-is-ai-pdf-to-flashcards/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "What it is",
+      "href": "/what-is-ai-pdf-to-flashcards/"
     }
   ],
   "navGroups": [],
@@ -944,6 +959,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "What it is",
+          "href": "/what-is-ai-pdf-to-flashcards/"
         },
         {
           "label": "Refunds & Cancellations",

@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
+import GuidePage from "./GuidePage";
 import LegalPage from "./LegalPage";
 import PricingPage from "./PricingPage";
 
@@ -27,5 +28,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/terms/": LegalPage,
+  "/what-is-ai-pdf-to-flashcards/": GuidePage,
 };
 

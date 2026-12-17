@@ -143,6 +143,9 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                 </dl>
               </section>
             ) : null}
+            <p className="aipdf-related">
+              New to these tools? Read <a href="/what-is-ai-pdf-to-flashcards/">What is an AI PDF to flashcards tool?</a> — what they do, real cards made from a real lecture PDF, and when they are worth using.
+            </p>
           </div>
         </div>
       </main>
