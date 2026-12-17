@@ -590,6 +590,14 @@ blockquote {
   color: #9c5a67;
   cursor: not-allowed;
 }
+/* The tool's one primary action stays a solid accent fill even before it is ready:
+   the kit fades it to 0.55 opacity, which composites the pale fill to ~1.75:1 on white. */
+.ss-action > button.ss-primary[aria-disabled="true"] {
+  opacity: 1;
+  background: var(--accent-deep);
+  color: var(--on-accent);
+  cursor: not-allowed;
+}
 .aipdf-btn-secondary {
   background: var(--surface);
   color: var(--secondary);

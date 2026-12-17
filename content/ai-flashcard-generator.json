@@ -41,10 +41,6 @@
       "body": "Flashcard export is built for Anki first: the tab-separated text file opens in Anki with File → Import, no add-ons and no reformatting. The CSV export — Chapter, Front, Back — suits Quizlet, Brainscape or a spreadsheet when Anki is not your deck home.",
       "items": [
         {
-          "title": "Anki import",
-          "body": "Download the Anki text file, open Anki, choose File → Import, and the deck lands ready for Anki's scheduling."
-        },
-        {
           "title": "CSV export",
           "body": "A three-column Chapter, Front, Back file that any flashcard app or spreadsheet reads."
         }
@@ -73,10 +69,6 @@
         {
           "title": "The free path",
           "body": "Runs on your own device, needs no account, and never uploads your PDF. It reads documents of up to 50 pages; speed depends on your machine, so a long document takes a moment."
-        },
-        {
-          "title": "Cloud generation",
-          "body": "Sold on the paid plans, not given as a trial: your text is sent to this site's server and drafted for you there. [Pro and Studio](/pricing/) cover 100 and 400 generations a month, and each month's allowance resets."
         }
       ]
     },
