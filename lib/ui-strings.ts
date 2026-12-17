@@ -21,6 +21,8 @@ const primary = {
   chooseTitle: "Choose a PDF",
   chooseHint: "Drop a text-based lecture PDF here, or pick a file. Nothing is uploaded on the free path.",
   chooseFile: "Choose file",
+  pasteLabel: "Or paste text",
+  pastePlaceholder: "Paste lecture notes or a transcript, then generate flashcards.",
   primaryNotReady: "Add a PDF first",
   primaryReady: "Generate flashcards",
   freeHint: "Free, no sign-up. Cards are generated on your own device.",

@@ -17,6 +17,8 @@ type Strings = {
   chooseTitle: string;
   chooseHint: string;
   chooseFile: string;
+  pasteLabel: string;
+  pastePlaceholder: string;
   primaryNotReady: string;
   primaryReady: string;
   freeHint: string;
@@ -173,7 +175,7 @@ function sentences(t: string): string[] {
   return t
     .split(/(?<=[.!?])\s+(?=[A-Z(])/)
     .map((x) => x.replace(/\s+/g, " ").trim())
-    .filter((x) => x.length > 60 && x.split(" ").length > 8);
+    .filter((x) => x.length > 25 && x.split(" ").length > 4);
 }
 
 function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
@@ -200,6 +202,17 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
         seen[blank[1].toLowerCase()] = 1;
         q = sn.replace(blank[1], "_____");
         a = blank[1];
+      }
+    }
+    if (!q) {
+      // A sentence that opens on "The ribosome …" but is no definition still
+      // makes a cloze card: blank the opening subject.
+      const sub = sn.match(/^(?:The|A|An)\s+([a-z][A-Za-z]{2,}?s?)\s+/);
+      const stop = new Set(["first", "second", "third", "last", "next", "other", "same", "most", "following", "question", "answer", "result", "figure", "table", "chapter", "study", "number", "rest"]);
+      if (sub && !stop.has(sub[1].toLowerCase()) && !seen[sub[1].toLowerCase()]) {
+        seen[sub[1].toLowerCase()] = 1;
+        q = "_____ " + sn.slice(sub[0].length);
+        a = sub[1];
       }
     }
     if (q && a) cards.push({ q, a });
@@ -233,6 +246,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const s = { ...defaultStrings, ...strings };
   const inputRef = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  const [text, setText] = useState("");
   const [state, setState] = useState<"empty" | "ready" | "working" | "success" | "error">("empty");
   const [fileName, setFileName] = useState("");
   const [fileInfo, setFileInfo] = useState("");
@@ -386,6 +400,19 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   );
 
   const onPrimary = () => {
+    if (text.trim() && (state === "empty" || state === "ready")) {
+      const lines = text
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map((x) => x.trim())
+        .filter(Boolean)
+        .map((t) => ({ t, s: 12 }));
+      if (!lines.length) { inputRef.current?.click(); noFileHintRef.current = true; setNoFileHint(true); return; }
+      linesRef.current = lines;
+      sampleRef.current = false;
+      setState("ready");
+      void runGenerate();
+      return;
+    }
     if (state === "ready") void runGenerate();
     else if (state === "empty") { inputRef.current?.click(); noFileHintRef.current = true; setNoFileHint(true); }
     else if (state === "success" || state === "error") inputRef.current?.click();
@@ -491,6 +518,18 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               <div className="aipdf-filechip">{fileName} · {fileInfo}</div>
             ) : null}
           </label>
+          <div className="aipdf-paste">
+            <label className="aipdf-pastelabel" htmlFor={`${toolId}-paste`}>{s.pasteLabel}</label>
+            <textarea
+              id={`${toolId}-paste`}
+              data-tool-input="text"
+              className="aipdf-textarea"
+              rows={4}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={s.pastePlaceholder}
+            />
+          </div>
           {state === "ready" && pageCount > 50 ? (
             <LimitCard
               offer={offer}
