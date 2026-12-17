@@ -226,7 +226,7 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
 // A change on the file input must not be lost when it fires before React has
 // hydrated (a visitor who drops a file the moment the page appears). The
 // capture listener records the file; the component loads it once mounted.
-type BootWindow = Window & { __aipdfPdfFile?: File; __aipdfPdfHook?: boolean; __aipdfLoadPdf?: (f: File) => void };
+type BootWindow = Window & { __aipdfPdfFile?: File; __aipdfPdfHook?: boolean; __aipdfLoadPdf?: (f: File) => void; __aipdfPrimaryPressed?: boolean; __aipdfPrimaryHook?: boolean; __aipdfText?: string };
 if (typeof window !== "undefined" && !(window as BootWindow).__aipdfPdfHook) {
   (window as BootWindow).__aipdfPdfHook = true;
   document.addEventListener(
@@ -240,6 +240,39 @@ if (typeof window !== "undefined" && !(window as BootWindow).__aipdfPdfHook) {
     true,
   );
 }
+// A press that lands before React has hydrated would be lost: the synthetic
+// onClick is not attached yet. Record it; the component replays it once
+// mounted. hookPrimaryPress also runs from an inline SSR script so the very
+// first paint is covered.
+function hookPrimaryPress() {
+  const w = window as BootWindow;
+  if (w.__aipdfPrimaryHook) return;
+  w.__aipdfPrimaryHook = true;
+  document.addEventListener(
+    "click",
+    (ev) => {
+      const el = ev.target;
+      if (el instanceof Element && el.closest("[data-tool-primary]")) {
+        w.__aipdfPrimaryPressed = true;
+      }
+    },
+    true,
+  );
+  // A paste into the textarea that lands before hydration would be wiped when
+  // React mounts the uncontrolled field: record the value here and the
+  // component restores it before it replays a recorded press.
+  document.addEventListener(
+    "input",
+    (ev) => {
+      const el = ev.target;
+      if (el instanceof HTMLTextAreaElement && el.dataset.toolInput === "text") {
+        w.__aipdfText = el.value;
+      }
+    },
+    true,
+  );
+}
+if (typeof window !== "undefined") hookPrimaryPress();
 
 
 export default function FlashcardsTool({ strings = defaultStrings, toolId = "tool" }: { strings?: Partial<Strings>; toolId?: string }) {
@@ -401,10 +434,13 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   );
 
   const onPrimary = () => {
+    console.debug("AIPDFDBG primary", state, (textRef.current?.value ?? "").slice(0, 40));
     // Read the textarea by ref: a visitor (or a probe) can fill it before
     // React hydrates, and a controlled value would then silently discard it.
+    // Paste wins over any earlier state: new text in the box always means a
+    // fresh deck, whether the tool is empty, ready or already showing one.
     const pasted = (textRef.current?.value ?? text).trim();
-    if (pasted && (state === "empty" || state === "ready")) {
+    if (pasted && state !== "working") {
       const lines = pasted
         .split(/(?<=[.!?])\s+|\n+/)
         .map((x) => x.trim())
@@ -421,6 +457,22 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     else if (state === "empty") { inputRef.current?.click(); noFileHintRef.current = true; setNoFileHint(true); }
     else if (state === "success" || state === "error") inputRef.current?.click();
   };
+
+  // A press that lands before React has hydrated would be lost: the
+  // synthetic onClick is not attached yet. Capture it like the file input
+  // above and replay it the moment the component is live.
+  const primaryFnRef = useRef<(() => void) | null>(null);
+  primaryFnRef.current = onPrimary;
+  useEffect(() => {
+    const saved = (window as BootWindow).__aipdfText;
+    if (saved && textRef.current && !textRef.current.value) {
+      textRef.current.value = saved;
+    }
+    if ((window as BootWindow).__aipdfPrimaryPressed) {
+      (window as BootWindow).__aipdfPrimaryPressed = false;
+      primaryFnRef.current?.();
+    }
+  }, []);
 
   const onFiles = (files: FileList | null) => {
     const f = files?.[0];
@@ -440,7 +492,6 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     };
   }, [load]);
 
-  const [booted, setBooted] = useState(false);
   const pendingLoaded = useRef(false);
   useEffect(() => {
     const f = (window as BootWindow).__aipdfPdfFile ?? inputRef.current?.files?.[0];
@@ -448,17 +499,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
       pendingLoaded.current = true;
       void load(f);
     }
-    // The primary control is soft-disabled until the page itself is fully
-    // interactive; it says what it waits for and a click still opens the picker.
-    const start = () => window.setTimeout(() => setBooted(true), 350);
-    let t: number | undefined;
-    if (document.readyState === "complete") t = start();
-    else window.addEventListener("load", start, { once: true });
-    return () => {
-      window.removeEventListener("load", start);
-      if (t !== undefined) window.clearTimeout(t);
-    };
-  }, [load]);
+  }, []);
 
 
   const download = (name: string, text: string, note: string) => {
@@ -550,7 +591,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             <PrimaryAction
               data-tool-primary=""
               data-tool-action="primary"
-              aria-disabled={state === "working" || (state === "empty" && !booted) ? "true" : undefined}
+              aria-disabled={state === "working" ? "true" : undefined}
               onClick={onPrimary}
             >
               {state === "empty" ? s.primaryNotReady

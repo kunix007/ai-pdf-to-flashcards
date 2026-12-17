@@ -14,7 +14,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     <header className="ss-header">
       <a className="ss-skip" href="#main">{u.skipToContent}</a>
       <div className="ss-inner ss-header-inner">
-        <Link href="/" className="ss-brand" aria-label={config.brandName}>
+        <Link href="/" prefetch={false} className="ss-brand" aria-label={config.brandName}>
           {config.brandLogo ? (
             <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
           ) : (
@@ -25,6 +25,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         <nav className="ss-nav" aria-label="Main">
           {config.nav.map((item) => (
             <Link
+              prefetch={false}
               key={item.href}
               href={item.href}
               className="ss-nav-link"
@@ -54,7 +55,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
               <ul className="ss-footer-list">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link className="ss-footer-link" href={link.href}>{link.label}</Link>
+                    <Link prefetch={false} className="ss-footer-link" href={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>

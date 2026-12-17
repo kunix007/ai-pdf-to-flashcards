@@ -17,7 +17,7 @@
   border-top: 4px solid var(--accent, #b3122e);
 }
 .ss-inner {
-  max-width: 984px;
+  max-width: 1024px;
   margin-inline: auto;
   padding-inline: 20px;
 }
