@@ -62,6 +62,12 @@ const primary = {
   waitFreeLabel: "Free, in your browser",
   waitPaidLabel: "Pro, in the cloud",
   waitDismiss: "Hide this",
+  // feedback invitation (experiment exp-trust-feedback-1216, lever review_invite)
+  fbTitle: "How did these cards turn out?",
+  fbQuestion: "Why did you like or not like it?",
+  fbSubmit: "Send feedback",
+  fbSkip: "Skip",
+  fbThanks: "Thanks — your feedback helps us improve the tool.",
   // chrome
   menuLabel: "Menu",
   menuClose: "Close menu",
