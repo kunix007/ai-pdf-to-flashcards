@@ -587,8 +587,9 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
             />
           ) : null}
 
-          <div className="aipdf-emptystate">
+          <div className="aipdf-emptystate capability-actions">
             <PrimaryAction
+              className="primary"
               data-tool-primary=""
               data-tool-action="primary"
               aria-disabled={state === "working" ? "true" : undefined}
