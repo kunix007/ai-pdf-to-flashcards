@@ -20,5 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-17 · AI PDF to Flashcards run 2: contract passed clean after fixing tool_specs given values (no empty strings) and route_compositions tool placement; the mobile success-moment fold fix lives in design_system.variant_defaults. — why: check_design and render_draft measured the fix; rebuilding without it re-breaks [tool-states:fold-action]. (from run_b9fa9693-c38)
+- 2026-12-17 · AI PDF to Flashcards 首屏契约定稿：工具白卡 + 顶缘 4px 绯红带；必画 empty/working/success/error 四时刻（error 画在拖放区正下方 + 'Choose another PDF' 恢复动作）；手机页眉品牌与链接分两行防叠压；success 主操作保持前两屏内；拖放区 pressed 用加深填充而非 1px 边线变化；tool_specs 验收案例的 given 不接受空字符串（e — why: render_draft 实测报 [tool-states:fold-action]、页眉文字叠压、Clear 缺 pressed、拖放区按下无可见回应、缺 error 时刻五处阻断；check_design 通过后写入。 (from run_16ea5838-ffe-design)
 - 2026-12-17 · AI PDF to Flashcards 设计定稿：4px 实色绯红带 #B3122E 为全站唯一签名元素，层次只靠明度台阶与间距（禁止 1px 细线）；控件边线用 #7A8692（≥3:1），每个控件必须写 :hover/:focus-visible/:active，未就绪主按钮用 aria-disabled + "Add a PDF first"。 — why: 渲染实测曾报手机页眉无导航、控件缺按下态、边线 1.5:1、缺 error 时刻四处阻断；修复已写入契约，后续构建照文档执行，不要再回退到 1px 细线与浅边线。 (from run_5248b748-a90-design)
 - 2026-12-16 · 校验器的 components 缺失告警只认 prose 里的英文组件名（Primary button、Upload area 等），契约字段不算；组件规范要写进 prose 用英文名起头。 — why: 首轮把组件规格只放进契约 components 字段，check_design 仍报 components missing；改为 prose 英文名后通过。 (from run_b3a7adee-8e1-design)

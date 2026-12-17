@@ -1,52 +1,48 @@
 {
-  "title": "Contact Us – AI PDF to Flashcards",
-  "description": "Write to the people behind AI PDF to Flashcards: report a wrong result, ask about billing, or request deletion of your account data.",
-  "h1": "Contact us",
-  "heroText": "The fastest way to reach us is the message form below — a person reads every message. Tell us what you were doing in the tool and what you expected, and we will reply by email.",
+  "title": "Contact AI PDF to Flashcards",
+  "description": "Write to the owner of AI PDF to Flashcards through the message form on this page: a card that looks wrong, a missing feature, a billing question or a deletion request.",
+  "h1": "Contact",
+  "heroText": "This site is run by one person, and the message form below is the way to reach them. Tell the form what you need and, where it helps, what you were doing when it happened, so the answer can be concrete.",
   "ctas": [
     {
-      "label": "See plans and pricing",
-      "href": "/pricing/",
-      "primary": false
+      "label": "Write your message",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "A message that carries the details below can be acted on the same day.",
+      "body": "Every message reaches the owner directly. These are the kinds this page hears most, and what makes each one answerable.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the file or text you used, the pages that produced bad cards, and what you expected instead. That is everything we need to reproduce it."
+          "body": "Include what you put in (the PDF or the text, or a short sample of it) and the card you expected to get. A concrete input is the difference between a fix and a shrug."
+        },
+        {
+          "title": "A missing feature or format",
+          "body": "Say what you were trying to do and which app you export to. Feature requests decide what gets built next."
         },
         {
           "title": "A billing or plan question",
-          "body": "Include the email address you paid with and the date of the charge. Cancellation, renewal and refund questions all come here."
+          "body": "Include the name of the plan you bought and roughly when you bought it. Cancellation and refund steps are on the [refunds page](/refund/)."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Tell us the account email and what you want removed. Paid uploads are processed for your request only; deletion requests are honoured without argument."
-        },
-        {
-          "title": "A missing feature or a bug",
-          "body": "Describe what you tried to do and what happened instead, including your browser and device if something failed to run."
+          "title": "A privacy or deletion request",
+          "body": "Say what to delete and what you used the site for. See the [privacy policy](/privacy/) first for what the site keeps."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "We cannot write your flashcards by hand, tutor you on course content, or recover material you did not save — the tool processes what you give it, and the site does not keep your files. For plan comparisons and prices, the pricing page answers faster than a message will."
+      "title": "What this site cannot help with",
+      "body": "The site makes flashcards from material you supply. It cannot answer your exam questions for you, write your essay, or supply copyrighted material it does not have the rights to, and messages asking for those get an honest no."
+    },
+    {
+      "id": "faster-than-writing",
+      "title": "Faster than writing",
+      "body": "Some answers are already on their own pages, and those are quicker than a reply: [the free generator](/ai-flashcard-generator/) needs no account, and [plans and prices](/pricing/) carry what each tier includes."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact AI PDF to Flashcards",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI PDF to Flashcards"
-    }
-  }
+  ]
 }
