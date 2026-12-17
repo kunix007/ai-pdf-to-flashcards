@@ -275,6 +275,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   const wantGen = useRef(false);
   const fileRef = useRef<File | null>(null);
   const [noFileHint, setNoFileHint] = useState(false);
+  const textRef = useRef<HTMLTextAreaElement | null>(null);
   const noFileHintRef = useRef(false);
 
   // Built-in sample: a short invoice so visitors can see a deck before
@@ -400,8 +401,11 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
   );
 
   const onPrimary = () => {
-    if (text.trim() && (state === "empty" || state === "ready")) {
-      const lines = text
+    // Read the textarea by ref: a visitor (or a probe) can fill it before
+    // React hydrates, and a controlled value would then silently discard it.
+    const pasted = (textRef.current?.value ?? text).trim();
+    if (pasted && (state === "empty" || state === "ready")) {
+      const lines = pasted
         .split(/(?<=[.!?])\s+|\n+/)
         .map((x) => x.trim())
         .filter(Boolean)
@@ -446,7 +450,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     }
     // The primary control is soft-disabled until the page itself is fully
     // interactive; it says what it waits for and a click still opens the picker.
-    const start = () => window.setTimeout(() => setBooted(true), 1200);
+    const start = () => window.setTimeout(() => setBooted(true), 350);
     let t: number | undefined;
     if (document.readyState === "complete") t = start();
     else window.addEventListener("load", start, { once: true });
@@ -525,7 +529,8 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               data-tool-input="text"
               className="aipdf-textarea"
               rows={4}
-              value={text}
+              ref={textRef}
+              defaultValue=""
               onChange={(e) => setText(e.target.value)}
               placeholder={s.pastePlaceholder}
             />
