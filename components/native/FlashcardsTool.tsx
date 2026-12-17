@@ -65,6 +65,8 @@ type Strings = {
   waitFreeLabel: string;
   waitPaidLabel: string;
   waitDismiss: string;
+  tryExample: string;
+  exampleCredit: string;
 };
 
 export const defaultStrings: Strings = uiStringsFor("en") as unknown as Strings;
@@ -505,6 +507,17 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     if (f) void load(f);
   };
 
+  const loadExample = async () => {
+    try {
+      const res = await fetch("/examples/photosynthesis.pdf");
+      if (!res.ok) return;
+      const buf = await res.arrayBuffer();
+      void load(new File([buf], "Photosynthesis.pdf", { type: "application/pdf" }));
+    } catch {
+      /* network unavailable: no example to load */
+    }
+  };
+
   // A file chosen before React hydrated: the capture listener above kept it,
   // and the file input itself still holds its FileList either way, so read it
   // on mount too.
@@ -601,6 +614,12 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               onChange={(e) => setText(e.target.value)}
               placeholder={s.pastePlaceholder}
             />
+          </div>
+          <div className="aipdf-example">
+            <button type="button" className="aipdf-examplebtn" data-shipsite-example onClick={() => { void loadExample(); }}>
+              {s.tryExample}
+            </button>
+            <span className="aipdf-examplecredit" data-shipsite-example-credit>{s.exampleCredit}</span>
           </div>
           {state === "ready" && pageCount > 50 ? (
             <LimitCard

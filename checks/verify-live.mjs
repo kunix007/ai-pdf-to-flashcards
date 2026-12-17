@@ -42,8 +42,8 @@ async function checkOverflow(page, tag) {
 async function toolFlow(page, tag, pdfPath, small) {
   await page.goto(URL + "/", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(500);
-  // empty state: primary not-ready with hint
-  const btn = page.locator("button.aipdf-export");
+  // empty state: primary not-ready with hint (the start button, marked data-tool-primary)
+  const btn = page.locator("[data-tool-primary]");
   const notReady = await btn.getAttribute("aria-disabled");
   if (notReady !== "true") fail(`${tag} not-ready`, "start button should be aria-disabled before input");
   else pass(`${tag} not-ready`, "aria-disabled true before input");
@@ -130,7 +130,7 @@ const run = async () => {
   // first screen: tool input + start within viewport
   const fs = await p2.evaluate(() => {
     const in1 = document.querySelector("input[type=file]")?.closest("label,div");
-    const btn = document.querySelector("button.aipdf-export");
+    const btn = document.querySelector("[data-tool-primary]");
     const top = Math.max(in1?.getBoundingClientRect().top ?? 0, btn?.getBoundingClientRect().top ?? 0);
     return { visible: top < window.innerHeight, toolShare: (() => { const el = document.querySelector("[data-capability]") || document.querySelector("section"); const r = el?.getBoundingClientRect(); return r ? r.height / window.innerHeight : 0; })() };
   });

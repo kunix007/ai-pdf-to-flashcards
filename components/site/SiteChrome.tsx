@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteEvents } from "../SiteEvents";
 import "./site-chrome.css";
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
@@ -12,6 +13,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const current = currentPath ?? pathname;
   return (
     <header className="ss-header">
+      <SiteEvents />
       <a className="ss-skip" href="#main">{u.skipToContent}</a>
       <div className="ss-inner ss-header-inner">
         <Link href="/" prefetch={false} className="ss-brand" aria-label={config.brandName}>
