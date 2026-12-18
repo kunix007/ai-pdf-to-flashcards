@@ -43,6 +43,25 @@ export default function GuidePage({ content }: { content: PageContent; route?: u
                 <section className="aipdf-section" id={s.id} key={s.id ?? s.title}>
                   <h2>{s.title}</h2>
                   <Paragraphs text={s.body} />
+                  {s.card ? (
+                    <figure className="aipdf-plan aipdf-card-example">
+                      <div className="aipdf-plan-body">
+                        <p className="aipdf-card-front"><strong>Front:</strong> {s.card.front}</p>
+                        <p className="aipdf-card-back"><strong>Back:</strong> {s.card.back}</p>
+                        <figcaption className="aipdf-card-source">{s.card.source}</figcaption>
+                      </div>
+                    </figure>
+                  ) : null}
+                  {s.steps?.length ? (
+                    <ol className="aipdf-steps">
+                      {s.steps.map((st) => (
+                        <li key={st.title}>
+                          <h3>{st.title}</h3>
+                          <p><InlineMd text={st.body} /></p>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
                   {s.items?.length ? (
                     <div className="aipdf-plans">
                       {s.items.map((it) => (

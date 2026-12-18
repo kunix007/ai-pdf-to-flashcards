@@ -74,107 +74,53 @@ type Strings = {
 
 export const defaultStrings: Strings = uiStringsFor("en") as unknown as Strings;
 
-type Chapter = { title: string; lines: { t: string; s: number }[]; cards?: { q: string; a: string }[] };
-
-/* ---------- PDF text extraction (client-side, from the prototype) ---------- */
-
-async function inflate(u8: Uint8Array): Promise<Uint8Array | null> {
-  // PDF FlateDecode is zlib-wrapped: "deflate" first. A raw decoder "succeeds"
-  // on a zlib header (it reads as a stored block) and returns garbage, so
-  // deflate-raw is only a fallback for streams without the wrapper.
-  for (const fmt of ["deflate", "deflate-raw"] as const) {
-    try {
-      const keep: Promise<unknown>[] = [];
-      const ds = new DecompressionStream(fmt);
-      const w = ds.writable.getWriter();
-      const pw = w.write(u8 as Uint8Array<ArrayBuffer>);
-      const pc = w.close();
-      pw.catch(() => {}); // attach a handler now: a rejection must never surface as unhandled
-      pc.catch(() => {});
-      keep.push(pw, pc);
-      const out = await new Response(ds.readable).arrayBuffer();
-      await Promise.allSettled(keep); // hold writer refs until the read finishes (GC safety)
-      return new Uint8Array(out);
-    } catch { /* try next */ }
-  }
-  return null;
-}
-
-function decStr(s: string): string {
-  let r = "";
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if (c === "\\") {
-      i++;
-      const n = s[i];
-      if (n === "n") r += "\n";
-      else if (n === "r") r += "\r";
-      else if (n === "t") r += "\t";
-      else if (n >= "0" && n <= "7") {
-        let o = "";
-        while (o.length < 3 && i + 1 < s.length && s[i + 1] >= "0" && s[i + 1] <= "7") o += s[++i];
-        r += String.fromCharCode(parseInt(o, 8));
-      } else r += n;
-    } else r += c;
-  }
-  return r;
-}
-
-function decHex(h: string): string {
-  h = h.replace(/[^0-9A-Fa-f]/g, "");
-  const r: string[] = [];
-  if (h.length % 4 === 0 && h.length > 0) {
-    for (let i = 0; i < h.length; i += 4) r.push(String.fromCharCode(parseInt(h.substr(i, 4), 16)));
-    return r.join("");
-  }
-  for (let i = 0; i + 1 < h.length; i += 2) r.push(String.fromCharCode(parseInt(h.substr(i, 2), 16)));
-  return r.join("");
-}
-
 type Line = { t: string; s: number };
+type Chapter = { title: string; lines: Line[]; cards?: { q: string; a: string }[] };
 
-function parseContent(src: string, texts: Line[]) {
-  let size = 0;
-  let cur = "";
-  const re = /\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]*>|\/\S+\s+([\d.]+)\s+Tf|T\*|BT|ET|T[dD]|TJ|Tj/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(src))) {
-    const t = m[0];
-    if (t[0] === "(") cur += decStr(t.slice(1, -1));
-    else if (t[0] === "<") cur += decHex(t.slice(1, -1));
-    else if (/Tf$/.test(t)) size = parseFloat(t.split(/\s+/)[1]) || size;
-    else if (t === "T*" || t === "Td" || t === "TD" || t === "BT" || t === "ET") {
-      if (cur.trim()) { texts.push({ t: cur.trim(), s: size }); cur = ""; } else cur = "";
-    }
-  }
-  if (cur.trim()) texts.push({ t: cur.trim(), s: size });
-}
-
+/** Real PDF text extraction with PDF.js (same engine the guide names).
+    Handles CMap/Identity-H encodings the prototype parser cannot read, and
+    regroups text items into visual lines (size = largest glyph height on the
+    line, which chapter detection uses). Returns null when a file has no
+    readable text layer. */
 async function extractPdf(buf: ArrayBuffer): Promise<Line[] | null> {
-  const u8 = new Uint8Array(buf);
-  let s = "";
-  for (let i = 0; i < u8.length; i += 65536) s += String.fromCharCode.apply(null, u8.subarray(i, i + 65536) as unknown as number[]);
-  const re = /stream\r?\n/g;
-  let m: RegExpExecArray | null;
-  const texts: Line[] = [];
-  let found = false;
-  while ((m = re.exec(s))) {
-    const start = m.index + m[0].length;
-    const end = s.indexOf("endstream", start);
-    if (end < 0) break;
-    let slice = u8.subarray(start, end);
-    // stream data may be followed by CR/LF before "endstream"; zlib rejects trailing bytes
-    while (slice.length && (slice[slice.length - 1] === 10 || slice[slice.length - 1] === 13 || slice[slice.length - 1] === 32 || slice[slice.length - 1] === 9)) slice = slice.subarray(0, slice.length - 1);
-    if (slice.length < 6) continue;
-    const inf = await inflate(slice);
-    // never treat raw compressed bytes as text: only an uncompressed (plain
-    // ASCII, BT-marked) content stream may pass through undecoded
-    const raw = s.substr(start, end - start);
-    const printable = raw.replace(/[^\x20-\x7e\r\n\t]/g, "").length / raw.length;
-    const src = inf ? new TextDecoder("latin1").decode(inf) : (printable > 0.9 && /\bBT\b/.test(raw) ? raw : "");
-    if (/BT/.test(src)) { found = true; parseContent(src, texts); }
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+    "pdfjs-dist/build/pdf.worker.min.mjs",
+    import.meta.url,
+  ).toString();
+  const doc = await pdfjs.getDocument({
+    data: new Uint8Array(buf.slice(0)),
+    cMapUrl: "/pdfjs/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "/pdfjs/standard_fonts/",
+    wasmUrl: "/pdfjs/wasm/",
+  }).promise;
+  const lines: Line[] = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p);
+    const tc = await page.getTextContent();
+    let curY: number | null = null;
+    let cur = "";
+    let size = 0;
+    const flush = () => {
+      if (cur.trim()) lines.push({ t: cur.trim(), s: size });
+      cur = "";
+      size = 0;
+    };
+    for (const it of tc.items) {
+      if (!("str" in it)) continue;
+      const y = Math.round(it.transform[5]);
+      if (curY !== null && y !== curY) flush();
+      curY = y;
+      const h = it.height || Math.hypot(it.transform[2], it.transform[3]) || 0;
+      if (h > size) size = Math.round(h * 10) / 10;
+      if (cur && !/\s$/.test(cur) && !/^\s/.test(it.str)) cur += " ";
+      cur += it.str;
+      if (it.hasEOL) flush();
+    }
+    flush();
   }
-  return found ? texts : null;
+  return lines.length ? lines : null;
 }
 
 /* ---------- chapters + card generation ---------- */
@@ -208,10 +154,16 @@ function genCards(ch: Chapter, perChapter: number): { q: string; a: string }[] {
     const m = sn.match(/^(.{4,60}?)\s+(?:is|are|was|were|refers to|means)\s+(.{20,})$/);
     const defVerb = sn.match(/^(.{4,70}?)\s+(?:states that|consists of|comprises|describes|denotes|occ?curs? in|takes place in|converts)\s+(.{12,})$/);
     if (m) {
-      const subj = m[1].replace(/^(the|a|an)\s+/i, "").replace(/^[^A-Za-z]+/, "").trim();
+      // Clean the subject the way a person would read it: PDF headings and
+      // captions arrive with citation brackets and a repeated heading word
+      // ("Photosynthesis Photosynthesis [note 1] is …"), and caption subjects
+      // carry a trailing participle ("The carbohydrates produced are …").
+      let subj = m[1].replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+      subj = subj.replace(/\b([A-Za-z]+)(\s+\1\b)+/g, "$1");
+      subj = subj.replace(/\s+[A-Za-z]+e[dn]$/i, "").replace(/^(the|a|an)\s+/i, "").replace(/^[^A-Za-z]+/, "").trim();
       if (subj && subj.length < 60 && !seen[subj.toLowerCase()]) {
         seen[subj.toLowerCase()] = 1;
-        q = /s$/.test(subj) ? `What are ${subj}?` : `What is ${subj}?`;
+        q = (/s$/.test(subj) && !/(ss|us|is|sis|ss)$/.test(subj) ? `What are ${subj}?` : `What is ${subj}?`);
         a = sn;
       }
     }
