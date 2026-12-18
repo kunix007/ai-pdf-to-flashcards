@@ -22,6 +22,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-4d261a50-1e5-ai-pdf-to-flash.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_4d261a50-1e5"
+WAFFO_STORE_ID = "STO_2fn2IUl5ZGmC5a6Dn1EpCh"
 
 [env.preview]
 name = "ai-pdf-to-flashcards-preview"
@@ -43,6 +44,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-4d261a50-1e5-ai-pdf-to-flash.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_4d261a50-1e5"
+WAFFO_STORE_ID = "STO_2fn2IUl5ZGmC5a6Dn1EpCh"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -69,6 +71,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-4d261a50-1e5-ai-pdf-to-flash.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_4d261a50-1e5"
+WAFFO_STORE_ID = "STO_2fn2IUl5ZGmC5a6Dn1EpCh"
 
 [[env.production.d1_databases]]
 binding = "DB"
