@@ -12,6 +12,74 @@
   ],
   "sections": [
     {
+      "id": "one-sentence-answer",
+      "title": "The one-sentence answer",
+      "body": "**What is AI PDF to flashcards?** A tool that reads a lecture PDF and writes a question-and-answer study card for each point in it. The free path here does the whole job in your browser: no sign-up, no upload, and the finished deck downloads as an Anki file or a CSV."
+    },
+    {
+      "id": "what-happens-to-pdf",
+      "title": "What it does to a PDF",
+      "body": "One file in, one deck out. Three things happen to the PDF, all of them on your device on the free path.",
+      "items": [
+        {
+          "title": "It checks the text layer",
+          "body": "A PDF produced digitally — slides exported from PowerPoint, a chapter saved from a course reader — carries its words as selectable text, and that is what the parser reads. A scan that is only a photograph of pages has no text to read, and the tool says so instead of writing empty cards."
+        },
+        {
+          "title": "It finds the chapters",
+          "body": "Headings and numbering in the document group the cards, so the deck follows the way your course is organised. You can switch the grouping off for one flat deck."
+        },
+        {
+          "title": "It writes one card per point",
+          "body": "Each statement that can be tested becomes one card: a question with a short, checkable answer. Filler sentences produce nothing."
+        }
+      ]
+    },
+    {
+      "id": "good-card",
+      "title": "What makes a good card",
+      "body": "Three criteria, and the tool aims every card at all of them.",
+      "items": [
+        {
+          "title": "One fact per card",
+          "body": "A card asks for exactly one thing. Two facts on one card mean you can recall half of it and still fail the card."
+        },
+        {
+          "title": "A checkable answer",
+          "body": "The answer is short and definite — a term, a name, a place — so you know without judging yourself whether you had it."
+        },
+        {
+          "title": "Your course's wording",
+          "body": "The card keeps the words your lecturer and textbook use. A paraphrase trains recall of the paraphrase, not of the term the exam prints."
+        }
+      ],
+      "card": {
+        "front": "What are carbohydrates?",
+        "back": "The carbohydrates produced are stored in or used by the plant.",
+        "source": "Generated from the sample PDF — “Photosynthesis”, Wikipedia contributors, CC BY-SA (https://en.wikipedia.org/wiki/Photosynthesis)"
+      }
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "The free path and the paid path",
+      "body": "Both paths end at the same deck. What changes is where the cards are written.",
+      "items": [
+        {
+          "title": "What changes",
+          "body": "On a paid plan the cards are drafted on the site's server by a stronger model instead of by your browser, and documents run longer: the free path reads up to 50 pages, the paid plans 200, with a monthly allowance of generations."
+        },
+        {
+          "title": "What does not change",
+          "body": "The deck itself: the same chapter grouping, the same Anki and CSV exports, the same card format. The free path keeps no sign-up, no upload and no daily count."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Make your first deck free",
+      "body": "The free generator below runs the whole conversion in your browser: drop in a lecture PDF, answer nothing about yourself, and download the deck as an Anki file or a CSV. No sign-up, no upload, no count. [Open the free AI PDF to flashcards generator](/ai-flashcard-generator/) and make your first deck now."
+    },
+    {
       "id": "definition",
       "title": "The short definition",
       "body": "AI PDF to flashcards is a conversion, not a summary. The tool reads the text of a PDF, picks out the statements that can be tested, and turns each one into a question and answer card. A good set keeps the wording of your course, because a card that paraphrases a definition into friendlier language trains the wrong recall.",
@@ -37,7 +105,7 @@
       "steps": [
         {
           "title": "The PDF is read",
-          "body": "The free path parses the file in your browser with the same open-source PDF parsing approach [PDF.js](https://mozilla.github.io/pdf.js/) uses, a general-purpose web-standards platform for parsing PDFs, so the text never leaves your device."
+          "body": "The free path parses the file in your browser with the same open-source PDF parsing approach [PDF.js](https://mozilla.github.io/pdf.js/) uses, a general-purpose web-standards platform for parsing PDFs, so the text never leaves your device"
         },
         {
           "title": "Testable points are found",
@@ -76,16 +144,16 @@
   ],
   "faq": [
     {
-      "question": "Does the AI read scanned PDFs?",
-      "answer": "Only PDFs with a text layer. A scan that is a photograph of pages gives the parser no text to read, so the tool cannot write cards from it. Copy the text out or use a PDF that was produced digitally, such as slides exported from PowerPoint."
-    },
-    {
       "question": "How many cards does one PDF make?",
       "answer": "It depends on how dense the material is, not on the page count. A slide deck that states one fact per line produces more cards than a chapter of connected prose, and you can delete cards you do not need before exporting."
     },
     {
-      "question": "Is my document uploaded?",
-      "answer": "Not on the free path: the file is parsed and the cards are written in your browser. Only a paid cloud generation sends the text to the site's server, and that is stated on the pricing page before you pay."
+      "question": "Is a flashcard deck the same as a summary?",
+      "answer": "No, and the difference is the point. A summary compresses the material so you can reread it; a deck tests whether you can produce it. You read a summary and feel familiar with the page; you answer a card or you do not. Use a summary for the overview once, and cards for everything you must recall under exam conditions."
+    },
+    {
+      "question": "Should I convert a whole textbook at once?",
+      "answer": "No. Convert the material you will actually be tested on, one lecture at a time, and make each deck in the week the lecture is taught. A deck built through the term meets you in Anki's schedule again and again; a deck built the night before the exam has no time to stick."
     },
     {
       "question": "Who runs this site?",

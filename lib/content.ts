@@ -63,6 +63,7 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  card?: { front: string; back: string; source: string };
 };
 
 export type PageContent = {
