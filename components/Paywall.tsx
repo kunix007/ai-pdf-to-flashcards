@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { siteConfig } from "../lib/site-config";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -72,6 +73,9 @@ export function offerIsShowable(offer: PaywallOffer | null | undefined): offer i
 // The entry contract supplies a plan URL and a separate offer id. Carry
 // introductory terms through a plain link even without analytics or JS.
 function checkoutOffer(offer: PaywallOffer | null | undefined): PaywallOffer | null {
+  // Free-first launch: while the owner has not opened public sales (lib/site-config.json publicSalesAllowed),
+  // no paywall card and no checkout control anywhere; paid plans stay on the pricing page as "Coming soon".
+  if (siteConfig.publicSalesAllowed !== true) return null;
   if (!offer || typeof offer.id !== "string" || !TAG.test(offer.id) || !TAG.test(offer.tierId)
     || typeof offer.button !== "string" || !offer.button.trim() || !/^\/api\/pay\/checkout\/?\?/.test(offer.href)) return null;
   const url = new URL(offer.href, "https://site.invalid");
