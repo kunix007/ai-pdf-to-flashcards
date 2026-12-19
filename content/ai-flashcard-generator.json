@@ -123,7 +123,7 @@
     },
     {
       "question": "How do I import the deck into Anki?",
-      "answer": "Download the Anki text file, open Anki, and choose File → Import. Anki reads the file as is — no add-ons — and the deck is ready for its spaced-repetition scheduling."
+      "answer": "Anki reads the text file as is — no add-ons — and the deck is ready for its spaced-repetition scheduling the moment the import finishes. One limit to know: if you regenerate the deck later, import it under a new deck name so the fresh cards do not double up with the ones you already imported."
     },
     {
       "question": "Can I use pasted text instead of a PDF?",
