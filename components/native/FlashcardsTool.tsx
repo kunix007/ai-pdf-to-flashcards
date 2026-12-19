@@ -70,6 +70,9 @@ type Strings = {
   exampleCreditLink: string;
   pickExport: string;
   pickExportOne: string;
+  editCard?: string;
+  saveCard?: string;
+  cancelEdit?: string;
 };
 
 export const defaultStrings: Strings = uiStringsFor("en") as unknown as Strings;
@@ -538,7 +541,10 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     download("flashcards.csv", t, s.csvDone);
   };
 
-  const shown = grouped ? chapters.filter((c) => c.cards!.length) : [{ title: "Document text", lines: [], cards: chapters.flatMap((c) => c.cards!) }];
+  const [editKey, setEditKey] = useState<string | null>(null);
+  const [editQ, setEditQ] = useState("");
+  const [editA, setEditA] = useState("");
+  const deckRows = chapters.flatMap((c, ci) => (c.cards ?? []).map((cd, i) => ({ ci, i, q: cd.q, a: cd.a, chap: c.title })));
 
   return (
     <section className="aipdf aipdf-band aipdf-tool" data-capability="pdf-to-flashcards" data-operation="pdf-to-flashcards" data-state={state} aria-label={s.chooseTitle}>
@@ -753,15 +759,56 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
           {state === "success" && total > 0 ? (
             <>
               <div className="aipdf-cards">
-                {shown.map((c, ci) =>
-                  c.cards!.map((cd, i) => (
-                    <div key={`${ci}-${i}`} className="aipdf-card">
-                      {grouped ? <span className="aipdf-chap">{c.title}</span> : null}
-                      <p className="aipdf-q">{cd.q}</p>
-                      <p className="aipdf-a">{cd.a}</p>
+                {deckRows.map((r) => {
+                  const key = `${r.ci}-${r.i}`;
+                  if (editKey === key) {
+                    return (
+                      <div key={key} className="aipdf-card">
+                        {grouped ? <span className="aipdf-chap">{r.chap}</span> : null}
+                        <textarea className="aipdf-editfield" aria-label="Question" rows={2} value={editQ} onChange={(e) => setEditQ(e.target.value)} />
+                        <textarea className="aipdf-editfield" aria-label="Answer" rows={3} value={editA} onChange={(e) => setEditA(e.target.value)} />
+                        <div className="aipdf-editactions">
+                          <button
+                            type="button"
+                            className="ss-secondary aipdf-export"
+                            onClick={() => {
+                              const q = editQ.trim();
+                              const a = editA.trim();
+                              if (q && a) {
+                                chaptersRef.current[r.ci].cards![r.i] = { q, a };
+                                setChapters([...chaptersRef.current]);
+                              }
+                              setEditKey(null);
+                            }}
+                          >
+                            {s.saveCard ?? "Save card"}
+                          </button>
+                          <button type="button" className="aipdf-cardedit" onClick={() => setEditKey(null)}>
+                            {s.cancelEdit ?? "Cancel"}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  }
+                  return (
+                    <div key={key} className="aipdf-card">
+                      {grouped ? <span className="aipdf-chap">{r.chap}</span> : null}
+                      <p className="aipdf-q">{r.q}</p>
+                      <p className="aipdf-a">{r.a}</p>
+                      <button
+                        type="button"
+                        className="aipdf-cardedit"
+                        onClick={() => {
+                          setEditKey(key);
+                          setEditQ(r.q);
+                          setEditA(r.a);
+                        }}
+                      >
+                        {s.editCard ?? "Edit card"}
+                      </button>
                     </div>
-                  )),
-                )}
+                  );
+                })}
               </div>
               <div className="aipdf-exports">
                 <button type="button" className="ss-secondary aipdf-export" onClick={exportAnki}>{s.exportAnki}</button>

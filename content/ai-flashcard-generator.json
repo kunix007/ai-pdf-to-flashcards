@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
+      "title": "From PDF to deck, on this page",
       "body": "The whole job is three steps, and every one of them happens on this page.",
       "steps": [
         {
@@ -73,8 +73,38 @@
       ]
     },
     {
+      "id": "own-words",
+      "title": "What this generator does with your PDF or notes, in its own words (no repeats of the home page)",
+      "body": "This page is the working generator, so here is the plain description, without the home page's framing. You give it a PDF or pasted notes; it finds the points worth testing, writes a question and an answer for each, and groups the cards under the chapter or section they came from. When people search for a flashcard maker free of accounts and uploads, what they usually want is exactly this loop: make flashcards from PDF text, read the cards, fix any that read badly, export. That is all this ai flashcard generator does, and nothing happens on a server you cannot see — the reading and the writing both run in your browser."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free path vs paid generation: what actually changes on each",
+      "body": "The free path here is the whole tool on this page: your document is parsed and the cards are written on your own device, and PDFs up to 50 pages are read in full. The paid generation on the plans changes two things and nothing else: the drafting runs in the cloud instead of on your device, and the page cap moves to 200 pages. Card format, chapter grouping, the cards-per-chapter cap, the editing and both exports are identical on the two paths. No account is needed for the free path; the work stays on your device."
+    },
+    {
+      "id": "anki-import",
+      "title": "Anki import, checked step by step",
+      "body": "Export the Anki text file, then follow these steps in Anki itself. Step 1 — open Anki and choose File › Import. Step 2 — pick the .txt file you downloaded; Anki detects the tab-separated fields automatically. Step 3 — set the field separator to Tab and the first field to Front, the second to Back (the third column is the chapter, and Anki maps it to a third field or tags depending on your note type). Step 4 — confirm the deck name and press Import; the cards appear grouped by chapter. That is the whole pdf to Anki flashcards route, and it is the same whether you came from a lecture PDF or from pasted notes. This is the checked import path this ai Anki flashcard generator is built around."
+    },
+    {
+      "id": "csv-apps",
+      "title": "CSV: which apps open it, one checked example",
+      "body": "The CSV export is a plain three-column file (Chapter, Front, Back), so it opens anywhere a comma-separated file does. Quizlet accepts pasted CSV rows as term-definition pairs, Anki imports it through the same File › Import dialog as the text file, and Excel, Numbers, Google Sheets and Notion all open it directly for checking or editing. One row from a checked export, exactly as the file holds it:\n\n`Cell biology,What does the mitochondrion do?,Produces ATP — the cell's energy currency`\n\nPaste that into a sheet and you get three cells on one row; that is the shape of every row in the file."
+    },
+    {
+      "id": "grouping-cap",
+      "title": "Chapter grouping and the per-chapter cap: when to use each",
+      "body": "Chapter grouping keeps the deck ordered the way your document is: cards from chapter 1 sit together, then chapter 2, and so on. Use it when you revise in order, or when you want to study one lecture section at a time. The per-chapter cap is the other dial: it sets how many cards each chapter may hold (5 to 40, default 15). Use the cap when a chapter rambles — a low cap keeps only the strongest cards — or when a short section deserves more than the default. The two work together: grouping decides the structure, the cap decides the depth of each part. Turn grouping off when your notes have no real chapters and you want one flat deck."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: no text layer, the 50-page cap, garbled characters",
+      "body": "Nothing came out, or the result looks wrong? These are the three causes this page actually sees. No text layer — a scanned PDF is photographs of pages, so there is no text to read; copy the text by hand (or run OCR first) and paste it into the text box, which reads pasted notes exactly like a PDF. The 50-page cap — the free path reads up to 50 pages of a PDF; split a longer document into two files and generate two decks, which usually suits revision better anyway. Garbled characters — broken or repeated strange symbols almost always mean the PDF is a scan with a bad text layer, not a real character problem; the paste-the-text route fixes it the same way. If the cards themselves read badly rather than the parsing, edit any card in place before you export."
+    },
+    {
       "id": "start",
-      "title": "Start with your next lecture",
+      "title": "Generate flashcards from your PDF, right here",
       "body": "The tool is already on this page. Open your course reader, drop it in, and walk out with a deck you can revise tonight. If you want the method in more depth first, [what AI PDF to flashcards are](/what-is-ai-pdf-to-flashcards/) explains it in plain terms."
     }
   ],
@@ -105,7 +135,7 @@
     },
     {
       "question": "Can I edit individual cards before exporting?",
-      "answer": "Not one by one — the deck adjusts as a whole. Regroup it flat, or set the cards-per-chapter cap (5 to 40) and the deck regenerates to match; the card counts and grouping follow your setting before either export."
+      "answer": "Yes. In the result, each card has an Edit card button: the question and the answer open in two fields, you change what you need and save. Every edit carries straight into both the Anki text file and the CSV, so what you export is exactly what you corrected. For deck-wide changes, the cards-per-chapter cap (5–40, default 15) trims or grows each chapter in one move."
     },
     {
       "question": "What do the paid plans add?",

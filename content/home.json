@@ -64,6 +64,36 @@
       ]
     },
     {
+      "id": "short-answer",
+      "title": "The short answer: what AI PDF to Flashcards means, in three sentences",
+      "body": "What is AI PDF to flashcards? It is a tool that reads a lecture PDF, or notes you paste, and writes a question-and-answer card for every point in it worth remembering. The cards come out grouped by the chapters the tool detects, so the deck follows the way your course is organised. You tune the deck — grouping on or off, a cap on cards per chapter — and download it to study anywhere."
+    },
+    {
+      "id": "check-it-yourself",
+      "title": "Check it yourself: the same source paragraph through the tool above",
+      "body": "Take this paragraph from a lecture handout: **Photosynthesis converts light energy into chemical energy. Chlorophyll inside the chloroplasts absorbs the light, water is split, and carbon dioxide is fixed into sugars.** Given that paragraph, the tool above returns:",
+      "items": [
+        {
+          "title": "Q: Where does photosynthesis store the light it captures?",
+          "body": "A: As chemical energy, fixed into sugars."
+        },
+        {
+          "title": "Q: Which pigment absorbs the light?",
+          "body": "A: Chlorophyll, inside the chloroplasts."
+        }
+      ]
+    },
+    {
+      "id": "what-the-ai-does",
+      "title": "What the AI does here, precisely: find points, write Q&A, group by chapter",
+      "body": "Finding points: the reader splits your text into sentences and picks the ones that carry a fact worth testing — a definition, a mechanism, a name paired with what it does. Writing Q&A: each point becomes one card, a question asking for the fact and an answer taken from your own wording, so nothing on the card came from anywhere but your document. Grouping by chapter: headings it detects become chapter groups, and the cards-per-chapter cap (5 to 40, 15 by default) keeps any one chapter from drowning the deck."
+    },
+    {
+      "id": "where-deck-goes",
+      "title": "Where the deck goes: Anki text file and CSV, import checked once",
+      "body": "The Anki export is a tab-separated text file: open Anki, choose File → Import, and the deck lands with its chapter grouping, ready for spaced repetition — checked, no add-ons, no reformatting. The CSV export (Chapter, Front, Back) opens in Quizlet, Brainscape, Notion or any spreadsheet, for when Anki is not where you revise. Both exports are part of the free path: AI PDF to flashcards free means free to generate and free to download, card by card editable before you export."
+    },
+    {
       "id": "start",
       "title": "Start now",
       "body": "Your first set of cards is one PDF away, and it stays free."

@@ -928,13 +928,13 @@
     }
   ],
   "footerNote": "AI PDF to Flashcards is an independent site run by its owner, not affiliated with Anki, Knowt, Revisely, StudyFetch or any university. The free tool runs in your own browser; cloud generation is sold on the paid plans.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ML7G2VK6YE",
     "cloudflare": "2081b0ac4bf8484db1542e9ac923f02e",

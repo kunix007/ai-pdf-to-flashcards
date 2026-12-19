@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-16 · 红顶线签名元素一律画 4px 实色红色带（#B3122E），页面其余处禁止 1px 细线分隔；页眉与区块靠色阶与间距分层。 — why: 首绘红顶线被测为 [design-tell:hairline] 告警，4px 色带可避免；细线是测得的老套告警。 (from run_b3a7adee-8e1-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-18 · Waffo order read returns waffo_site_not_found for this store (STO_2fn2IUl5ZGmC5a6Dn1EpCh) — store/product linkage missing on the Waffo side. Checkout code is complete and passes 15 offline harness tests; live hosted chec — why: Probed live Waffo API with owner's test keys; get-session on a created session returns waffo_site_not_found. Platform/Waffo follow-up, not a code defect. (from run_81fb01c5-17d)
 
 ## Lessons
 - 2026-12-17 · AI PDF to Flashcards run 2: contract passed clean after fixing tool_specs given values (no empty strings) and route_compositions tool placement; the mobile success-moment fold fix lives in design_system.variant_defaults. — why: check_design and render_draft measured the fix; rebuilding without it re-breaks [tool-states:fold-action]. (from run_b9fa9693-c38)
