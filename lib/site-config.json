@@ -934,8 +934,10 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ML7G2VK6YE",
+    "cloudflare": "2081b0ac4bf8484db1542e9ac923f02e",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aipdftoflashcards.com"
