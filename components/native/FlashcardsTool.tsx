@@ -40,6 +40,7 @@ type Strings = {
   cardsFrom: string;
   nothingGenerated: string;
   moreOptions: string;
+  extrasLabel: string;
   groupChapters: string;
   maxCards: string;
   offerTitle: string;
@@ -675,13 +676,18 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                 </label>
               </details>
             </div>
-            <OfferCard
-              moment="result"
-              offer={offer}
-              title={s.offerTitle}
-              bullets={[s.offerB1, s.offerB2, s.offerB3]}
-              workaround={s.offerWorkaround}
-            />
+            {/* The Pro offer and the feedback invitation are not part of the
+                core loop (input, generate, export): fold both behind one
+                summary so the result view keeps the visible control budget. */}
+            <details className="aipdf-extras">
+              <summary>{s.extrasLabel}</summary>
+              <OfferCard
+                moment="result"
+                offer={offer}
+                title={s.offerTitle}
+                bullets={[s.offerB1, s.offerB2, s.offerB3]}
+                workaround={s.offerWorkaround}
+              />
             {state === "success" && fb !== "dismissed" ? (
               <div
                 className="aipdf-fbcard"
@@ -749,6 +755,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                 )}
               </div>
             ) : null}
+            </details>
             </>
           ) : null}
         </div>

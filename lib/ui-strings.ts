@@ -70,6 +70,9 @@ const primary = {
   exampleCredit: "Sample: “Photosynthesis” by Wikipedia contributors, CC BY-SA 4.0",
   exampleCreditLink: "https://en.wikipedia.org/wiki/Photosynthesis",
   // feedback invitation (experiment exp-trust-feedback-1216, lever review_invite)
+  // the success-state extras: the Pro offer and the feedback invitation
+  // folded behind one summary so the result keeps the visible control budget.
+  extrasLabel: "Feedback & Pro options",
   fbTitle: "How did these cards turn out?",
   fbQuestion: "Why did you like or not like it?",
   fbSubmit: "Send feedback",

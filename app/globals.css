@@ -226,6 +226,21 @@ blockquote {
   display: grid;
   gap: 0.75rem;
 }
+.aipdf-extras {
+  font-size: 0.875rem;
+  margin-top: 1.25rem;
+}
+.aipdf-extras summary {
+  cursor: pointer;
+  color: var(--secondary);
+  font-weight: 700;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.aipdf-extras > :not(summary) {
+  margin-top: 0.75rem;
+}
 .aipdf-options {
   font-size: 0.875rem;
 }
