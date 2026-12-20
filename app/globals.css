@@ -462,6 +462,12 @@ blockquote {
   font-weight: 700;
   margin: 0 0 0.5rem;
 }
+.aipdf-updated {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
 .aipdf-prose {
   margin-top: 1rem;
 }

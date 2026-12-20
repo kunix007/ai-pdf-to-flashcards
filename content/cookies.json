@@ -27,6 +27,11 @@
       "body": "Buying a paid plan happens on the payment provider's pages, which may use their own cookies under their own policies. This site sets none of them."
     },
     {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "AI PDF to Flashcards is an independent site. It is not affiliated with Anki, Quizlet, Brainscape, Notion or any other app named on these pages; those names appear only to describe the file formats the exports work with."
+    },
+    {
       "id": "questions",
       "title": "Questions",
       "body": "If something on this page does not match what your browser shows, write through the [contact form](/contact/) and it will be fixed or explained. The [privacy policy](/privacy/) covers everything beyond cookies."

@@ -102,7 +102,7 @@
   "faq": [
     {
       "question": "Is it really free?",
-      "answer": "Yes. The browser-based path is a free flashcard maker with no sign-up and no daily count, because it runs on your own device. Cloud generation, where a stronger model writes the cards, is sold on the paid plans."
+      "answer": "Yes. The browser-based path is a free flashcard maker with no sign-up and no daily count, because it runs on your own device. You can edit or delete any card before you export, so the deck you download is the one you reviewed."
     },
     {
       "question": "Do I need Anki?",
@@ -124,6 +124,7 @@
         "@type": "SoftwareApplication",
         "name": "AI PDF to Flashcards",
         "applicationCategory": "EducationalApplication",
+        "dateModified": "2026-12-18",
         "operatingSystem": "Any modern web browser",
         "url": "https://aipdftoflashcards.com/",
         "description": "Turns a lecture PDF or pasted text into question-and-answer flashcards, editable card by card and exportable as Anki .apkg or CSV.",

@@ -523,6 +523,10 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    // The download anchor is created and clicked programmatically, so the
+    // kit's press listener never sees it: report the export here, at the
+    // moment it happens.
+    track("export", { format: name.includes("csv") ? "csv" : "anki" });
     setDownloadNote(note);
   };
 
