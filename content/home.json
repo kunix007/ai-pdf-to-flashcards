@@ -86,17 +86,17 @@
     {
       "id": "what-the-ai-does",
       "title": "What the AI does here, precisely: find points, write Q&A, group by chapter",
-      "body": "Finding points: the reader splits your text into sentences and picks the ones that carry a fact worth testing — a definition, a mechanism, a name paired with what it does. Writing Q&A: each point becomes one card, a question asking for the fact and an answer taken from your own wording, so nothing on the card came from anywhere but your document. Grouping by chapter: headings it detects become chapter groups, and the cards-per-chapter cap (5 to 40, 15 by default) keeps any one chapter from drowning the deck."
+      "body": "Finding points: the reader splits your text into sentences and picks the ones that carry a fact worth testing — a definition, a mechanism, a name paired with what it does. Writing Q&A: each point becomes one card, a question asking for the fact and an answer taken from your own wording, so nothing on the card came from anywhere but your document.\n\nGrouping by chapter: headings it detects become chapter groups, and the cards-per-chapter cap (5 to 40, 15 by default) keeps any one chapter from drowning the deck."
     },
     {
       "id": "where-deck-goes",
       "title": "Where the deck goes: Anki text file and CSV, import checked once",
-      "body": "The Anki export is a tab-separated text file: open Anki, choose File → Import, and the deck lands with its chapter grouping, ready for spaced repetition — checked, no add-ons, no reformatting. The CSV export (Chapter, Front, Back) opens in Quizlet, Brainscape, Notion or any spreadsheet, for when Anki is not where you revise. Both exports are part of the free path: AI PDF to flashcards free means free to generate and free to download, card by card editable before you export."
+      "body": "The Anki export is a tab-separated text file: open Anki, choose File → Import, and the deck lands with its chapter grouping, ready for spaced repetition — checked, no add-ons, no reformatting.\n\nThe CSV export (Chapter, Front, Back) opens in Quizlet, Brainscape, Notion or any spreadsheet, for when Anki is not where you revise. Both exports are part of the free path: AI PDF to flashcards free means free to generate and free to download, card by card editable before you export."
     },
     {
       "id": "start",
       "title": "Start now",
-      "body": "Your first set of cards is one PDF away, and it stays free."
+      "body": "Your first set of cards is one PDF away. Open the [free AI flashcard generator](/ai-flashcard-generator/), drop in your file, and it stays free."
     }
   ],
   "faq": [

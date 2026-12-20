@@ -40,7 +40,10 @@ export function ProseSection({ section, headingLevel = "h2" }: { section: Sectio
   return (
     <section className="aipdf-section" id={section.id}>
       <H>{section.title}</H>
-      <p><InlineMd text={section.body} /></p>
+      <p><InlineMd text={section.body.split(/\n\n+/)[0]} /></p>
+      {section.body.split(/\n\n+/).slice(1).map((p, i) => (
+        <p key={i}><InlineMd text={p} /></p>
+      ))}
       {section.items?.length ? (
         <ul className="aipdf-items">
           {section.items.map((it) => (
