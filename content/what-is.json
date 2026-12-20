@@ -127,9 +127,28 @@
       "body": "Because it runs on your device, it uses your browser's processing instead of the site's. That is why there is no sign-up, no daily limit and no upload: a server would have to receive the file first. The paid plans exist for the opposite trade-off, when you would rather a stronger model write the cards and accept that the text is sent to the site's server. See [what each plan includes](/pricing/)."
     },
     {
+      "id": "pdf-to-flashcards-3-steps",
+      "title": "PDF to Flashcards: how to make flashcards from a PDF in 3 steps",
+      "body": "The whole conversion is three steps, and none of them needs an account. The free path reads PDFs of up to 50 pages, runs entirely in your browser, and costs nothing.",
+      "steps": [
+        {
+          "title": "Upload or paste",
+          "body": "Open the [free AI flashcard generator](/ai-flashcard-generator/) and drop in a lecture PDF — or paste the notes as text if all you have is a transcript. The file is read on your own device, so nothing is uploaded."
+        },
+        {
+          "title": "Generate the cards",
+          "body": "The tool parses the text layer, finds the testable points and writes one question-and-answer card per point, grouped by the chapters it detects."
+        },
+        {
+          "title": "Tune and export",
+          "body": "Regroup the deck flat or cap the cards per chapter, edit any card that needs it, then download the deck as an Anki text file or a CSV. Still free, still no sign-up."
+        }
+      ]
+    },
+    {
       "id": "when-to-use-it",
       "title": "When converting beats rereading",
-      "body": "Rereading feels productive and tests little. A card forces recall: you either produce the answer or you do not. That is why flashcards pair well with spaced repetition, the practice of reviewing each card again just before you would forget it, which Anki schedules for you. Conversion suits material with testable statements: definitions in a law module, drug mechanisms in pharmacology, dates and causes in history. It suits less well material that is one long argument, where the useful unit is the thread of the argument, not a sentence.",
+      "body": "Rereading feels productive and tests little. A card forces recall: you either produce the answer or you do not. That is why flashcards pair well with spaced repetition, the practice of reviewing each card again just before you would forget it, which Anki schedules for you.\n\nConversion suits material with testable statements: definitions in a law module, drug mechanisms in pharmacology, dates and causes in history. It suits less well material that is one long argument, where the useful unit is the thread of the argument, not a sentence.",
       "items": [
         {
           "title": "Good fit",
@@ -144,6 +163,14 @@
   ],
   "faq": [
     {
+      "question": "How do I make flashcards from a PDF?",
+      "answer": "Three steps: drop the PDF into the [free generator](/ai-flashcard-generator/), let it write one question-and-answer card per testable point, then tune the deck and export it as an Anki text file or a CSV. The free path handles PDFs of up to 50 pages, needs no sign-up and reads the file in your browser, so nothing is uploaded."
+    },
+    {
+      "question": "Is there a free PDF to flashcards tool?",
+      "answer": "Yes — the generator on this site is free: no account, no daily count and no upload on the browser path. It reads PDFs of up to 50 pages and exports Anki and CSV at no cost. The paid plans on the [pricing page](/pricing/) only add cloud generation with a stronger model and longer documents."
+    },
+    {
       "question": "How many cards does one PDF make?",
       "answer": "It depends on how dense the material is, not on the page count. A slide deck that states one fact per line produces more cards than a chapter of connected prose, and you can delete cards you do not need before exporting."
     },
@@ -157,7 +184,7 @@
     },
     {
       "question": "Who runs this site?",
-      "answer": "An independent site run by its owner. Nothing here is affiliated with Anki, with the platforms named in the guides, or with any university whose notes a visitor might convert."
+      "answer": "An independent site run by its owner. Nothing here is affiliated with Anki, with the platforms named in the guides, or with any university whose notes a visitor might convert. Questions, wrong cards and bug reports go through the [contact form](/contact/)."
     }
   ],
   "schema": {
