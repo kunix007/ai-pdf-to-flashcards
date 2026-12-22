@@ -15,6 +15,9 @@ export default function PricingPage({ content }: { content: PageContent; route?:
     | undefined;
   const trust = content.sections.find((s) => s.id === "trust-line");
   const rest = content.sections.filter((s) => !["plans", "comparison", "trust-line"].includes(s.id ?? ""));
+  const graph = content.schema?.["@graph"] as { dateModified?: unknown }[] | undefined;
+  const dm = graph?.find((n) => typeof n?.dateModified === "string")?.dateModified;
+  const lastUpdated = typeof dm === "string" ? dm : (content as unknown as { dateModified?: string }).dateModified;
 
   // Cards: Free, Pro, Studio. The yearly copy of each paid tier ships in the
   // page's HTML and is shown by the billing toggle.
@@ -29,6 +32,11 @@ export default function PricingPage({ content }: { content: PageContent; route?:
           <header className="aipdf-pagehead">
             <h1 className="aipdf-pagehead-title">{content.h1}</h1>
             <p className="aipdf-lede"><InlineMd text={content.heroText} /></p>
+            {lastUpdated ? (
+              <p className="aipdf-small">
+                Last updated <time dateTime={String(lastUpdated).slice(0, 10)}>{String(lastUpdated).slice(0, 10)}</time>
+              </p>
+            ) : null}
           </header>
 
           {plans ? (
