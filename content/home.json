@@ -86,7 +86,21 @@
     {
       "id": "what-the-ai-does",
       "title": "What the AI does here, precisely: find points, write Q&A, group by chapter",
-      "body": "Finding points: the reader splits your text into sentences and picks the ones that carry a fact worth testing — a definition, a mechanism, a name paired with what it does. Writing Q&A: each point becomes one card, a question asking for the fact and an answer taken from your own wording, so nothing on the card came from anywhere but your document.\n\nGrouping by chapter: headings it detects become chapter groups, and the cards-per-chapter cap (5 to 40, 15 by default) keeps any one chapter from drowning the deck."
+      "body": "Three things happen between your PDF and the finished deck, in this order:",
+      "items": [
+        {
+          "title": "Finding points",
+          "body": "The reader splits your text into sentences and picks the ones that carry a fact worth testing — a definition, a mechanism, a name paired with what it does."
+        },
+        {
+          "title": "Writing Q&A",
+          "body": "Each point becomes one card, a question asking for the fact and an answer taken from your own wording, so nothing on the card came from anywhere but your document."
+        },
+        {
+          "title": "Grouping by chapter",
+          "body": "Headings it detects become chapter groups, and the cards-per-chapter cap (5 to 40, 15 by default) keeps any one chapter from drowning the deck."
+        }
+      ]
     },
     {
       "id": "where-deck-goes",

@@ -41,6 +41,7 @@ export default function HomePage({ content }: { content: PageContent; route?: un
             {content.faq?.length ? (
               <section className="aipdf-section" id="faq">
                 <h2>Frequently asked questions</h2>
+                <figure className="aipdf-faq-figure">
                 <dl className="aipdf-faq">
                   {content.faq.map((f) => (
                     <div key={f.question}>
@@ -49,6 +50,7 @@ export default function HomePage({ content }: { content: PageContent; route?: un
                     </div>
                   ))}
                 </dl>
+                </figure>
               </section>
             ) : null}
             <HomeExample />

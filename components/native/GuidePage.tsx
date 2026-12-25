@@ -20,6 +20,12 @@ function Paragraphs({ text }: { text: string }) {
     same family as /pricing/ — same chrome, wrap, pagehead, prose, FAQ. */
 export default function GuidePage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
   const cta = content.ctas?.[0];
+  const article = (content.schema?.["@graph"] as { "@type": string; dateModified?: string }[] | undefined)?.find(
+    (n) => n["@type"] === "Article",
+  );
+  const updated = article?.dateModified
+    ? new Date(article.dateModified).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+    : null;
   return (
     <>
       <SiteHeader config={siteConfig} currentPath="/what-is-ai-pdf-to-flashcards/" />
@@ -29,6 +35,7 @@ export default function GuidePage({ content }: { content: PageContent; route?: u
             <header className="aipdf-pagehead">
               <h1 className="aipdf-pagehead-title">{content.h1}</h1>
               <p className="aipdf-lede"><InlineMd text={content.heroText} /></p>
+              {updated ? <p className="aipdf-updated">Last updated: {updated}</p> : null}
               {cta ? (
                 <p className="aipdf-pagehead-actions">
                   <a className={"aipdf-btn" + (cta.primary ? " aipdf-btn-primary" : " aipdf-btn-secondary")} href={cta.href}>

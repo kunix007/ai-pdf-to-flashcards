@@ -44,10 +44,10 @@ export default function HomeExample() {
           loading="lazy"
           className="aipdf-illu"
         />
+        <p className="aipdf-chap">Chapter: {exampleCards[0].chapter}</p>
         <div className="aipdf-example-cards">
           {exampleCards.map((card, i) => (
             <article className="aipdf-card" key={i}>
-              <span className="aipdf-chap">{card.chapter}</span>
               <p className="aipdf-q">{card.question}</p>
               <p className="aipdf-a">{card.answer}</p>
             </article>
