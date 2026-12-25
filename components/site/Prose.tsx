@@ -44,7 +44,20 @@ export function ProseSection({ section, headingLevel = "h2" }: { section: Sectio
       {section.body.split(/\n\n+/).slice(1).map((p, i) => (
         <p key={i}><InlineMd text={p} /></p>
       ))}
+      {section.steps?.length ? (
+        <figure className="aipdf-steps-figure">
+          <ol className="aipdf-guide-steps">
+            {section.steps.map((st, si) => (
+              <li key={st.title}>
+                <strong><span className="aipdf-step-no">{si + 1}.</span> {st.title}</strong>
+                <span><InlineMd text={st.body} /></span>
+              </li>
+            ))}
+          </ol>
+        </figure>
+      ) : null}
       {section.items?.length ? (
+        <figure className="aipdf-items-figure">
         <ul className="aipdf-items">
           {section.items.map((it) => (
             <li key={it.title}>
@@ -53,6 +66,7 @@ export function ProseSection({ section, headingLevel = "h2" }: { section: Sectio
             </li>
           ))}
         </ul>
+        </figure>
       ) : null}
     </section>
   );

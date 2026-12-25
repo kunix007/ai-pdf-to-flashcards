@@ -531,6 +531,46 @@ blockquote {
   margin: 0.25rem 0 0;
   max-width: 62ch;
 }
+/* One reading measure for every prose block, centred so a narrow block never
+   leaves an empty right half at wide widths; headings share the same measure,
+   so their right edges stop jumping from block to block. */
+:root {
+  --measure: 42rem;
+}
+.aipdf-section > h2,
+.aipdf-prose h2,
+.aipdf-prose h3,
+.aipdf-prose p,
+.aipdf-prose li,
+.aipdf-prose dd,
+.aipdf-lede,
+.aipdf-body,
+.aipdf-items,
+.aipdf-guide-steps,
+.aipdf-faq,
+.aipdf-faq > div {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.aipdf-steps-figure,
+.aipdf-items-figure,
+.aipdf-plans-figure,
+.aipdf-faq-figure {
+  margin: 1rem 0 0;
+}
+/* Guide steps read as their own points: one card per step, 1rem apart. */
+ol.aipdf-steps {
+  gap: 1rem;
+}
+ol.aipdf-steps > li {
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  padding: 0.875rem 1rem;
+}
+ol.aipdf-steps h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
 .aipdf-hidden {
   display: none;
 }
