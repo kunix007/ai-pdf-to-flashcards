@@ -50,6 +50,12 @@ export default function GuidePage({ content }: { content: PageContent; route?: u
                 <section className="aipdf-section" id={s.id} key={s.id ?? s.title}>
                   <h2>{s.title}</h2>
                   <Paragraphs text={s.body} />
+                  {s.id === "definition" ? (
+                    <figure className="aipdf-faq-figure">
+                      <img src="/images/deck-stack.png" width={900} height={620} alt="Three stacks of drawn index cards with crimson header bands, grouped like chapter decks" />
+                      <figcaption className="aipdf-small">Cards grouped into chapter stacks: the shape the tool&apos;s export takes.</figcaption>
+                    </figure>
+                  ) : null}
                   {s.card ? (
                     <figure className="aipdf-plan aipdf-card-example">
                       <div className="aipdf-plan-body">

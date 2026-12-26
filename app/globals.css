@@ -263,9 +263,11 @@ blockquote {
   width: 5rem;
 }
 .aipdf-deck {
-  background: var(--background);
-  border-radius: var(--radius);
-  padding: 1rem;
+  /* The tool band is already one surface: the deck adds no card of its
+     own, so the result never reads as a card nested inside a card. */
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
   min-height: 0;
 }
 .aipdf-deck-label {
@@ -387,7 +389,7 @@ blockquote {
   padding: 2.5rem 0 4rem;
 }
 .aipdf-narrow {
-  max-width: 46rem;
+  max-width: 36rem;
 }
 .aipdf-pagehead {
   margin-bottom: 2rem;
@@ -516,13 +518,7 @@ blockquote {
 .aipdf-table tbody tr:nth-child(even) {
   background: var(--background);
 }
-/* At 390px the row labels wrap into two cramped lines; keep each on one line
-   and let the table scroll in its own .ss-scroll wrapper instead. */
-@media (max-width: 640px) {
-  .aipdf-table tbody th {
-    white-space: nowrap;
-  }
-}
+
 .aipdf-faq {
   display: grid;
   gap: 1rem;
@@ -560,8 +556,12 @@ blockquote {
   margin-inline: auto;
 }
 .aipdf-faq-figure {
-  max-width: var(--measure);
+  max-width: min(var(--measure), 100%);
   margin-inline: auto;
+}
+.aipdf-faq-figure .aipdf-table {
+  table-layout: fixed;
+  width: 100%;
 }
 .aipdf-faq-figure figcaption {
   margin-top: 0.5rem;
