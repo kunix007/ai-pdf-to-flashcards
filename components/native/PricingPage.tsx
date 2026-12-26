@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { ProseSection, InlineMd } from "../site/Prose";
 import { siteConfig } from "../../lib/site-config";
@@ -10,6 +10,21 @@ type Period = "monthly" | "yearly";
 export default function PricingPage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
   const [period, setPeriod] = useState<Period>("monthly");
   const [busy, setBusy] = useState<string | null>(null);
+  // Free-first launch: checkout is only offered once the backend reports
+  // payments are actually connected. Until then the tiers stay "Coming soon".
+  const [salesReady, setSalesReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/plan")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { public_sales_allowed?: boolean } | null) => {
+        if (live && data?.public_sales_allowed) setSalesReady(true);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   const plans = content.sections.find((s) => s.id === "plans");
   const table = content.sections.find((s) => s.id === "comparison")?.table as
     | { columns?: string[]; rows?: string[][] }
@@ -87,17 +102,28 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                       </p>
                       {/* Both billing periods' copy is in the page's HTML;
                           the toggle only switches which set is shown. */}
-                      <a
-                        href={`/api/pay/checkout?plan=${tier}`}
-                        className="aipdf-btn aipdf-btn-primary"
-                        rel="nofollow"
-                        data-shipsite-cta
-                        aria-busy={busy === tier || undefined}
-                        onClick={() => {
-                          setBusy(tier);
-                          window.setTimeout(() => setBusy(null), 3000);
-                        }}
-                      >{tier === "pro" ? "Get Pro — $6/month" : "Get Studio — $12/month"}</a>
+                      {salesReady ? (
+                        <a
+                          href={`/api/pay/checkout?plan=${tier}`}
+                          className="aipdf-btn aipdf-btn-primary"
+                          rel="nofollow"
+                          data-shipsite-cta
+                          data-product={tier}
+                          aria-busy={busy === tier || undefined}
+                          onClick={() => {
+                            setBusy(tier);
+                            window.setTimeout(() => setBusy(null), 3000);
+                          }}
+                        >{tier === "pro" ? "Get Pro — $6/month" : "Get Studio — $12/month"}</a>
+                      ) : (
+                        <span
+                          className="aipdf-btn aipdf-btn-primary aipdf-plan-coming-soon"
+                          aria-disabled="true"
+                          data-product={tier}
+                        >
+                          Coming soon — not for sale yet
+                        </span>
+                      )}
                     </article>
                   );
                 })}
