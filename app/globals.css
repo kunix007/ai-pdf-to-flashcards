@@ -403,7 +403,10 @@ blockquote {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--text-muted);
-  max-width: 62ch;
+  /* A lead reads best a touch wider than the body measure, and broken
+     between phrases so its last line never collapses. */
+  max-width: 52rem;
+  text-wrap: balance;
   margin: 0;
 }
 .aipdf-small {
@@ -538,12 +541,16 @@ blockquote {
   --measure: 42rem;
 }
 .aipdf-section > h2,
+.aipdf-pagehead h1,
+.aipdf-head h1,
+.aipdf-updated,
+.aipdf-pagehead-actions,
+.aipdf-section > p,
 .aipdf-prose h2,
 .aipdf-prose h3,
 .aipdf-prose p,
 .aipdf-prose li,
 .aipdf-prose dd,
-.aipdf-lede,
 .aipdf-body,
 .aipdf-items,
 .aipdf-guide-steps,
@@ -551,6 +558,55 @@ blockquote {
 .aipdf-faq > div {
   max-width: var(--measure);
   margin-inline: auto;
+}
+.aipdf-faq-figure {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.aipdf-faq-figure figcaption {
+  margin-top: 0.5rem;
+}
+/* A paragraph never runs into the next one: every prose block that follows
+   a paragraph or a code block gets one spacing step. */
+.aipdf-section > p + p,
+.aipdf-section > p + ol,
+.aipdf-section > p + ul,
+.aipdf-section > p + div,
+.aipdf-section > p + figure,
+.aipdf-section > pre + p,
+.aipdf-code + p,
+.aipdf-pagehead-actions {
+  margin-top: 1rem;
+}
+/* Item lists read as one point each: a numbered card, bold label on its
+   own line, so a stack of items never reads as a wall. */
+ul.aipdf-items {
+  list-style: none;
+  padding: 0;
+  counter-reset: aipdf-item;
+}
+ul.aipdf-items > li {
+  position: relative;
+  counter-increment: aipdf-item;
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  padding: 0.875rem 1rem 0.875rem 3.4rem;
+}
+ul.aipdf-items > li::before {
+  content: counter(aipdf-item);
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--secondary-soft);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.875rem;
 }
 .aipdf-steps-figure,
 .aipdf-items-figure,

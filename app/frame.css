@@ -133,6 +133,30 @@
   :where(.ss-lead, .ss-hero-lead) { font-size: var(--step-1); line-height: 1.45; }
   :where(.ss-small) { font-size: var(--step--1); }
 
+  /* Plain article introductions also need a title after the reset has
+     given headings body type. Leave the tool, navigation, and a site's
+     own classes in charge of their compositions. */
+  :where(main > header, main > article.ss-article, main > .page-head, main > .ss-container > header) > :where(h1:first-child:not([class])) {
+    font-size: var(--step-4); font-weight: 700; line-height: 1.13;
+    text-wrap: balance; overflow-wrap: anywhere;
+  }
+  :where(main > .prose-hero, main > .ss-container > .ss-page-head):where(:first-child:has(> h1:first-child + p)) {
+    padding-block-start: var(--space-l);
+  }
+  :where(main > .prose-hero, main > .page-head, main > .ss-container > .ss-page-head) > :where(h1:first-child + :is(.prose-lede, .ss-lede, .page-lede)) {
+    margin-block-start: var(--space-s); max-inline-size: 68ch; line-height: 1.55; text-wrap: pretty;
+  }
+  /* A full-width article leaves its heading outside the section grid.
+     A page already in a container has the opposite problem, two gutters. */
+  :where(main > article.ss-article:has(> .ss-section.ss-lines) > h1:first-child) {
+    inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+    margin-inline: auto; margin-block-start: var(--space-l);
+  }
+  :where(main > .ss-container:has(> .ss-page-head) > [data-section]) > .ss-section.ss-lines:not(.ss-band) {
+    grid-template-columns: [full-start feature-start content-start] min(100%, var(--ss-measure))
+      [content-end] minmax(0, 1fr) [feature-end full-end];
+  }
+
   /* ── Section: its heading on top, its parts below, one spacing scale ───── */
   .ss-section { padding-block: var(--ss-section); }
   .ss-section:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: 0; }
@@ -176,6 +200,12 @@
   ol.ss-points { counter-reset: ss-point; }
   ol.ss-points > li { counter-increment: ss-point; grid-template-columns: 1.75em minmax(0, 1fr); }
   ol.ss-points > li::before { content: counter(ss-point) "."; }
+  /* A site may write a title and paragraphs directly in the list item.
+     Only the marker belongs in the narrow first track, even on later rows. */
+  .ss-points > li:has(> :is(h2, h3, h4, p)) {
+    row-gap: var(--space-2xs);
+    & > * { grid-column: 2; min-inline-size: 0; margin-block: 0; overflow-wrap: anywhere; }
+  }
   .ss-point-title { font-weight: 600; }
   .ss-cards { display: grid; gap: var(--ss-group); grid-template-columns: minmax(0, 1fr); }
   /* Different row spans let the next card start underneath a shorter neighbour.
@@ -303,6 +333,13 @@
   .ss-tool-part > * { margin-block: 0; }
   .ss-fields { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(35%); column-gap: var(--space-s); row-gap: var(--ss-related); align-items: center; }
   .ss-field { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; row-gap: var(--space-3xs); }
+  /* A Field outside Fields occupies one cell of its host grid. Keep the full
+     row for bare label/input pairs such as a contact form's message area. */
+  :where(:not(.ss-fields)) > .ss-field:where(:has(> .ss-field-control)) {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr) fit-content(35%);
+    min-inline-size: 0;
+  }
   .ss-field-label, .ss-field-value { min-inline-size: 0; overflow-wrap: anywhere; }
   .ss-field > .ss-field-label { grid-column: 1 / -1; }
   .ss-field > .ss-field-control { grid-column: 1; min-inline-size: 0; }
@@ -320,6 +357,44 @@
     grid-template-columns: minmax(0, 1fr);
     justify-self: stretch;
     min-inline-size: 0;
+  }
+  /* Native contact pages use both wrapping labels and label/control pairs.
+     A reset removes even the border of an empty field. Stay below site styles. */
+  :where(form[data-shipsite-contact]:not([hidden]):has(textarea)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ss-related);
+    max-inline-size: 44rem;
+  }
+  :where(form[data-shipsite-contact]:has(textarea) > :is(div, label):not([hidden], [aria-hidden="true"]):has(> :is(textarea, input[type="email"], input[type="text"], input:not([type])))) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3xs);
+    min-inline-size: 0;
+  }
+  :where(form[data-shipsite-contact]:has(textarea) :is(textarea, select, input[type="email"], input[type="text"], input[type="tel"], input[type="url"], input:not([type])):not([hidden], [aria-hidden="true"])) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: .625rem .75rem;
+    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: .375rem;
+  }
+  :where(form[data-shipsite-contact] textarea) { min-block-size: 8rem; resize: vertical; }
+  :where(form[data-shipsite-contact]:has(textarea) input:is([type="checkbox"], [type="radio"])) { justify-self: start; }
+  :where(form[data-shipsite-contact] :is(input, select, textarea, button):focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  :where(form[data-shipsite-contact]:has(textarea) button[type="submit"]) {
+    justify-self: start;
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    padding: .625rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: .375rem;
+    font-weight: 600;
   }
   /* A newly revealed label should not move the existing controls. Take the shared label
      width from the available space, so separate settings groups use the same edge. */

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { PageTable } from "../../lib/content";
 
 /** Minimal inline markdown for approved copy: [text](href), **bold**, `code`. */
 export function InlineMd({ text }: { text: string }): ReactNode {
@@ -31,7 +32,7 @@ export type SectionLike = {
   body: string;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
-  table?: unknown;
+  table?: PageTable;
 };
 
 /** Renders one section of approved copy in the site's prose system. */
@@ -54,6 +55,23 @@ export function ProseSection({ section, headingLevel = "h2" }: { section: Sectio
               </li>
             ))}
           </ol>
+        </figure>
+      ) : null}
+      {section.table ? (
+        <figure className="aipdf-faq-figure">
+          <table className="aipdf-table">
+            <thead>
+              <tr>{section.table.columns.map((h: string) => <th key={h}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((r, ri: number) => (
+                <tr key={ri}>
+                  {r.cells.map((cell, ci: number) => ci === 0 ? <th key={ci}>{cell}</th> : <td key={ci}><InlineMd text={cell} /></td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {section.table.caption ? <figcaption className="aipdf-small">{section.table.caption}</figcaption> : null}
         </figure>
       ) : null}
       {section.items?.length ? (

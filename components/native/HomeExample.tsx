@@ -53,6 +53,32 @@ export default function HomeExample() {
             </article>
           ))}
         </div>
+        <figure className="aipdf-faq-figure">
+          <table className="aipdf-table">
+            <thead>
+              <tr><th>Long-term cause</th><th>What the passage says</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Militarism</th>
+                <td>Between 1900 and 1913 the great powers expanded their armies and navies sharply; Germany&rsquo;s army grew from about 545,000 to 760,000 men, and Britain and Germany raced to build dreadnoughts.</td>
+              </tr>
+              <tr>
+                <th>Alliances</th>
+                <td>The Triple Alliance of Germany, Austria-Hungary and Italy faced the Triple Entente of France, Russia and Britain — a quarrel between two powers could drag in all six.</td>
+              </tr>
+              <tr>
+                <th>Imperialism and nationalism</th>
+                <td>The remaining two long-term causes historians conventionally give.</td>
+              </tr>
+              <tr>
+                <th>The immediate trigger</th>
+                <td>Sarajevo, 28 June 1914: Gavrilo Princip assassinated Archduke Franz Ferdinand; the ultimatum and the alliance system turned a regional quarrel into a general war.</td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption className="aipdf-small">The passage at a glance — the four causes the deck above tests, plus its trigger.</figcaption>
+        </figure>
       </section>
 
       <section className="aipdf-section" id="example-cta">
