@@ -304,6 +304,24 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
     terms: s.offerTerms,
     href: "/api/pay/checkout?plan=pro",
   };
+  // Free-first launch: the Pro checkout anchor only renders once the backend
+  // reports payments are actually connected. Until then the same spot shows a
+  // non-interactive "Coming soon" note — never a link into /api/pay/checkout.
+  const [salesReady, setSalesReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/plan")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { public_sales_allowed?: boolean } | null) => {
+        if (live) setSalesReady(Boolean(data?.public_sales_allowed));
+      })
+      .catch(() => {
+        if (live) setSalesReady(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
   const chaptersRef = useRef<Chapter[]>([]);
   const linesRef = useRef<Line[] | null>(null);
   const sampleRef = useRef(false);
@@ -682,13 +700,19 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                   core loop (input, generate, export): fold both into the same
                   "More options" group so the result view keeps one collapsed
                   group and the visible control budget. */}
-              <OfferCard
-                moment="result"
-                offer={offer}
-                title={s.offerTitle}
-                bullets={[s.offerB1, s.offerB2, s.offerB3]}
-                workaround={s.offerWorkaround}
-              />
+              {salesReady ? (
+                <OfferCard
+                  moment="result"
+                  offer={offer}
+                  title={s.offerTitle}
+                  bullets={[s.offerB1, s.offerB2, s.offerB3]}
+                  workaround={s.offerWorkaround}
+                />
+              ) : (
+                <p className="aipdf-coming-soon" data-product="pro" aria-disabled="true">
+                  Pro — coming soon, not for sale yet
+                </p>
+              )}
             {state === "success" && fb !== "dismissed" ? (
               <div
                 className="aipdf-fbcard"
