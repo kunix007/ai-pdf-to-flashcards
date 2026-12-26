@@ -561,6 +561,14 @@ blockquote {
 /* Guide steps read as their own points: one card per step, 1rem apart. */
 ol.aipdf-steps {
   gap: 1rem;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+@media (min-width: 900px) {
+  ol.aipdf-steps {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+  }
 }
 ol.aipdf-steps > li {
   background: var(--surface);

@@ -61,9 +61,9 @@ export default function GuidePage({ content }: { content: PageContent; route?: u
                   ) : null}
                   {s.steps?.length ? (
                     <ol className="aipdf-steps">
-                      {s.steps.map((st) => (
+                      {s.steps.map((st, i) => (
                         <li key={st.title}>
-                          <h3>{st.title}</h3>
+                          <h3><span className="aipdf-step-no">{i + 1}.</span> {st.title}</h3>
                           <p><InlineMd text={st.body} /></p>
                         </li>
                       ))}

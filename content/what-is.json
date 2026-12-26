@@ -129,7 +129,7 @@
     {
       "id": "pdf-to-flashcards-3-steps",
       "title": "PDF to Flashcards: how to make flashcards from a PDF in 3 steps",
-      "body": "The whole conversion is three steps, and none of them needs an account. The free path reads PDFs of up to 50 pages, runs entirely in your browser, and costs nothing.",
+      "body": "The whole conversion is three steps, and none of them needs an account. The free path runs entirely in your browser and costs nothing, within the free page limit on the [generator page](/ai-flashcard-generator/).",
       "steps": [
         {
           "title": "Upload or paste",
@@ -164,11 +164,11 @@
   "faq": [
     {
       "question": "How do I make flashcards from a PDF?",
-      "answer": "Three steps: drop the PDF into the [free generator](/ai-flashcard-generator/), let it write one question-and-answer card per testable point, then tune the deck and export it as an Anki text file or a CSV. The free path handles PDFs of up to 50 pages, needs no sign-up and reads the file in your browser, so nothing is uploaded."
+      "answer": "Three steps: drop the PDF into the [free generator](/ai-flashcard-generator/), let it write one question-and-answer card per testable point, then tune the deck and export it as an Anki text file or a CSV. The free path needs no sign-up and reads the file in your browser — so nothing is uploaded — within the free page limit on the [generator page](/ai-flashcard-generator/)."
     },
     {
       "question": "Is there a free PDF to flashcards tool?",
-      "answer": "Yes — the generator on this site is free: no account, no daily count and no upload on the browser path. It reads PDFs of up to 50 pages and exports Anki and CSV at no cost. The paid plans on the [pricing page](/pricing/) only add cloud generation with a stronger model and longer documents."
+      "answer": "Yes — the generator on this site is free: no account, no daily count and no upload on the browser path. It works within the free page limit on the [generator page](/ai-flashcard-generator/) and exports Anki and CSV at no cost. The paid plans on the [pricing page](/pricing/) only add cloud generation with a stronger model and longer documents."
     },
     {
       "question": "How many cards does one PDF make?",
