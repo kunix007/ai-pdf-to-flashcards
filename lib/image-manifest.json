@@ -24,5 +24,21 @@
         "format": "webp"
       }
     ]
+  },
+  "/images/deck-stack.png": {
+    "width": 900,
+    "height": 620,
+    "variants": [
+      {
+        "src": "/images/derived/deck-stack.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/deck-stack.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
   }
 }

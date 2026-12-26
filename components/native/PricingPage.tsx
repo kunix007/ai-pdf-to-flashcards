@@ -121,7 +121,9 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                           aria-disabled="true"
                           data-product={tier}
                         >
-                          Coming soon — not for sale yet
+                          {name === "Pro"
+                            ? "Coming soon — not for sale yet"
+                            : "Coming soon — billing opens with Pro; questions go through the contact form"}
                         </span>
                       )}
                     </article>

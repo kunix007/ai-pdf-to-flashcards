@@ -52,6 +52,14 @@ export default function ContactPage({ content }: { content: PageContent; route?:
           <header className="aipdf-pagehead">
             <h1>{content.h1}</h1>
             <p className="aipdf-lede"><InlineMd text={content.heroText} /></p>
+            {content.dateModified ? (
+              <p className="aipdf-small">
+                Last updated{" "}
+                <time dateTime={content.dateModified}>
+                  {new Date(content.dateModified).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+                </time>
+              </p>
+            ) : null}
           </header>
 
           <section className="aipdf-section" id={rest[0]?.id ?? "what-to-write"}>

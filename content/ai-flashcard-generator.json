@@ -80,7 +80,7 @@
     {
       "id": "free-vs-paid",
       "title": "Free path vs paid generation: what actually changes on each",
-      "body": "The free path here is the whole tool on this page: your document is parsed and the cards are written on your own device, and PDFs up to 50 pages are read in full. The paid generation on the plans changes two things and nothing else: the drafting runs in the cloud instead of on your device, and the page cap moves to 200 pages. Card format, chapter grouping, the cards-per-chapter cap, the editing and both exports are identical on the two paths. No account is needed for the free path; the work stays on your device."
+      "body": "The free path here is the whole tool on this page: your document is parsed and the cards are written on your own device, and the document is read in full there. The paid generation on the plans changes two things and nothing else: the drafting runs in the cloud instead of on your device, and the page cap moves to 200 pages. Card format, chapter grouping, the cards-per-chapter cap, the editing and both exports are identical on the two paths. No account is needed for the free path; the work stays on your device."
     },
     {
       "id": "anki-import",
@@ -100,7 +100,7 @@
     {
       "id": "troubleshooting",
       "title": "Troubleshooting: no text layer, the 50-page cap, garbled characters",
-      "body": "Nothing came out, or the result looks wrong? These are the three causes this page actually sees. No text layer — a scanned PDF is photographs of pages, so there is no text to read; copy the text by hand (or run OCR first) and paste it into the text box, which reads pasted notes exactly like a PDF. The 50-page cap — the free path reads up to 50 pages of a PDF; split a longer document into two files and generate two decks, which usually suits revision better anyway. Garbled characters — broken or repeated strange symbols almost always mean the PDF is a scan with a bad text layer, not a real character problem; the paste-the-text route fixes it the same way. If the cards themselves read badly rather than the parsing, edit any card in place before you export."
+      "body": "Nothing came out, or the result looks wrong? These are the three causes this page actually sees. No text layer — a scanned PDF is photographs of pages, so there is no text to read; copy the text by hand (or run OCR first) and paste it into the text box, which reads pasted notes exactly like a PDF. The page cap — when a PDF runs longer than the free path's limit (stated in the free path, above), split it into two files and generate two decks, which usually suits revision better anyway. Garbled characters — broken or repeated strange symbols almost always mean the PDF is a scan with a bad text layer, not a real character problem; the paste-the-text route fixes it the same way. If the cards themselves read badly rather than the parsing, edit any card in place before you export."
     },
     {
       "id": "start",
@@ -139,7 +139,7 @@
     },
     {
       "question": "What do the paid plans add?",
-      "answer": "Cloud generation, where the server drafts the cards for you instead of your device, and longer documents: the free path reads up to 50 pages, where the paid plans cover 200. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
+      "answer": "Cloud generation, where the server drafts the cards for you instead of your device, and documents longer than the free path reads: the paid plans lift its page cap. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
     }
   ],
   "schema": {
