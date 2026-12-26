@@ -156,7 +156,7 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
+function sanitizeProseParagraph(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
@@ -165,6 +165,16 @@ function sanitizeProse(value: string): string {
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
     .trim();
+}
+
+// Blank lines in approved copy are paragraph breaks (GuidePage's Paragraphs
+// splits on them); sanitize each paragraph, keep the breaks.
+function sanitizeProse(value: string): string {
+  return String(value ?? "")
+    .split(/\n{2,}/)
+    .map((para) => sanitizeProseParagraph(para))
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

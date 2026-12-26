@@ -2,7 +2,7 @@
   "title": "PDF to Flashcards — How AI Turns a PDF Into Study Cards",
   "description": "PDF to flashcards: how a free AI tool turns any lecture PDF into study cards in your browser, what free and paid change, and when it is worth it.",
   "h1": "What is AI PDF to flashcards?",
-  "heroText": "It is a tool that reads a PDF and writes study cards from it, so you revise from question and answer cards instead of rereading thirty pages of lecture notes. This page explains what the cards look like, how the generation actually works, and where the free path ends and the paid one begins.",
+  "heroText": "This page explains what the cards look like, how the generation actually works, and where the free path ends and the paid one begins. The one-sentence answer below gives the definition itself.",
   "ctas": [
     {
       "label": "Try it on your PDF",
@@ -148,7 +148,7 @@
     {
       "id": "when-to-use-it",
       "title": "When converting beats rereading",
-      "body": "Rereading feels productive and tests little. A card forces recall: you either produce the answer or you do not. That is why flashcards pair well with spaced repetition, the practice of reviewing each card again just before you would forget it, which Anki schedules for you.\n\nConversion suits material with testable statements: definitions in a law module, drug mechanisms in pharmacology, dates and causes in history. It suits less well material that is one long argument, where the useful unit is the thread of the argument, not a sentence.\n\nIf you would rather a stronger model write the cards, see [what each plan includes](/pricing/), and any question goes through the [contact page](/contact/).",
+      "body": "Rereading feels productive and tests little. A card forces recall: you either produce the answer or you do not.\n\nThat is why flashcards pair well with spaced repetition, the practice of reviewing each card again just before you would forget it, which Anki schedules for you.\n\nConversion suits material with testable statements: definitions in a law module, drug mechanisms in pharmacology, dates and causes in history. It suits less well material that is one long argument, where the useful unit is the thread of the argument, not a sentence.\n\nIf you would rather a stronger model write the cards, see [what each plan includes](/pricing/), and any question goes through the [contact page](/contact/).",
       "items": [
         {
           "title": "Good fit",

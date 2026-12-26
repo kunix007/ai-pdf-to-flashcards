@@ -37,7 +37,16 @@
     {
       "id": "what-we-cannot-help",
       "title": "What this site cannot help with",
-      "body": "The site makes flashcards from material you supply. It cannot answer your exam questions for you, write your essay, or supply copyrighted material it does not have the rights to, and messages asking for those get an honest no."
+      "body": "The site makes flashcards from material you supply — the table below draws the line — and messages asking for what it cannot do get an honest no.",
+      "table": {
+        "columns": ["The site does", "The site does not"],
+        "rows": [
+          { "cells": ["Make flashcards from material you supply", "Answer your exam questions for you"] },
+          { "cells": ["Read your PDF in the browser on the free path", "Write your essay or coursework"] },
+          { "cells": ["Delete a deck or your data when you ask", "Supply copyrighted material it does not have the rights to"] }
+        ],
+        "caption": "Messages asking for the things on the right get an honest no."
+      }
     },
     {
       "id": "faster-than-writing",
