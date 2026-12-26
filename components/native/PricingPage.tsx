@@ -9,6 +9,7 @@ type Period = "monthly" | "yearly";
 
 export default function PricingPage({ content }: { content: PageContent; route?: unknown; config?: unknown }) {
   const [period, setPeriod] = useState<Period>("monthly");
+  const [busy, setBusy] = useState<string | null>(null);
   const plans = content.sections.find((s) => s.id === "plans");
   const table = content.sections.find((s) => s.id === "comparison")?.table as
     | { columns?: string[]; rows?: string[][] }
@@ -72,7 +73,6 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                   const monthly = byTitle(name);
                   const yearly = byTitle(`${name} yearly`);
                   const tier = name.toLowerCase();
-                  void tier;
                   return (
                     <article className={"aipdf-plan" + (name === "Pro" ? " aipdf-plan-featured" : "")} key={name}>
                       <h3 className="aipdf-plan-name">
@@ -87,11 +87,21 @@ export default function PricingPage({ content }: { content: PageContent; route?:
                       </p>
                       {/* Both billing periods' copy is in the page's HTML;
                           the toggle only switches which set is shown. */}
+                      <a
+                        href={`/api/pay/checkout?plan=${tier}`}
+                        className="aipdf-btn aipdf-btn-primary"
+                        rel="nofollow"
+                        data-shipsite-cta
+                        aria-busy={busy === tier || undefined}
+                        onClick={() => {
+                          setBusy(tier);
+                          window.setTimeout(() => setBusy(null), 3000);
+                        }}
+                      >{tier === "pro" ? "Get Pro — $6/month" : "Get Studio — $12/month"}</a>
                     </article>
                   );
                 })}
               </div>
-              <p className="aipdf-plan-soon" role="note">Pro and Studio — coming soon: checkout opens with the paid launch</p>
             </section>
           ) : null}
 
