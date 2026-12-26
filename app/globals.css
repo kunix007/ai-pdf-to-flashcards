@@ -405,7 +405,7 @@ blockquote {
   color: var(--text-muted);
   /* A lead reads best a touch wider than the body measure, and broken
      between phrases so its last line never collapses. */
-  max-width: 55rem;
+  max-width: 52rem;
   text-wrap: balance;
   margin: 0;
 }
@@ -544,6 +544,8 @@ blockquote {
 .aipdf-pagehead h1,
 .aipdf-head h1,
 .aipdf-updated,
+.aipdf-pagehead-actions,
+.aipdf-section > p,
 .aipdf-prose h2,
 .aipdf-prose h3,
 .aipdf-prose p,
@@ -567,8 +569,13 @@ blockquote {
 /* A paragraph never runs into the next one: every prose block that follows
    a paragraph or a code block gets one spacing step. */
 .aipdf-section > p + p,
+.aipdf-section > p + ol,
+.aipdf-section > p + ul,
+.aipdf-section > p + div,
+.aipdf-section > p + figure,
 .aipdf-section > pre + p,
-.aipdf-code + p {
+.aipdf-code + p,
+.aipdf-pagehead-actions {
   margin-top: 1rem;
 }
 /* Item lists read as one point each: a numbered card, bold label on its
