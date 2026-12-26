@@ -678,13 +678,10 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
                     }
                   }} />
                 </label>
-              </details>
-            </div>
-            {/* The Pro offer and the feedback invitation are not part of the
-                core loop (input, generate, export): fold both behind one
-                summary so the result view keeps the visible control budget. */}
-            <details className="aipdf-extras">
-              <summary>{s.extrasLabel}</summary>
+              {/* The Pro offer and the feedback invitation are not part of the
+                  core loop (input, generate, export): fold both into the same
+                  "More options" group so the result view keeps one collapsed
+                  group and the visible control budget. */}
               <OfferCard
                 moment="result"
                 offer={offer}
@@ -760,6 +757,7 @@ export default function FlashcardsTool({ strings = defaultStrings, toolId = "too
               </div>
             ) : null}
             </details>
+            </div>
             </>
           ) : null}
         </div>
