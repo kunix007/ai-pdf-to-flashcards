@@ -944,6 +944,16 @@ ol.aipdf-steps.aipdf-steps-vertical {
 .aipdf-plan .aipdf-btn {
   margin-top: auto;
 }
+/* The plan card's not-yet-on-sale action stays the strongest element in the
+   card — solid accent fill, full card width, real tap height — but it is not
+   a control until sales are connected (span + aria-disabled). */
+.aipdf-plan .aipdf-btn-primary[aria-disabled="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  width: 100%;
+  padding-block: 0.875rem;
+  font-size: 1rem;
+}
 
 /* Tool: upload zone */
 .aipdf-drop {
