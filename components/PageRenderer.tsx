@@ -12,8 +12,119 @@ import { shareCard } from "../lib/share-card";
 import { nativeRoutes } from "./native/registry";
 import Analytics from "./Analytics";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Recovery when a hashed chunk from the page's deploy is gone. It keeps the
+// visitor's work: file/text/result are captured before handlers run (capture
+// phase) and restored after the one allowed recovery reload. Before the
+// visitor interacts it reloads once, silently. After any interaction it never
+// auto-reloads — it shows a visible error with an in-place retry that keeps
+// files, edits and results.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{
+var P=location.pathname,K="shipsite-chunk-keep:"+P,R="shipsite-chunk-reload:"+P,L="shipsite-chunk-live:"+P;
+function gs(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open("shipsite-keep",1);r.onupgradeneeded=function(){try{r.result.createObjectStore("files")}catch(e){}};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function saveFile(f){try{idb().then(function(db){var tx=db.transaction("files","readwrite");tx.objectStore("files").put(f,"pdf:"+P);tx.oncomplete=function(){tx.db.close()}}).catch(function(){})}catch(e){}}
+function readFile(){return idb().then(function(db){return new Promise(function(res){try{var tx=db.transaction("files","readonly"),q=tx.objectStore("files").get("pdf:"+P);q.onsuccess=function(){res(q.result||null);tx.db.close()};q.onerror=function(){res(null)}}catch(e){res(null)}})}).catch(function(){return null})}
+function snap(extra){
+ var d={};try{d=JSON.parse(gs(K)||"{}")||{}}catch(e){}
+ try{
+  var t=document.querySelector('[data-tool-input="text"]');
+  if(t&&String(t.value).length)d.text=t.value;
+  var o=document.querySelector("[data-tool-output]");
+  if(o&&String(o.textContent||"").trim())d.result=o.textContent.trim();
+  var fi=document.querySelector('[data-tool-input="file"]');
+  if(fi&&fi.files&&fi.files[0]){d.fileName=fi.files[0].name;saveFile(fi.files[0]);}
+ }catch(e){}
+ if(extra)for(var k in extra)d[k]=extra[k];
+ d.at=Date.now();ss(K,JSON.stringify(d));
+}
+["input","change","paste","drop"].forEach(function(type){
+ addEventListener(type,function(ev){
+  ss(L,"1");
+  var t=ev.target;if(!t)return;
+  var inTool=false;try{inTool=!!(t.closest&&t.closest("[data-tool-input],[data-tool-primary],[data-tool-output]"))}catch(e){}
+  if(!inTool)return;
+  var f=null;
+  try{
+   if(type==="change"&&t.type==="file"&&t.files&&t.files[0])f=t.files[0];
+   if(type==="drop"&&ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0])f=ev.dataTransfer.files[0];
+  }catch(e){}
+  snap(f?{fileName:f.name}:null);
+ },true);
+});
+var w=window;
+function showBanner(title,body,withRetry){
+ if(document.getElementById("shipsite-chunk-error"))return;
+ var b=document.createElement("div");b.id="shipsite-chunk-error";b.setAttribute("role","alert");
+ b.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;border:4px solid #B3122E;border-radius:8px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);font:15px/1.5 system-ui,sans-serif;color:#1c2430;";
+ var h=document.createElement("strong");h.textContent=title;h.style.display="block";h.style.marginBottom="4px";
+ var p=document.createElement("span");p.textContent=body;b.appendChild(h);b.appendChild(p);
+ if(withRetry){
+  var btn=document.createElement("button");btn.type="button";btn.textContent="Retry now";
+  btn.style.cssText="margin-top:10px;background:#B3122E;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:600;cursor:pointer;";
+  btn.onclick=function(){snap();location.reload()};b.appendChild(btn);
+ }
+ var x=document.createElement("button");x.type="button";x.textContent="Dismiss";
+ x.style.cssText="margin-top:10px;margin-left:8px;background:none;border:0;padding:10px 6px;font:inherit;cursor:pointer;color:#5b6672;text-decoration:underline;";
+ x.onclick=function(){b.remove()};b.appendChild(x);
+ (document.body||document.documentElement).appendChild(b);
+}
+function showKeptResult(text){
+ var box=document.createElement("div");box.id="shipsite-chunk-kept";box.setAttribute("role","status");
+ box.style.cssText="margin:16px auto 0;max-width:720px;padding:16px;background:#fff;border:4px solid #B3122E;border-radius:8px;font:15px/1.5 system-ui,sans-serif;color:#1c2430;";
+ var h=document.createElement("strong");h.textContent="Your previous result was kept";
+ var p=document.createElement("span");p.textContent=" A loading problem interrupted the tool. Your file and edits were restored; the result you already had is below, and you can run it again with the button above it.";
+ box.appendChild(h);box.appendChild(p);
+ var det=document.createElement("details");det.style.marginTop="8px";
+ var sum=document.createElement("summary");sum.textContent="Show the kept result";det.appendChild(sum);
+ var pre=document.createElement("pre");pre.textContent=text;
+ pre.style.cssText="white-space:pre-wrap;max-height:240px;overflow:auto;background:#f4f6f8;padding:12px;border-radius:6px;margin:8px 0 0;";
+ det.appendChild(pre);box.appendChild(det);
+ var main=document.querySelector("main")||document.body;main.insertBefore(box,main.firstChild);
+}
+function restore(){
+ if(gs(R)!=="1")return;
+ var d=null;try{d=JSON.parse(gs(K)||"null")}catch(e){}
+ try{sessionStorage.removeItem(R)}catch(e){}
+ if(!d)return;
+ if(d.text)w.__aipdfText=d.text;
+ var attempts=0;
+ function give(f){
+  w.__aipdfPdfFile=f;
+  var timer=setInterval(function(){
+   if(typeof w.__aipdfLoadPdf==="function"){clearInterval(timer);w.__aipdfLoadPdf(f)}
+   else if(++attempts>20)clearInterval(timer);
+  },300);
+ }
+ readFile().then(function(blob){
+  var f=null;
+  try{if(blob&&d.fileName)f=new File([blob],d.fileName,{type:blob.type||"application/pdf"})}catch(e){}
+  if(f)give(f);
+  else if(d.text)document.querySelectorAll('[data-tool-input="text"]').forEach(function(el){
+   if(!el.value)el.value=d.text;el.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+ });
+ if(d.result)showKeptResult(d.result);
+}
+function chunkFail(){
+ var had=gs(L)==="1";ss(L,"1");
+ if(gs(R)==="1"){snap();showBanner("We hit a loading problem","The page could not finish loading. Your files and edits are kept — try again from the tool, or reload the page.",true);return;}
+ snap();
+ if(had){
+  showBanner("We hit a loading problem","The page could not finish loading. Your files, edits and result are safe here — retry in place without losing them.",true);
+  return;
+ }
+ ss(R,"1");location.reload();
+}
+addEventListener("error",function(e){
+ var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;
+ if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)chunkFail();
+},true);
+addEventListener("unhandledrejection",function(e){
+ var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))chunkFail();
+});
+restore();
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
