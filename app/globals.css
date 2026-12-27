@@ -417,7 +417,7 @@ blockquote {
   margin: 0.5rem 0 0;
 }
 .aipdf-section {
-  margin: 2.5rem 0 0;
+  margin: var(--space-section) 0 0;
 }
 .aipdf-section > h2 {
   font-size: 1.5rem;
@@ -449,13 +449,19 @@ blockquote {
   display: block;
   margin-bottom: 0.25rem;
 }
+ol.aipdf-guide-steps > li {
+  /* One card per step: the stack reads as separate points, not a wall. */
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  padding: 0.875rem 1rem;
+}
 .aipdf-step-no {
   display: inline-block;
   min-width: 1.5em;
   font-variant-numeric: tabular-nums;
 }
 .aipdf-closing {
-  margin-top: 2.5rem;
+  margin-top: var(--space-section);
 }
 .aipdf-head h1 {
   font-size: var(--text-display);
@@ -479,7 +485,8 @@ blockquote {
 .aipdf-prose p,
 .aipdf-prose li {
   line-height: 1.65;
-  max-width: 62ch;
+  /* ~56ch keeps measured lines inside the 45–75 character reading range. */
+  max-width: 56ch;
 }
 .aipdf-prose h2 {
   font-size: 1.5rem;
@@ -534,7 +541,9 @@ blockquote {
    leaves an empty right half at wide widths; headings share the same measure,
    so their right edges stop jumping from block to block. */
 :root {
-  --measure: 42rem;
+  --measure: 36rem;
+  /* One token spaces every same-level section from the next. */
+  --space-section: 2.5rem;
 }
 .aipdf-section > h2,
 .aipdf-pagehead h1,
@@ -608,6 +617,33 @@ ul.aipdf-items > li::before {
   font-weight: 700;
   font-size: 0.875rem;
 }
+/* One home section stays a plain hanging list: bold lead-in, disc bullet,
+   no card boxes, so the page's point lists do not all look alike. */
+section#limitations ul.aipdf-items {
+  gap: 0.75rem;
+}
+section#limitations ul.aipdf-items > li {
+  background: none;
+  padding: 0 0 0 1.4rem;
+}
+section#limitations ul.aipdf-items > li::before {
+  content: none;
+}
+section#limitations ul.aipdf-items li strong {
+  display: inline;
+  margin-bottom: 0;
+}
+.aipdf-points {
+  /* Non-card point list for the guide page: heading + text, spacing only. */
+  display: grid;
+  gap: 1.25rem;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.aipdf-point > h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.0625rem;
+}
 .aipdf-steps-figure,
 .aipdf-items-figure,
 .aipdf-plans-figure,
@@ -616,14 +652,14 @@ ul.aipdf-items > li::before {
 }
 /* Guide steps read as their own points: one card per step, 1rem apart. */
 ol.aipdf-steps {
+  display: grid;
+  align-items: stretch;
   gap: 1rem;
-  max-width: var(--measure);
   margin-inline: auto;
 }
-@media (min-width: 900px) {
+  @media (min-width: 900px) {
   ol.aipdf-steps {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    align-items: start;
   }
 }
 ol.aipdf-steps > li {
@@ -635,20 +671,31 @@ ol.aipdf-steps h3 {
   margin: 0 0 0.35rem;
   font-size: 1rem;
 }
+ol.aipdf-steps.aipdf-steps-vertical {
+  /* The engine's how-it-works reads as a vertical numbered list, so the
+     page keeps only one horizontal card row. */
+  grid-template-columns: 1fr;
+}
 .aipdf-hidden {
   display: none;
 }
 /* ===== Worked example (excerpt → cards → chapters → export) ===== */
 .aipdf-example-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.875rem;
+  /* Stacked Q then A pairs, not a second card grid. */
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: var(--measure);
+  margin-inline: auto;
   margin-top: 1rem;
 }
-@media (max-width: 640px) {
-  .aipdf-example-cards {
-    grid-template-columns: 1fr;
-  }
+.aipdf-example-cards .aipdf-card {
+  background: none;
+  padding: 0;
+}
+.aipdf-example-cards .aipdf-q {
+  margin: 0;
+  font-weight: 600;
 }
 .aipdf-a {
   margin: 0.5rem 0 0;

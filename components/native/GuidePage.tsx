@@ -66,7 +66,7 @@ export default function GuidePage({ content }: { content: PageContent; route?: u
                     </figure>
                   ) : null}
                   {s.steps?.length ? (
-                    <ol className="aipdf-steps">
+                    <ol className={"aipdf-steps" + (s.id === "how-generation-works" ? " aipdf-steps-vertical" : "")}>
                       {s.steps.map((st, i) => (
                         <li key={st.title}>
                           <h3><span className="aipdf-step-no">{i + 1}.</span> {st.title}</h3>
@@ -76,12 +76,12 @@ export default function GuidePage({ content }: { content: PageContent; route?: u
                     </ol>
                   ) : null}
                   {s.items?.length ? (
-                    <div className="aipdf-plans">
+                    <div className="aipdf-points">
                       {s.items.map((it) => (
-                        <article className="aipdf-plan" key={it.title}>
-                          <h3 className="aipdf-plan-name">{it.title}</h3>
-                          <div className="aipdf-plan-body"><Paragraphs text={it.body} /></div>
-                        </article>
+                        <div className="aipdf-point" key={it.title}>
+                          <h3>{it.title}</h3>
+                          <Paragraphs text={it.body} />
+                        </div>
                       ))}
                     </div>
                   ) : null}
