@@ -124,12 +124,12 @@
     {
       "id": "why-free-costs-nothing",
       "title": "Why the free path costs nothing",
-      "body": "Because it runs on your device, it uses your browser's processing instead of the site's. That is why there is no sign-up, no daily limit and no upload: a server would have to receive the file first. The paid plans exist for the opposite trade-off, when you would rather a stronger model write the cards and accept that the text is sent to the site's server. See [what each plan includes](/pricing/)."
+      "body": "Because it runs on your device, it uses your browser's processing instead of the site's. That is why there is no sign-up, no daily limit and no upload: a server would have to receive the file first. That is what pdf to flashcards free means here — free to run, free to export, nothing kept. The paid plans exist for the opposite trade-off, when you would rather a stronger model write the cards and accept that the text is sent to the site's server. See [what each plan includes](/pricing/), and questions go through the [contact page](/contact/)."
     },
     {
       "id": "pdf-to-flashcards-3-steps",
-      "title": "PDF to Flashcards: how to make flashcards from a PDF in 3 steps",
-      "body": "The whole conversion is three steps, and none of them needs an account. The free path runs entirely in your browser and costs nothing, within the free page limit on the [generator page](/ai-flashcard-generator/).",
+      "title": "PDF to flashcards, step by step: how to make flashcards from a PDF in 3 steps",
+      "body": "The whole conversion is three steps, and none of them needs an account. The free AI flashcard generator from PDF runs entirely in your browser and costs nothing, within the free page limit on the [generator page](/ai-flashcard-generator/).",
       "steps": [
         {
           "title": "Upload or paste",
@@ -193,7 +193,7 @@
       {
         "@type": "Article",
         "headline": "What is AI PDF to flashcards?",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-28",
         "description": "What AI PDF to flashcards means, how the generation works in the browser, and where free ends and paid begins.",
         "url": "https://aipdftoflashcards.com/what-is-ai-pdf-to-flashcards/",
         "author": {
