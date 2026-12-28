@@ -105,7 +105,7 @@
     {
       "id": "where-deck-goes",
       "title": "Where the deck goes: Anki text file and CSV, import checked once",
-      "body": "The Anki export is a tab-separated text file: open Anki, choose File → Import, and the deck lands with its chapter grouping, ready for spaced repetition — checked, no add-ons, no reformatting.\n\nThe CSV export (Chapter, Front, Back) opens in Quizlet, Brainscape, Notion or any spreadsheet, for when Anki is not where you revise. Both exports are part of the free path: AI PDF to flashcards free means free to generate and free to download, card by card editable before you export."
+      "body": "The Anki export is a tab-separated text file: open Anki, choose File → Import, and the deck lands with its chapter grouping, ready for spaced repetition — checked, no add-ons, no reformatting.\n\nThe CSV export (Chapter, Front, Back) opens in Quizlet, Brainscape, Notion or any spreadsheet, for when Anki is not where you revise. Both exports are part of the free path: AI PDF to flashcards free means free to generate and free to download, card by card editable before you export. What a paid plan would change is set out on the [plans and prices page](/pricing/), and import questions go through the [contact page](/contact/)."
     },
     {
       "id": "start",
@@ -138,7 +138,7 @@
         "@type": "SoftwareApplication",
         "name": "AI PDF to Flashcards",
         "applicationCategory": "EducationalApplication",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-28",
         "operatingSystem": "Any modern web browser",
         "url": "https://aipdftoflashcards.com/",
         "description": "Turns a lecture PDF or pasted text into question-and-answer flashcards, editable card by card and exportable as Anki .apkg or CSV.",
