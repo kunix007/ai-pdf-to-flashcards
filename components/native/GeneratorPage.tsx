@@ -22,6 +22,12 @@ export default function GeneratorPage({ content }: { content: PageContent; route
         <div className="aipdf-wrap">
           <div className="aipdf-head">
             <h1>{content.h1}</h1>
+            {(() => {
+              const updated = (content.schema as { dateModified?: string } | undefined)?.["@graph"]?.[0]?.dateModified;
+              return updated ? (
+                <p className="aipdf-updated">Last updated <time dateTime={updated}>{updated}</time></p>
+              ) : null;
+            })()}
           </div>
           <div id="tool">
             <FlashcardsTool strings={strings} toolId="tool" />

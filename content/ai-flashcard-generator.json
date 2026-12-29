@@ -160,7 +160,8 @@
           "@type": "Organization",
           "name": "AI PDF to Flashcards",
           "url": "https://aipdftoflashcards.com/"
-        }
+        },
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "FAQPage",

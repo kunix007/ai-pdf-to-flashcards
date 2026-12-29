@@ -431,7 +431,9 @@ blockquote {
 }
 .aipdf-items {
   display: grid;
-  gap: 1rem;
+  /* 0.5rem keeps the pitch between an item's lines inside the reading
+     range: 1rem put consecutive items ~2.7 line-heights apart. */
+  gap: 0.5rem;
 }
 .aipdf-items li strong {
   /* Bold label stands on its own line so it never runs into the body text. */
@@ -454,6 +456,20 @@ ol.aipdf-guide-steps > li {
   background: var(--surface);
   border-radius: var(--radius-control);
   padding: 0.875rem 1rem;
+}
+/* The homepage's 4-step guide stays a plain numbered stack (no card boxes),
+   so the page keeps its card rhythm in #how-it-works only. */
+section#notes-guide ol.aipdf-guide-steps {
+  gap: 0.75rem;
+}
+section#notes-guide ol.aipdf-guide-steps > li {
+  background: none;
+  padding: 0;
+}
+section#notes-guide ol.aipdf-guide-steps li strong {
+  display: inline;
+  margin-bottom: 0;
+  margin-right: 0.35em;
 }
 .aipdf-step-no {
   display: inline-block;
@@ -617,21 +633,28 @@ ul.aipdf-items > li::before {
   font-weight: 700;
   font-size: 0.875rem;
 }
-/* One home section stays a plain hanging list: bold lead-in, disc bullet,
-   no card boxes, so the page's point lists do not all look alike. */
-section#limitations ul.aipdf-items {
+/* Point lists that stay plain hanging lists: bold lead-in, no card boxes,
+   so the page's point lists do not all look alike (the card rhythm is kept
+   for #check-it-yourself and #how-it-works only). */
+section#limitations ul.aipdf-items,
+section#what-the-ai-does ul.aipdf-items {
   gap: 0.75rem;
 }
-section#limitations ul.aipdf-items > li {
+section#limitations ul.aipdf-items > li,
+section#what-the-ai-does ul.aipdf-items > li {
   background: none;
   padding: 0 0 0 1.4rem;
 }
-section#limitations ul.aipdf-items > li::before {
+section#limitations ul.aipdf-items > li::before,
+section#what-the-ai-does ul.aipdf-items > li::before {
   content: none;
 }
-section#limitations ul.aipdf-items li strong {
+section#limitations ul.aipdf-items li strong,
+section#what-the-ai-does ul.aipdf-items li strong {
   display: inline;
   margin-bottom: 0;
+  /* Inline label still needs a gap before the body text that follows it. */
+  margin-right: 0.35em;
 }
 .aipdf-points {
   /* Non-card point list for the guide page: heading + text, spacing only. */
