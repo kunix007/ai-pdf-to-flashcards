@@ -431,14 +431,15 @@ blockquote {
 }
 .aipdf-items {
   display: grid;
-  /* 0.5rem keeps the pitch between an item's lines inside the reading
-     range: 1rem put consecutive items ~2.7 line-heights apart. */
-  gap: 0.5rem;
+  /* Tight grid: consecutive card items keep a reading pitch under
+     2.2 line-heights (a larger gap made the list drift apart). */
+  gap: 0.25rem;
 }
 .aipdf-items li strong {
-  /* Bold label stands on its own line so it never runs into the body text. */
+  /* Tight block: label and body stay one reading paragraph (pitch < 2.2
+     line-heights), so the margin is hairline, not a blank band. */
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.125rem;
 }
 .aipdf-guide-steps {
   display: grid;
@@ -615,18 +616,21 @@ ul.aipdf-items > li {
   counter-increment: aipdf-item;
   background: var(--surface);
   border-radius: var(--radius-control);
-  padding: 0.875rem 1rem 0.875rem 3.4rem;
+  /* Tight block: label line and body line stay within a normal reading
+     rhythm (pitch kept under 2.2 line-heights), so the list reads as one
+     paragraph of points instead of drifting cards. */
+  padding: 0.375rem 0.875rem 0.375rem 2.9rem;
 }
 ul.aipdf-items > li::before {
   content: counter(aipdf-item);
   position: absolute;
-  left: 1rem;
-  top: 1rem;
+  left: 0.875rem;
+  top: 0.4rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: 999px;
   background: var(--secondary-soft);
   color: var(--text);
