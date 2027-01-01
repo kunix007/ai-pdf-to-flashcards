@@ -216,8 +216,8 @@
     {
       "path": "/ai-flashcard-generator/",
       "contentKey": "ai-flashcard-generator",
-      "title": "AI Flashcard Generator — Free, From Any PDF | AI PDF to Flashcards",
-      "description": "Turn any lecture PDF or pasted notes into question-and-answer flashcards. The free path runs in your browser with no sign-up; cloud generation is on the paid plans.",
+      "title": "AI Flashcard Maker — Free, From Any PDF | AI PDF to Flashcards",
+      "description": "Free AI flashcard maker: turn a lecture PDF or pasted notes into question-and-answer cards in your browser. No sign-up, edit each card, export to Anki or CSV.",
       "index": true,
       "canonical": "/ai-flashcard-generator/",
       "navLabel": "AI Flashcard Generator",

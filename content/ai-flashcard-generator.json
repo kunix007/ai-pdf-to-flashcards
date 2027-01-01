@@ -1,6 +1,6 @@
 {
-  "title": "AI Flashcard Generator — Free, From Any PDF | AI PDF to Flashcards",
-  "description": "Turn any lecture PDF or pasted notes into question-and-answer flashcards. The free path runs in your browser with no sign-up; cloud generation is on the paid plans.",
+  "title": "AI Flashcard Maker — Free, From Any PDF | AI PDF to Flashcards",
+  "description": "Free AI flashcard maker: turn a lecture PDF or pasted notes into question-and-answer cards in your browser. No sign-up, edit each card, export to Anki or CSV.",
   "h1": "AI Flashcard Generator",
   "heroText": "Paste your notes or upload a PDF and get question-and-answer flashcards, grouped by chapter, on this page. The free path runs on your own device: no sign-up, no payment, and your file is never uploaded. If you would rather have the text read and drafted for you, cloud generation is available on the paid plans.",
   "ctas": [
@@ -106,6 +106,11 @@
       "id": "start",
       "title": "Generate flashcards from your PDF, right here",
       "body": "The tool is already on this page. Open your course reader, drop it in, and walk out with a deck you can revise tonight. If you want the method in more depth first, [what AI PDF to flashcards are](/what-is-ai-pdf-to-flashcards/) explains it in plain terms. Questions go through the [contact page](/contact/), plans and prices are on [plans and prices](/pricing/)."
+    },
+    {
+      "id": "flashcard-maker",
+      "title": "An AI flashcard maker that starts from your PDF",
+      "body": "People searching for an AI flashcard maker, a flashcard maker free of accounts, or an AI flashcard generator want the same job this page already does. Drop in a text-based lecture PDF or paste your notes. The page writes question-and-answer cards, grouped by chapter. Edit any card that reads badly, then export the deck. The free path runs in the browser with no sign-up, and the file is not uploaded. [What AI PDF to flashcards are](/what-is-ai-pdf-to-flashcards/) explains the method. The [flashcard tool](/) is where you start."
     }
   ],
   "faq": [
@@ -140,6 +145,10 @@
     {
       "question": "What do the paid plans add?",
       "answer": "Cloud generation, where the server drafts the cards for you instead of your device, and documents longer than the free path reads: the paid plans lift its page cap. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
+    },
+    {
+      "question": "Is this a free AI flashcard maker?",
+      "answer": "Yes. The maker on this page is free with no account: paste notes or add a text-based PDF and the cards are written on your device. Paid plans only add cloud drafting for longer documents."
     }
   ],
   "schema": {
@@ -220,6 +229,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Cloud generation, where the server drafts the cards for you instead of your device. Pro includes 100 generations a month and Studio 400. The free path on this page stays free with no sign-up and no daily count."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this a free AI flashcard maker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The maker on this page is free with no account: paste notes or add a text-based PDF and the cards are written on your device. Paid plans only add cloud drafting for longer documents."
             }
           }
         ]
