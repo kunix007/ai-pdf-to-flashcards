@@ -49,7 +49,7 @@
     {
       "id": "why-anki",
       "title": "Why export to Anki at all",
-      "body": "A deck is only useful if you remember it in six weeks, not six hours. Anki schedules each card with [spaced repetition](https://docs.ankiweb.net/background.html), so hard cards come back sooner and easy ones later, until the whole deck sticks. Make the cards here, do the revision in Anki.",
+      "body": "A deck is only useful if you remember it in six weeks, not six hours. Anki schedules each card with [spaced repetition](https://docs.ankiweb.net/background.html), so hard cards come back sooner and easy ones later, until the whole deck sticks. Make the cards here, do the revision in Anki. [What each plan includes](/pricing/) is on the pricing page, and if a card that looks wrong comes out of a document you trust, report it through the [contact page](/contact/).",
       "items": [
         {
           "title": "Exam revision that schedules itself",

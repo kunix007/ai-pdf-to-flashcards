@@ -62,7 +62,7 @@
     {
       "id": "free-vs-paid",
       "title": "The free path and the paid path",
-      "body": "Both paths end at the same deck. What changes is where the cards are written.",
+      "body": "Both paths end at the same deck. What changes is where the cards are written. The per-plan page limits and monthly allowance are listed on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "What changes",
@@ -77,7 +77,7 @@
     {
       "id": "next-step",
       "title": "Make your first deck free",
-      "body": "The free generator below runs the whole conversion in your browser: drop in a lecture PDF, answer nothing about yourself, and download the deck as an Anki file or a CSV. No sign-up, no upload, no count. [Open the free AI PDF to flashcards generator](/ai-flashcard-generator/) and make your first deck now. If a card's wording is off, edit it in the deck before you export — every card stays editable until you download it."
+      "body": "The free generator below runs the whole conversion in your browser: drop in a lecture PDF, answer nothing about yourself, and download the deck as an Anki file or a CSV. No sign-up, no upload, no count. [Open the free AI PDF to flashcards generator](/ai-flashcard-generator/) and make your first deck now. If a card's wording is off, edit it in the deck before you export — every card stays editable until you download it. If a card looks wrong, report it through the [contact page](/contact/)."
     },
     {
       "id": "definition",
